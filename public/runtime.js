@@ -41,10 +41,30 @@
     });
   }
 
+  /* ---------- setup problem: tell the site owner exactly what to fix ---------- */
+  function setupProblem(html) {
+    const show = () => {
+      if (document.getElementById('cx-setup')) return;
+      const d = document.createElement('div');
+      d.id = 'cx-setup';
+      d.setAttribute('style', 'position:fixed;inset:0;z-index:200;background:var(--canvas,#f7f6fc);overflow:auto');
+      d.innerHTML = `<div style="max-width:560px;margin:12vh auto;padding:24px" class="card"><h2>Cuaderno isn’t set up yet</h2><p class="muted" style="margin-top:8px">${html}</p></div>`;
+      document.body.appendChild(d);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+    return new Promise(() => {});
+  }
+
   /* ---------- start: config, session, role ---------- */
   const ready = (async () => {
-    const cfg = await fetch('/api/config').then((r) => r.json());
-    const sb = window.supabase.createClient(cfg.url, cfg.key);
+    let cfg = null;
+    try { const r = await fetch('/api/config'); if (r.ok) cfg = await r.json(); } catch (e) {}
+    if (!cfg) return setupProblem('The site’s <b>api</b> folder is missing. Check that the <b>api</b> folder (with ai.js, blob.js and config.js) is in your GitHub repository, then redeploy on Vercel.');
+    if (!cfg.url || !cfg.key) return setupProblem('Vercel doesn’t have the Supabase settings yet. Add <b>SUPABASE_URL</b> and <b>SUPABASE_ANON_KEY</b> under Settings › Environment Variables, then redeploy.');
+    if (!window.supabase) return setupProblem('The sign-in library didn’t load. Check your internet connection and reload the page.');
+    let sb;
+    try { sb = window.supabase.createClient(cfg.url.trim(), cfg.key.trim()); }
+    catch (e) { return setupProblem('The Supabase address or key isn’t right (' + e.message + '). Check <b>SUPABASE_URL</b> and <b>SUPABASE_ANON_KEY</b> in Vercel, then redeploy.'); }
     let { data: { session } } = await sb.auth.getSession();
     if (!session) session = await signInScreen(sb);
     const u = session.user;
