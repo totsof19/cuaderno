@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish cuaderno</title>
+<meta name="claude:search" content="Cuaderno, a Spanish tutoring platform from absolute zero to C2 with a teacher portal and a student portal. Teacher portal: dashboard with the next session ready to run, students with profiles and private observations, detailed lesson planner with timed activities, templates and post-session reviews, run mode, CEFR courses and curriculum editor, assignments with grading, practice library, calendar, progress analytics, messages and a teaching handbook. Student portal: illustrated home with streak, XP and a daily goal ring, a course path map where the teacher unlocks each lesson, practice by topic and by skill (vocabulary, grammar, sentence building, reading, listening, conversation), mixed revision, a mistakes review, and ten games (vocabulary matching, memory cards, timed vocabulary, word scramble, sentence builder, missing word, verb conjugation, translation, dialogue completion, listening). Your Path, Practice and Games share one learning record: the teacher confirms the words and grammar taught in each session, only that material is practised, each topic is tracked as taught, practising, mastered or needing revision, and practice never unlocks lessons. Teachers see each student’s topic progress, frequent mistakes and practice completion, recommend games, pause topics and assign practice. Classes: group students (one account in several classes), schedule group lessons and take attendance; only students marked present get the lesson and its unlocks. Assignment builder with grammar, vocabulary, translation, sentence building, writing and reading questions, tables and images, drafts and publishing, and personalised A4 PDF worksheets. Students upload completed work as PDF or photos; the teacher corrects it in Submissions and corrections with mistakes, explanations, grades and a corrections PDF, returns it, and every resubmission is kept. Students edit their profile and pick a monster avatar, get a first-login guided tour and a Help page with FAQs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style media="not all">
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130a0d);--ink:light-dark(#1b1214,#f4ecee);--mut:light-dark(#6d5f63,#b5a6ab);
+--line:light-dark(#ecdfe2,#35242b);--pan:light-dark(#faf4f5,#1e1217);--wine:light-dark(#6b1426,#3d0c18);
+--acc:#ffc23d;--accInk:#2a1a00;--ok:light-dark(#17703f,#6ad69c);--bad:light-dark(#b42318,#ff8f85);--link:light-dark(#8a1a31,#ff9fb2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+header{background:var(--wine);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;padding-top:22px}
+header h1{font-size:clamp(32px,4.5vw,46px);color:#fff}
+header p{margin:2px 0 0;color:#f2d6dc;font-size:15px}
+.brand{flex:1 1 280px;padding-bottom:16px}
+header .wrap{max-width:1440px}
+.role{display:flex;gap:4px;background:#ffffff1a;border-radius:12px;padding:4px;margin-bottom:16px}
+.role button{border:0;background:transparent;color:#f6e3e7;min-width:104px}
+.role button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.lms{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;max-width:1440px}
+#side{padding:24px 16px 40px 0;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;border-right:1px solid var(--line)}
+@media(max-width:900px){.lms{grid-template-columns:minmax(0,1fr);gap:0}#side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:16px 0}}
+.snav{display:grid;gap:2px}
+.snav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.snav a[aria-current=page]{background:var(--wine);color:#fff}
+.snav a:focus-visible,.ls:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.mod{border-top:1px solid var(--line)}
+.mod summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px}
+.mod summary em{font-style:normal;color:var(--mut);font-weight:500;font-size:13px}
+.ls{display:flex;gap:8px;align-items:center;width:100%;text-align:start;height:auto;min-height:40px;padding:6px 10px;border-color:transparent;background:transparent;font-size:14px;line-height:1.3}
+.ls[aria-current=true]{background:var(--pan);border-color:var(--line);font-weight:600}
+.ls .tick{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.ls .tick.on{background:var(--ok);border-color:var(--ok)}
+#s-list{display:none}.syl{grid-template-columns:minmax(0,1fr)!important}
+.files{display:grid;gap:8px;margin:10px 0}
+.frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--pan);border-radius:10px;padding:10px 14px}
+.frow small{display:block;color:var(--mut);font-size:13px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+label.btn{display:inline-flex;align-items:center;cursor:pointer;position:relative}
+label.btn:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.st{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);font-weight:500}
+.st.ok{background:var(--ok);color:var(--bg)}.st.due{background:var(--acc);color:var(--accInk)}
+.trow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sub-txt{white-space:pre-wrap;margin:8px 0;background:var(--bg);border-radius:10px;padding:10px 12px}
+main{padding-block:28px 64px}
+section[hidden]{display:none}
+.sync{font-size:13px;color:#f2d6dc;padding-bottom:16px;flex-basis:100%;margin-top:-12px}
+.grid{display:grid;gap:20px}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pan);border-radius:14px;padding:20px}
+.lbl{font-size:13px;color:var(--mut);font-weight:500}
+.big{font-family:Newsreader,Georgia,serif;font-size:56px;line-height:1;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+button,.btn{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
+button.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.ghost{background:transparent;border-color:transparent;color:var(--link)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;min-height:70px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+label.ck input{width:20px;height:20px;min-height:0;accent-color:var(--wine)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink);font-weight:500}
+.chip.lv{background:var(--acc);color:var(--accInk)}
+.muted{color:var(--mut)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:860px){.week{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--pan);border-radius:12px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){.day{min-height:0}}
+.day.now{box-shadow:inset 0 0 0 2px var(--acc)}
+.day h4{margin:0;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.day h4 button{min-height:32px;padding:0 10px;font-size:18px;line-height:1}
+.les{display:block;text-align:start;width:100%;padding:8px 10px;min-height:44px;height:auto;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:1.3}
+.les b{display:block;font-weight:600}
+.les small{color:var(--mut)}
+.les.done{opacity:.6}.les.done b{text-decoration:line-through}
+/* bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--wine)}
+:root[data-theme=dark] .bar i span{background:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i span{background:var(--acc)}}
+.bar em{font-style:normal;text-align:end;color:var(--mut)}
+/* syllabus */
+.syl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.syl{grid-template-columns:minmax(0,1fr)}.unit{order:-1;border-bottom:1px solid var(--line);padding-bottom:20px}}
+.ulist{display:grid;gap:4px;align-content:start}
+.ulist h4{margin:14px 0 4px;font-size:13px;color:var(--mut)}
+.ulist button{text-align:start;display:flex;gap:8px;align-items:center;height:auto;padding:8px 12px;border-color:transparent;background:transparent;line-height:1.3}
+.ulist button[aria-current=true]{background:var(--pan);border-color:var(--line);font-weight:600}
+.ulist .tick{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.ulist .tick.on{background:var(--ok);border-color:var(--ok)}
+.unit h2{margin:8px 0 6px}
+.unit ul{padding-left:20px;margin:8px 0}
+.unit li{margin:4px 0}
+.ex{display:grid;gap:6px;margin:10px 0}
+.ex div{display:flex;gap:10px;align-items:start;background:var(--pan);padding:10px 12px;border-radius:10px}
+.ex p{margin:0;flex:1}
+.ex p span{display:block;color:var(--mut);font-size:14px}
+.say{flex:none;min-height:36px;padding:0 10px;font-size:13px}
+.pit{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:8px 0}
+/* practice */
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.drill{background:var(--pan);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.prompt{font-family:Newsreader,Georgia,serif;font-size:clamp(30px,4.5vw,44px);line-height:1.1;margin:6px 0 4px}
+.answer{font-size:22px;padding:14px 16px}
+.fb{margin-top:12px;font-size:17px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ctab{border-collapse:collapse;margin-top:12px;font-size:15px}
+.ctab td{padding:4px 14px 4px 0}
+.ctab tr.hl td{font-weight:600;color:var(--link)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.opts button{font-size:18px;min-width:110px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.grade button{height:auto;padding:8px 4px;line-height:1.2}
+.grade small{display:block;color:var(--mut);font-size:13px}
+.settings{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:16px}
+/* tutor */
+.chat{display:grid;gap:12px;max-height:60vh;overflow-y:auto;padding:4px}
+.msg{max-width:min(80%,620px);padding:12px 14px;border-radius:14px;background:var(--pan)}
+.msg.me{justify-self:end;background:var(--wine);color:#fff}
+.msg .en{color:var(--mut);font-size:14px;margin-top:4px}
+.corr{justify-self:end;max-width:min(80%,620px);font-size:14px;border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.corr s{color:var(--bad)}.corr b{color:var(--ok)}
+/* dialog */
+dialog{border:0;border-radius:16px;padding:0;width:min(860px,100vw - 24px);max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(20 5 10/.55)}
+.dh{position:sticky;top:0;background:var(--wine);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:1}
+.dh h3{color:#fff}
+.dh button{background:transparent;color:#fff;border-color:#ffffff55}
+.db{padding:20px;display:grid;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stg{display:grid;grid-template-columns:minmax(0,1.1fr) 5.2em minmax(0,2.4fr) 44px;gap:8px;align-items:start}
+@media(max-width:600px){.stg{grid-template-columns:minmax(0,1fr) 5.2em 44px}.stg textarea{grid-column:1/-1;grid-row:2}}
+.stg button{padding:0}
+.tbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.tbar span{background:var(--wine)}.tbar span:nth-child(even){background:var(--acc)}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;position:sticky;bottom:0;background:var(--bg)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+#toast button{min-height:36px;background:transparent;color:var(--acc);border-color:transparent}
+#copybox{width:100%;min-height:200px;font-size:14px}
+.next{display:grid;gap:8px}
+.next .stagesmini{display:flex;flex-wrap:wrap;gap:6px}
+.stw{display:grid;gap:2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.scr summary{cursor:pointer;color:var(--link);font-size:14px;min-height:36px;display:flex;align-items:center}
+.scr[open]{display:grid;gap:8px;padding-bottom:8px}
+.steps{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;background:var(--pan);border-radius:10px;padding:10px 14px}
+.steps em{font-style:normal;color:var(--mut);font-size:14px;padding-top:2px}
+.steps b{display:block}
+.run{width:min(1000px,100vw - 24px)}
+#run-sub{color:#f2d6dc;font-size:14px}
+.rprog{display:flex;gap:3px;padding:12px 20px 0}
+.rprog span{height:8px;border-radius:4px;background:var(--line);min-width:6px}
+.rprog span.past{background:var(--link)}.rprog span.on{background:var(--acc)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.timer{font-family:Newsreader,Georgia,serif;font-size:clamp(52px,9vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.timer.over{color:var(--bad)}
+.lines{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.lines li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--pan);border-radius:10px;padding:8px 12px;font-size:18px}
+.note{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin:0}
+.note.stuck{border-color:var(--link)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.days{display:flex;flex-wrap:wrap;gap:0 16px}
+.tech{background:var(--pan);border-radius:10px;padding:0 14px}
+.tech summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.tech[open]{padding-bottom:12px}
+.tech ol,.tech ul{margin:4px 0 8px;padding-left:20px}
+.qa{display:grid;gap:8px;margin:8px 0}
+.qa div{background:var(--pan);border-radius:10px;padding:10px 14px}
+.qa b{display:block}
+.tgnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.tgsec{margin-top:40px;scroll-margin-top:16px}
+.tgsec>h2{margin-bottom:6px}
+.tgsec>p{max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.cards>div{background:var(--pan);border-radius:12px;padding:14px 16px}
+.cards h3{font-size:19px;margin-bottom:6px}
+.cards ul{padding-left:20px;margin:6px 0 0}
+.tlist{display:grid;gap:8px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<div id="app"><p class="boot">Opening Cuaderno…</p></div>
+<template id="legacy">
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <h1>Cuaderno</h1>
+      <p>A Spanish course from zero to B2, for teachers and students.</p>
+    </div>
+    <div class="role" role="group" aria-label="View as"><button id="r-teacher" data-role="teacher" aria-pressed="true">Teacher</button><button id="r-student" data-role="student" aria-pressed="false">Student</button></div>
+  </div>
+  <div class="wrap"><div class="sync" id="sync">Saved in this browser</div></div>
+</header>
+
+<div class="lms wrap"><aside id="side" aria-label="Course menu"></aside>
+<main>
+  <!-- TODAY -->
+  <section id="v-today">
+    <div class="grid two">
+      <div class="grid">
+        <div class="row sp"><h2 id="t-title">This week</h2><button class="pri" id="t-new">Plan a lesson</button></div>
+        <div id="t-next"></div>
+        <div class="week" id="t-week"></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card">
+          <div class="lbl">Vocabulary reviews due</div>
+          <div class="row sp"><div class="big" id="t-due">0</div><button class="acc" id="t-review">Review now</button></div>
+          <div class="muted" id="t-due-sub"></div>
+        </div>
+        <div class="card">
+          <div class="lbl">Practice streak</div>
+          <div class="big" id="t-streak">0</div>
+          <div class="muted" id="t-streak-sub">days in a row</div>
+        </div>
+        <div class="card">
+          <h3>Conjugation accuracy</h3>
+          <div class="bars" id="t-acc" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h3>Syllabus covered</h3>
+          <div class="bars" id="t-syl" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section id="v-plan" hidden>
+    <div class="row sp" style="margin-bottom:16px">
+      <h2 id="p-range">Week</h2>
+      <div class="row">
+        <button id="p-prev" aria-label="Previous week">← Prev</button>
+        <button id="p-today">This week</button>
+        <button id="p-next" aria-label="Next week">Next →</button>
+        <button id="p-course" data-course>Plan a course</button>
+        <button class="pri" id="p-new">New lesson</button>
+      </div>
+    </div>
+    <div class="week" id="week"></div>
+    <div class="grid two" style="margin-top:28px">
+      <div class="card">
+        <h3>Upcoming</h3>
+        <div id="p-up" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>This week at a glance</h3>
+        <div class="bars" id="p-sum" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYLLABUS -->
+  <section id="v-syllabus" hidden>
+    <div class="syl">
+      <div class="ulist" id="s-list"></div>
+      <article class="unit" id="s-unit"></article>
+    </div>
+  </section>
+
+  <!-- STUDENT -->
+  <section id="v-home" hidden><div id="home"></div></section>
+  <section id="v-learn" hidden><article id="learn" class="unit" style="max-width:880px"></article></section>
+  <section id="v-tasks" hidden><div id="tasks" style="max-width:880px"></div></section>
+
+  <!-- TEACHER GUIDE -->
+  <section id="v-teach" hidden>
+    <h2>Teacher guide</h2>
+    <p style="font-size:18px;margin:6px 0 0;max-width:70ch">New to teaching? This explains what to teach and how to teach it: the shape of a good session, the techniques the session plans use, how to correct mistakes, what to do when things go wrong, and a briefing for every unit.</p>
+    <div class="tgnav" id="tg-nav"></div>
+    <div id="tg"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="v-practice" hidden>
+    <div class="sub" role="group" aria-label="Practice mode">
+      <button data-sub="vocab" aria-pressed="true">Vocabulary review</button>
+      <button data-sub="conj" aria-pressed="false">Conjugation</button>
+      <button data-sub="contrast" aria-pressed="false">Contrasts</button>
+    </div>
+    <div id="pr-vocab"></div>
+    <div id="pr-conj" hidden></div>
+    <div id="pr-contrast" hidden></div>
+  </section>
+
+  <!-- TUTOR -->
+  <section id="v-tutor" hidden>
+    <div class="grid two">
+      <div class="grid">
+        <div class="row sp"><h2>Conversation practice</h2></div>
+        <p class="muted" id="tu-off" style="margin:0">Conversation practice needs Claude, which isn't available in this view.</p>
+        <div class="chat" id="tu-chat"></div>
+        <form id="tu-form" class="grid" style="gap:8px">
+          <textarea id="tu-in" placeholder="Escribe en español…" rows="3"></textarea>
+          <div class="row sp">
+            <label class="ck"><input type="checkbox" id="tu-en"> Show English under replies</label>
+            <button class="pri" id="tu-send" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+      <div class="card grid" style="align-content:start">
+        <h3>Set the scene</h3>
+        <label class="f">Your level
+          <select id="tu-level"><option value="A0">Zero</option><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+        </label>
+        <label class="f">Scenario
+          <select id="tu-preset">
+            <option>Job interview for a marketing role in Madrid</option>
+            <option>Explaining symptoms to a doctor</option>
+            <option>Viewing a flat and negotiating the rent</option>
+            <option>Small talk with a new colleague on Monday morning</option>
+            <option>Complaining about a delayed order on the phone</option>
+            <option>Debating whether remote work is better than the office</option>
+            <option>Telling a friend about your last trip (past tenses)</option>
+            <option value="custom">Custom…</option>
+          </select>
+        </label>
+        <label class="f" id="tu-custom-w" hidden>Describe the scenario
+          <input id="tu-custom" placeholder="e.g. returning a faulty laptop at a shop">
+        </label>
+        <button class="acc" id="tu-start">Start new conversation</button>
+        <p class="muted" style="margin:0;font-size:14px">Your partner replies in Spanish at your level and flags mistakes in each message you send: grammar, agreement, accents and phrasing that sounds unnatural.</p>
+      </div>
+    </div>
+  </section>
+</main></div>
+
+<dialog id="ed" aria-labelledby="ed-h">
+  <form method="dialog" id="ed-form">
+    <div class="dh"><h3 id="ed-h">Lesson plan</h3><button type="button" id="ed-x">Close</button></div>
+    <div class="db">
+      <div class="row">
+        <select id="ed-tpl" style="width:auto;flex:1 1 220px" aria-label="Template">
+          <option value="">Apply a template…</option>
+        </select>
+        <button type="button" id="ed-ai" hidden>Draft stages with Claude</button>
+      </div>
+      <div class="fg">
+        <label class="f" style="grid-column:1/-1">Title<input id="ed-title" required placeholder="e.g. Preterite vs imperfect: telling stories"></label>
+        <label class="f">Date<input type="date" id="ed-date" required></label>
+        <label class="f">Time<input type="time" id="ed-time"></label>
+        <label class="f">Learner or group<input id="ed-who" placeholder="Me, or a student's name"></label>
+        <label class="f">Level<select id="ed-level"><option value="A0">Zero (A0)</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+        <label class="f" style="grid-column:1/-1">Syllabus unit<select id="ed-unit"><option value="">None</option></select></label>
+        <label class="f" style="grid-column:1/-1">Objective (by the end, the learner can…)<textarea id="ed-obj" rows="2"></textarea></label>
+      </div>
+      <div>
+        <div class="row sp"><strong>Stages</strong><span class="muted" id="ed-total">0 min</span></div>
+        <div class="tbar" id="ed-tbar" style="margin:8px 0 12px"></div>
+        <div class="grid" style="gap:8px" id="ed-stages"></div>
+        <button type="button" id="ed-addst" style="margin-top:8px">Add stage</button>
+      </div>
+      <div class="fg">
+        <label class="f">Materials<textarea id="ed-mat" rows="2"></textarea></label>
+        <label class="f">Homework<textarea id="ed-hw" rows="2"></textarea></label>
+        <label class="f" style="grid-column:1/-1">Reflection after the lesson (what worked, recurring errors)<textarea id="ed-notes" rows="2"></textarea></label>
+      </div>
+      <label class="ck"><input type="checkbox" id="ed-done"> Lesson taught / completed</label>
+      <p class="muted" id="ed-msg" style="margin:0"></p>
+    </div>
+    <div class="df">
+      <div class="row">
+        <button type="button" id="ed-copy">Copy as text</button>
+        <button type="button" id="ed-dup">Duplicate</button>
+        <button type="button" id="ed-del" class="ghost">Delete</button>
+      </div>
+      <div class="row"><button type="button" id="ed-run">Save and run</button><button type="submit" class="pri" id="ed-save">Save lesson</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cp" aria-labelledby="cp-h">
+  <div class="dh"><h3 id="cp-h">Lesson plan as text</h3><button type="button" id="cp-x">Close</button></div>
+  <div class="db"><p class="muted" style="margin:0">Copying was blocked here; select the text and copy it yourself.</p><textarea id="copybox" readonly></textarea></div>
+</dialog>
+
+<dialog id="run" class="run" aria-labelledby="run-h">
+  <div class="dh"><div><div id="run-sub"></div><h3 id="run-h">Session</h3></div><button type="button" id="run-x">Close</button></div>
+  <div class="rprog" id="run-prog"></div>
+  <div class="db" id="run-body"></div>
+  <div class="df"><button type="button" id="run-prev">← Back</button><span class="muted" id="run-clock" style="align-self:center"></span><button type="button" class="pri" id="run-next">Start</button></div>
+</dialog>
+
+<dialog id="co" aria-labelledby="co-h">
+  <form id="co-form">
+    <div class="dh"><h3 id="co-h">Plan a course from zero</h3><button type="button" id="co-x">Close</button></div>
+    <div class="db">
+      <p style="margin:0">Adds one ready-to-run session per unit to the planner, in order, on the days you pick. Each has timed stages and a script you can follow with Run.</p>
+      <div class="fg">
+        <label class="f">Learner<input id="co-who" placeholder="Me, or a student’s name"></label>
+        <label class="f">First session<input type="date" id="co-start" required></label>
+        <label class="f">Time<input type="time" id="co-time" value="18:00"></label>
+        <label class="f">Session length<select id="co-len"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option></select></label>
+        <label class="f" style="grid-column:1/-1">Units<select id="co-scope"><option value="A0">Zero: 10 units</option><option value="A1">Zero, then A1: 16 units</option></select></label>
+      </div>
+      <fieldset><legend class="lbl">Days</legend><div class="days">
+        <label class="ck"><input type="checkbox" id="co-d1" checked> Mon</label><label class="ck"><input type="checkbox" id="co-d2"> Tue</label><label class="ck"><input type="checkbox" id="co-d3"> Wed</label><label class="ck"><input type="checkbox" id="co-d4" checked> Thu</label><label class="ck"><input type="checkbox" id="co-d5"> Fri</label><label class="ck"><input type="checkbox" id="co-d6"> Sat</label><label class="ck"><input type="checkbox" id="co-d0"> Sun</label>
+      </div></fieldset>
+      <label class="ck"><input type="checkbox" id="co-rev" checked> Add a review session after every five units</label>
+      <p class="muted" id="co-sum" style="margin:0"></p>
+    </div>
+    <div class="df"><button type="button" id="co-cancel" class="ghost">Cancel</button><button type="submit" class="pri" id="co-go">Add sessions</button></div>
+  </form>
+</dialog>
+
+<div id="toast" hidden><span id="toast-t"></span><button id="toast-b" hidden>Undo</button></div>
+</template>
+
+<script>
+(function(){
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const monday=s=>{const d=pd(s);return addDays(s,-((d.getDay()+6)%7))};
+const fmtDay=s=>pd(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});
+const fmtLong=s=>pd(s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const strip=s=>s.toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ');
+const norm=s=>String(s).trim().toLowerCase().replace(/[¿?¡!.,;]/g,'').replace(/\s+/g,' ');
+
+/* ---------- content: syllabus ---------- */
+const ST=(n,m,a,say=[],check='',tip='')=>({n,m,a,say,check,tip});
+const UNITS=[
+{id:'z-sounds',lvl:'A0',t:'The sounds of Spanish',can:'Read any Spanish word aloud: the five vowels, the letters that differ from English, and where the stress falls.',
+ notes:['Five vowels, always short and pure: <b>a</b> (casa), <b>e</b> (mesa), <b>i</b> (sí), <b>o</b> (no), <b>u</b> (tú). They never glide the way English “no” slides into “noh-oo”.','Spelling is phonetic. Learn the rules once and you can read any word aloud, even one you have never seen.','Letters that differ from English: <b>h</b> is silent (<i>hola</i>); <b>j</b>, and <b>g</b> before e/i, are a raspy h (<i>jamón, gente</i>); <b>ll</b> and <b>y</b> sound like English y (<i>llamo, yo</i>); <b>ñ</b> is “ny” (<i>España</i>); <b>qu</b> is k (<i>queso</i>); <b>v</b> sounds like b (<i>vino</i>).','<b>r</b> between vowels is one quick tap, like the tt in American “butter” (<i>pero</i>); <b>rr</b> and an r at the start of a word are rolled (<i>perro, rojo</i>).','<b>z</b>, and <b>c</b> before e/i, are “th” in most of Spain and “s” in Latin America (<i>zapato, cena</i>). Pick one and stay consistent.','Stress: a word ending in a vowel, <b>n</b> or <b>s</b> is stressed on the second-to-last syllable (<i>CA-sa, HA-blan</i>); any other ending, on the last (<i>ha-BLAR, ciu-DAD</i>). A written accent overrides the rule (<i>ca-FÉ, te-LÉ-fo-no</i>).'],
+ ex:[['Hola, ¿qué tal?','Hi, how are you?'],['El perro come, pero no bebe.','The dog eats, but it doesn’t drink.'],['Gente, jamón, guitarra, queso.','People, ham, guitar, cheese.'],['España, mañana, señor.','Spain, tomorrow, sir.'],['Café, teléfono, música.','Coffee, telephone, music.']],
+ pit:['Pronouncing the h: <i>hola</i> starts with the vowel, like “ola”.','<i>pero</i> (but) vs <i>perro</i> (dog): one r is a tap, rr is a roll.','Gliding vowels: keep <i>no</i> and <i>dos</i> short and clean.'],
+ mat:'The word lists in this plan; a mirror or phone camera to watch mouth shapes.',hw:'Read ten words aloud each day from a Spanish menu, sign or song title, and record one voice note to compare next session.',
+ ses:[
+  ST('Welcome and why',5,'In English: today is only sounds, no grammar. Spanish is read exactly as it is written, so by the end the learner can read any word aloud. Ask which Spanish words they already know and write them down; you will reuse them.',['hola','gracias','fiesta','taco'],'Ask: “If you see a word you’ve never seen, could you say it?” The goal is “yes, after today”.','If they are nervous, say clearly that mistakes today are expected and useful.'),
+  ST('The five vowels',10,'Model a, e, i, o, u: short, crisp, mouth still. The learner repeats three times. Then contrast the pairs below. Finally point at vowels on paper in random order; the learner says each one.',['a, e, i, o, u','casa — cosa','mesa — misa','peso — piso — paso','uno, dos, tres'],'The learner reads “uno, dos, tres” with no glide on the o.','If vowels glide, have them say each vowel as short as a hiccup; for o, the jaw stops moving once the sound starts.'),
+  ST('Letters that differ from English',15,'One sound at a time: show the word, model it twice, the learner repeats, then reads the next word in the set alone. Order: silent h, j/ge/gi, ll/y, ñ, qu, v, then r vs rr. Choose Spain or Latin American z/ce/ci and stay with it.',['hola, hotel, hora','jamón, gente, girasol','me llamo, yo, playa','España, mañana, niño','queso, quince, ¿qué?','vino, bien, Venezuela','pero — perro','caro — carro'],'Show “guerra” and “Juan” cold: can they read them right first time?','The rolled rr takes weeks. Accept a strong tap for now, say it will come, and spend no more than two minutes on it.'),
+  ST('Where the stress goes',10,'Explain the two stress rules and the accent override in English, with the words written down. Read each word; the learner claps on the stressed syllable, then reads it alone.',['casa','hablan','ciudad','hablar','café','teléfono','examen','reloj','música','lunes'],'Give a new word, “trabajan”: where is the stress, and why? (Ends in n, so second-to-last: tra-BA-jan.)','If two rules overload them, drop to one: no accent mark usually means the second-to-last syllable.'),
+  ST('Read aloud',15,'The learner reads a list of cognates cold, then a short text. Correct at most one sound per word, and praise what is right. Read the text once more yourself and let them shadow you.',['hotel, hospital, animal, chocolate','universidad, restaurante, información','Hola, me llamo Ana. Soy de México.','Mi casa es pequeña, pero es bonita.'],'They read the text with clean vowels and a silent h.','If long words stop them, split them into syllables with a pencil: in-for-ma-ción.'),
+  ST('Wrap-up',5,'The learner names the three sounds they find hardest; write them down for next session’s warm-up. Set homework.',['Buenos días','mañana'],'','')]},
+{id:'z-greet',lvl:'A0',t:'Greetings and politeness',can:'Greet people at any time of day, say goodbye, and use please, thank you and sorry.',
+ notes:['<i>Hola</i> works any time. By time of day: <i>buenos días</i> (morning, until lunch), <i>buenas tardes</i> (afternoon until dark), <i>buenas noches</i> (evening and night, also as goodbye).','<i>¿Qué tal?</i> or <i>¿Cómo estás?</i> = How are you? Answer <i>Bien, gracias. ¿Y tú?</i> Other answers: <i>muy bien, regular, mal</i>.','Goodbye: <i>adiós, hasta luego</i> (used even if you won’t see them later), <i>hasta mañana, nos vemos</i>.','Politeness: <i>por favor, gracias, muchas gracias, de nada</i>. <i>Perdona / perdón</i> gets attention or says “excuse me”; <i>lo siento</i> is a real apology.','<b>Tú</b> for friends, peers and younger people; <b>usted</b> for older strangers and formal situations: <i>¿Cómo está usted?</i>','Questions and exclamations open with <b>¿</b> and <b>¡</b>.'],
+ ex:[['¡Hola! ¿Qué tal?','Hi! How’s it going?'],['Bien, gracias. ¿Y tú?','Fine, thanks. And you?'],['Buenos días, ¿cómo está usted?','Good morning, how are you? (formal)'],['Hasta luego.','See you later.'],['Perdón, lo siento.','Sorry, my apologies.']],
+ pit:['“Buenos tardes” → <b>buenas</b> tardes (tardes is feminine).','“Bueno día” → <b>buenos días</b>: always plural.','Using <i>lo siento</i> to get attention → use <b>perdona</b> or <b>perdone</b>.'],drill:{v:'z-first'},
+ mat:'A sheet of paper for a morning-to-night line; four role-play cards.',hw:'Greet yourself in the mirror with the right greeting for the time of day, every day. Review the “First words” deck.',
+ ses:[
+  ST('Warm-up: sounds',5,'The learner reads last session’s three hardest sounds, then these words cold.',['hola','gracias','mañana','perro','café'],'Vowels short, h silent.',''),
+  ST('Greetings by time of day',10,'Draw a line from morning to night. Model each greeting at its point on the line; the learner repeats. Then point anywhere on the line; the learner gives the greeting.',['Buenos días','Buenas tardes','Buenas noches','Hola'],'“It’s 9 p.m. and you arrive at a dinner. What do you say?” → Buenas noches.','If they mix buenos and buenas, write días vs tardes, noches and circle the endings.'),
+  ST('The ¿qué tal? exchange',10,'Model the dialogue twice, playing both parts (or tap Listen). The learner repeats line by line. Then you start and they answer; swap. Add regular and mal with gestures.',['¡Hola! ¿Qué tal?','Bien, gracias. ¿Y tú?','Muy bien.','Regular.','Hasta luego.'],'Ask “¿Qué tal?” unexpectedly mid-activity: they answer and ask back without prompting.','Backchain long lines: “¿Y tú?” → “gracias. ¿Y tú?” → “Bien, gracias. ¿Y tú?”'),
+  ST('Please, thanks and sorry',10,'Teach por favor, gracias, de nada, perdona and lo siento. Then describe situations in English; the learner reacts in Spanish.',['Por favor','Gracias — De nada','Perdona','Lo siento'],'“Someone holds a door for you” → Gracias. “You step on someone’s foot” → ¡Perdón! or Lo siento.',''),
+  ST('Role-play: four meetings',20,'Four quick scenes, swapping roles each time: a friend in the morning; an older neighbour in the evening (usted); leaving a shop; bumping into someone. Don’t interrupt; note errors silently.',['Buenos días, señora. ¿Cómo está usted?','Muy bien, gracias. ¿Y usted?','Adiós, hasta mañana.'],'In the usted scene they say “¿Cómo está usted?”, not “¿Cómo estás?”.','If they freeze, say the first word and let them finish.'),
+  ST('Wrap-up',5,'Write up to three errors you noted; the learner corrects them. Set homework.',[],'','')]},
+{id:'z-survival',lvl:'A0',t:'Survival phrases: when you don’t understand',can:'Keep a conversation going when you don’t understand: ask for repetition, slower speech, a meaning or a spelling.',
+ notes:['<i>No entiendo.</i> (I don’t understand.) <i>No sé.</i> (I don’t know.)','<i>¿Puedes repetir, por favor?</i> — to someone you call usted: <i>¿Puede repetir?</i>','<i>Más despacio, por favor.</i> (Slower, please.)','<i>¿Cómo se dice “fork” en español?</i> and <i>¿Qué significa “tenedor”?</i>','<i>¿Cómo se escribe?</i> (How do you spell it?) Letter names: a, be, ce, de, e, efe, ge, hache, i, jota, ka, ele, eme, ene, eñe, o, pe, cu, erre, ese, te, u, uve, uve doble, equis, i griega, zeta.','<i>Hablo un poco de español.</i> (I speak a little Spanish.) From this unit on, say these phrases in Spanish every lesson.'],
+ ex:[['Perdona, no entiendo. ¿Puedes repetir?','Sorry, I don’t understand. Can you repeat that?'],['Más despacio, por favor.','Slower, please.'],['¿Cómo se dice “fork” en español?','How do you say “fork” in Spanish?'],['¿Qué significa “mañana”?','What does “mañana” mean?'],['¿Cómo se escribe tu nombre?','How do you spell your name?']],
+ pit:['“¿Cómo se dice en español fork?” → the word comes first: ¿Cómo se dice <b>“fork”</b> en español?','<i>No comprendo</i> is correct, but <b>no entiendo</b> is what people say.','Spelling: <i>ge</i> is the letter g and <i>jota</i> is j — easy to swap.'],drill:{v:'z-first'},
+ mat:'Cards with the six phrases; a list of eight Spanish names and cities to spell.',hw:'Watch two minutes of any Spanish video; every time you are lost, say the right survival phrase out loud.',
+ ses:[
+  ST('Warm-up: greetings',5,'Greet the learner with the right greeting for the time and ¿qué tal?; they reply and ask back.',['Buenas tardes, ¿qué tal?'],'',''),
+  ST('Needing the phrase',10,'Say a sentence too fast, then one with an unknown word, then one too quietly. Each time, show in English what they could have said, then model the Spanish. The learner repeats each phrase with a gesture: hand to ear for repetir, palms down for despacio.',['No entiendo.','¿Puedes repetir, por favor?','Más despacio, por favor.','No sé.'],'Speak fast again: do they say “Más despacio” without prompting?',''),
+  ST('Asking about words',10,'Model ¿Cómo se dice…? and ¿Qué significa…? Point at objects; the learner asks how to say them. Then say Spanish words; the learner asks what they mean.',['¿Cómo se dice “table” en español?','¿Qué significa “ventana”?'],'The English word comes straight after “se dice”.',''),
+  ST('The alphabet and spelling',15,'Go through the letter names in groups of five; the learner repeats. Spell your name and a city; the learner writes them down. Then they spell theirs while you write.',['a, be, ce, de, e','efe, ge, hache, i, jota','ka, ele, eme, ene, eñe','o, pe, cu, erre, ese','te, u, uve, equis, i griega, zeta','¿Cómo se escribe? — Jota, u, a, ene.'],'Spell “GIJÓN” and “JIMENA”: do they write g and j correctly?','Focus on the vowels and ge, jota, hache; skip the rare letters if time is short.'),
+  ST('Survival game',15,'Talk to the learner about anything, but mumble, speed up and drop in unknown words on purpose. Each time they are lost, they must use a phrase in Spanish. Count the phrases; aim for six.',['Vivo en un pueblo cerca de la costa.','Mi trabajo es muy interesante.'],'They use at least four different phrases unprompted.','Keep the phrase card on the table at first, then turn it over.'),
+  ST('Wrap-up',5,'Agree a rule: from now on these phrases are only ever said in Spanish in your lessons. Set homework.',[],'','')]},
+{id:'z-name',lvl:'A0',t:'Me llamo…: names and where you’re from',can:'Say your name, where you’re from and where you live, and ask someone else.',
+ notes:['<i>Me llamo Sam.</i> (My name is Sam.) Ask: <i>¿Cómo te llamas?</i> — formally <i>¿Cómo se llama usted?</i>','<i>Soy de</i> + place = I’m from: <i>Soy de Canadá.</i> Ask: <i>¿De dónde eres?</i>','<i>Vivo en</i> + place = I live in: <i>Vivo en Madrid.</i> Ask: <i>¿Dónde vives?</i>','When you meet: <i>Mucho gusto</i> (anyone), or <i>Encantado</i> (said by a man) / <i>Encantada</i> (said by a woman).','Yes/no questions rise at the end, as in English; written with ¿ at the start.'],
+ ex:[['¿Cómo te llamas? — Me llamo Sam.','What’s your name? — My name is Sam.'],['Soy de Irlanda, pero vivo en Madrid.','I’m from Ireland, but I live in Madrid.'],['¿De dónde eres?','Where are you from?'],['Mucho gusto. — Encantada.','Nice to meet you. — Delighted.']],
+ pit:['“Mi nombre es Sam” is correct but stiff; <b>me llamo</b> is everyday.','<b>de</b> = from, <b>en</b> = in: soy <b>de</b> Londres, vivo <b>en</b> Londres.','“Yo llamo Sam” → <b>Me</b> llamo Sam.'],drill:{v:'z-first'},
+ mat:'Four made-up ID cards (name, country, city); a world map.',hw:'Write and record three sentences about yourself: your name, where you’re from, where you live.',
+ ses:[
+  ST('Warm-up',5,'Greet, then ask the learner to spell their name in Spanish.',['¿Cómo se escribe tu nombre?'],'',''),
+  ST('Me llamo',10,'Introduce yourself, then ask the learner’s name. Swap: they ask you. Add mucho gusto and encantado/encantada with a handshake.',['Hola, me llamo Laura.','¿Cómo te llamas?','Mucho gusto.','Encantado. — Encantada.'],'They choose encantado or encantada correctly for themselves.',''),
+  ST('Soy de, vivo en',10,'On the map, say where you are from and where you live. The learner repeats with their own facts. Then point at a city; the learner says “Soy de…” as if they came from there.',['Soy de Inglaterra.','Vivo en Barcelona.','¿De dónde eres?','¿Dónde vives?'],'“I live in Paris?” → Vivo en París.','If they say “soy en”, use a pointing-away gesture for de.'),
+  ST('Asking the questions',10,'Drill the three questions with rising intonation. The learner asks you each one; you answer as different famous people, and they guess who you are.',['¿Cómo te llamas?','¿De dónde eres?','¿Dónde vives?'],'Their intonation rises at the end of each question.',''),
+  ST('Interview: ID cards',20,'You play each of the four ID-card characters. The learner interviews you and fills in the cards. Then swap: they take a card and you interview them.',['Me llamo Diego. Soy de México, pero vivo en Valencia.'],'All four cards filled in correctly from Spanish answers only.','If they are stuck, point at the empty box to cue the question.'),
+  ST('Wrap-up',5,'The learner gives their full introduction in one go: greeting, name, origin, city, mucho gusto. Correct up to three errors.',['Hola, me llamo… Soy de… Vivo en… Mucho gusto.'],'','')]},
+{id:'z-num',lvl:'A0',t:'Numbers, age and phone numbers',can:'Count to 100, say your age and phone number, and understand prices.',
+ notes:['Memorise 0–15: <i>cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince</i>.','16–29 are one word: <i>dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós…</i>','From 30: tens + <i>y</i> + units: <i>treinta y uno, cuarenta y dos</i>. Tens: <i>treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, cien</i>.','Age uses <b>tener</b> (to have): <i>Tengo 35 años.</i> Ask: <i>¿Cuántos años tienes?</i>','Phone numbers are often said in pairs: 6 12 34 56 78 → <i>seis, doce, treinta y cuatro, cincuenta y seis, setenta y ocho</i>.','Prices: <i>¿Cuánto cuesta?</i> — <i>Son quince euros.</i>'],
+ ex:[['Tengo treinta y dos años.','I’m thirty-two.'],['¿Cuántos años tienes?','How old are you?'],['Mi número es el seis, cuarenta y cinco, doce, ochenta, noventa.','My number is 6 45 12 80 90.'],['¿Cuánto cuesta? — Son quince euros.','How much is it? — It’s fifteen euros.']],
+ pit:['“Soy 30” → <b>Tengo 30 años</b>.','<i>seis</i> (6) vs <i>siete</i> (7): siete has two syllables, sie-te.','<i>veintiuno</i> is one word, but <i>treinta y uno</i> is three.'],drill:{v:'z-num'},
+ mat:'Number cards 0–100 or a whiteboard; a few price tags.',hw:'Say every number you see today (buses, prices, doors) in Spanish. Review the “Numbers” deck.',
+ ses:[
+  ST('Warm-up: introductions',5,'The learner introduces themselves in full; ask them to spell their city.',[],'',''),
+  ST('0 to 15',12,'Teach in three groups of five. Count up, count down, then flash fingers or cards at random; the learner says the number.',['cero, uno, dos, tres, cuatro, cinco','seis, siete, ocho, nueve, diez','once, doce, trece, catorce, quince'],'Flash 7, 12, 4, 15, 6: each correct within two seconds.','Doce/dos and seis/siete get confused: drill those pairs back to back.'),
+  ST('16 to 100: the patterns',10,'Show 16–19 as “diez y seis” squeezed into dieciséis, and the same for veinti-. Then the tens, then “y” from 30.',['dieciséis, diecisiete, dieciocho, diecinueve','veinte, veintiuno, veintidós','treinta, cuarenta, cincuenta','sesenta, setenta, ochenta, noventa, cien','treinta y cinco, cuarenta y ocho, noventa y nueve'],'Say 47, 63, 88: they write the right digits.','Sesenta (60) vs setenta (70): s for seis, t for siete.'),
+  ST('Number dictation',13,'Read out ten numbers; the learner writes the digits. Then they read ten to you. Finish with quick bingo on a 3×3 grid if there is time.',['catorce','veintiséis','cincuenta y tres','setenta y uno','noventa y siete'],'At least 8 out of 10 correct each way.',''),
+  ST('Age and phone number',10,'Model the age question and answer, then the phone number question. Swap made-up numbers in pairs of digits; each writes the other’s down and reads it back.',['¿Cuántos años tienes?','Tengo cuarenta años.','¿Cuál es tu número de teléfono?','Es el seis, veinte, treinta y tres…'],'Their age sentence uses tengo… años.',''),
+  ST('Prices',5,'Show price tags; the learner asks the price and you answer; then swap.',['¿Cuánto cuesta?','Son doce euros.','Cuesta un euro con cincuenta.'],'',''),
+  ST('Wrap-up',5,'Quick-fire: you say a number, they say the next one. Correct up to three errors from the session.',[],'','')]},
+{id:'z-things',lvl:'A0',t:'Everyday things: el, la, un, una and plurals',can:'Name everyday objects with the right article and make them plural.',
+ notes:['Every noun is masculine or feminine. Masculine: <i>el</i> (the), <i>un</i> (a). Feminine: <i>la</i>, <i>una</i>.','Words ending in -o are usually masculine (<i>el libro</i>), in -a usually feminine (<i>la mesa</i>). Exceptions to learn: <i>el día, el mapa, el problema, la mano, la foto</i>.','Other endings: learn the word with its article: <i>el móvil, la llave, el café, la ciudad</i>.','Plural: after a vowel add -s (<i>libros</i>), after a consonant add -es (<i>ciudades, móviles</i>). The articles become <i>los / las</i> and <i>unos / unas</i>.','<i>¿Qué es esto?</i> (What is this?) — <i>Es un bolígrafo.</i>'],
+ ex:[['¿Qué es esto? — Es una llave.','What’s this? — It’s a key.'],['Tengo un móvil y unas llaves.','I have a phone and some keys.'],['Los libros están en la mesa.','The books are on the table.'],['El día, el mapa, la mano.','The day, the map, the hand.']],
+ pit:['Learn the article with every noun: not “mesa” but <b>la mesa</b>.','“La día” → <b>el</b> día; “el mano” → <b>la</b> mano.','“Un llaves” → <b>unas</b> llaves: the article goes plural too.'],drill:{v:'z-things'},
+ mat:'Ten real objects (pen, key, phone, book, cup, bag…) or pictures; two cards labelled el and la.',hw:'Put sticky notes with el/la + word on ten things at home and read them out each time you pass.',
+ ses:[
+  ST('Warm-up: numbers',5,'Count the objects on the table in Spanish; the learner tells you their phone number in pairs.',[],'',''),
+  ST('¿Qué es esto?',10,'Hold up each object and name it with un or una; the learner repeats. Then hold one up and ask what it is.',['¿Qué es esto?','Es un libro.','Es una taza.','Es un móvil.','Es una llave.'],'Hold up three objects at random: every answer includes the article.',''),
+  ST('Listen and point',5,'Say an object’s name; the learner points at it as fast as possible. Speed up.',['el bolso','la mesa','el bolígrafo','la ventana'],'',''),
+  ST('El or la?',10,'The learner sorts word cards under el and la, then works out the -o/-a rule themselves. Reveal the exceptions as a surprise.',['el libro, la mesa','el día, la mano','el mapa, la foto'],'“Problema ends in -a. El or la?” → el problema (exception).','If they ask why, say it is history: learn the article with the word.'),
+  ST('Plurals',10,'Show one and then two of the same thing. Model the plural; the learner tries the next ones. Then you say a singular and they say the plural.',['un libro — dos libros','una llave — unas llaves','la ciudad — las ciudades','el móvil — los móviles'],'Give “el reloj”: they produce “los relojes”.',''),
+  ST('What’s in my bag?',15,'Empty your bag (or describe it); the learner says what you have. Then they describe their own bag or desk with tengo un/una/unos/unas. Ask follow-ups: ¿Tienes un…?',['Tengo un móvil, unas llaves y un libro.','¿Tienes un bolígrafo? — Sí. / No, no tengo.'],'Articles agree in at least four of five items.','Write the four articles on a card as a support.'),
+  ST('Wrap-up',5,'Correct up to three errors. Set homework.',[],'','')]},
+{id:'z-town',lvl:'A0',t:'Hay and ¿dónde está?: places in town',can:'Ask whether there is a place nearby and where it is, and follow simple directions.',
+ notes:['<b>Hay</b> = there is / there are, one word for both: <i>Hay un banco. Hay dos farmacias.</i>','Ask: <i>¿Hay un supermercado por aquí?</i> (Is there a supermarket around here?)','After <i>hay</i> use <i>un/una</i>, a number or nothing — never <i>el/la</i>.','<b>Está</b> = is (located), for a specific, known place: <i>¿Dónde está el museo? — Está cerca.</i>','Directions: <i>a la derecha</i> (right), <i>a la izquierda</i> (left), <i>todo recto</i> (straight on), <i>cerca</i> (near), <i>lejos</i> (far), <i>aquí / allí</i> (here / there).'],
+ ex:[['Perdona, ¿hay una farmacia por aquí?','Excuse me, is there a pharmacy around here?'],['Sí, hay una en la plaza.','Yes, there’s one in the square.'],['¿Dónde está la estación?','Where is the station?'],['Todo recto y luego a la derecha.','Straight on and then right.']],
+ pit:['“Hay el banco” → <b>hay un</b> banco, or <b>el</b> banco <b>está</b> allí.','“Está un bar aquí” → <b>Hay</b> un bar aquí.','<i>derecha</i> is right; in Latin America <i>derecho</i> means straight on, so <b>todo recto</b> is safest in Spain.'],drill:{v:'z-town'},
+ mat:'A simple drawn map of an imaginary town with eight places; pictures of the places.',hw:'Describe your own street in five sentences with hay and está.',
+ ses:[
+  ST('Warm-up: things',5,'The learner names five objects in the room with el/la and makes two of them plural.',[],'',''),
+  ST('Places in town',10,'Teach the places with pictures: model, the learner repeats, then you point and they name.',['el banco','la farmacia','el supermercado','la estación','el hotel','el baño','el restaurante','la plaza'],'Point at four pictures at random: right word with its article.',''),
+  ST('Hay vs está',10,'Using the map, model hay for what exists and está for where a known place is. The learner completes your sentences, then makes their own about the map.',['En la plaza hay un banco.','Hay dos restaurantes.','El hotel está cerca de la estación.','¿Dónde está el baño?'],'“Is there a bank? / Where is the bank?” → ¿Hay un banco? / ¿Dónde está el banco?','If they keep saying “hay el”, write hay + un/una in one colour and el/la + está in another.'),
+  ST('Directions with your body',10,'Say a direction; the learner points or turns. Then they give you directions to walk across the room.',['a la derecha','a la izquierda','todo recto','cerca — lejos','aquí — allí'],'Mix them quickly: do they react correctly to izquierda vs derecha?',''),
+  ST('Map task',20,'The learner is a tourist at the station. They ask for five places; you give directions and they trace the route. Then swap: you ask, they direct.',['Perdona, ¿hay un supermercado por aquí?','Sí, todo recto y a la izquierda.','¿Está lejos? — No, está muy cerca.'],'They reach all five places and give at least two sets of directions themselves.','Let them point while speaking in the giving-directions round.'),
+  ST('Wrap-up',5,'Correct up to three errors. Set homework.',[],'','')]},
+{id:'z-cafe',lvl:'A0',t:'At the café: ordering and paying',can:'Order food and drink, ask for the bill and understand the price.',
+ notes:['Ordering: <i>Un café con leche, por favor.</i> / <i>Para mí, un té.</i> / <i>Quería un zumo de naranja.</i> (quería sounds softer than quiero). In Spain you will also hear <i>¿Me pone…?</i>','Asking: <i>¿Tienen bocadillos?</i> (Do you have…?) The waiter may ask <i>¿Algo más?</i> (Anything else?) → <i>No, nada más, gracias.</i>','Paying: <i>La cuenta, por favor.</i> / <i>¿Cuánto es?</i> / <i>¿Puedo pagar con tarjeta?</i>','Words: <i>café solo, café con leche, té, agua con gas / sin gas, cerveza, vino tinto, zumo (Spain) / jugo (Latin America), tostada, bocadillo</i>.'],
+ ex:[['Hola, para mí un café con leche, por favor.','Hi, a white coffee for me, please.'],['¿Tienen algo sin gluten?','Do you have anything gluten-free?'],['¿Algo más? — No, nada más, gracias.','Anything else? — No, nothing else, thanks.'],['La cuenta, por favor. ¿Puedo pagar con tarjeta?','The bill, please. Can I pay by card?']],
+ pit:['“Quiero un café” with no por favor sounds abrupt: add <b>por favor</b> or say <b>quería</b>.','<i>agua</i> is feminine but takes el: <i>el agua fría</i>.','The bill is <b>la cuenta</b>, not “el billete” (a ticket or banknote).'],drill:{v:'z-cafe'},
+ mat:'A one-page café menu with prices; play money or a notepad for the bill.',hw:'Order something in Spanish this week, even silently while queuing, and write down the dialogue you would have.',
+ ses:[
+  ST('Warm-up: places',5,'Ask whether there is a café near the learner’s home and where it is.',['¿Hay un café cerca de tu casa?','¿Dónde está?'],'',''),
+  ST('The menu',10,'Go through the menu: model each item, the learner repeats. Then describe an item (“es frío, es de naranja”) and they find it.',['un café solo','un café con leche','un té','agua con gas — sin gas','una cerveza','un zumo de naranja','una tostada','un bocadillo'],'Point at five items: they name them with un/una.',''),
+  ST('Model the dialogue',10,'Play waiter and customer (or tap Listen). The learner repeats line by line, then says the customer part while you are the waiter.',['Hola, buenos días. ¿Qué le pongo?','Para mí, un café con leche, por favor.','¿Algo más?','Sí, una tostada. ¿Cuánto es?','Son tres euros con cincuenta.'],'',''),
+  ST('Swap the item',10,'Substitution drill: call out an item or situation; the learner says the full line with it. Speed up.',['Quería un té, por favor.','¿Tienen zumo de naranja?','No, nada más, gracias.','La cuenta, por favor.'],'They switch un/una correctly for each item.',''),
+  ST('Role-play: the café',20,'Three rounds: the learner orders for themselves; then for two people, asking for something not on the menu; then the learner is the waiter and you are the customer. Pay with the menu prices. Note errors.',['Para mí un té, y para mi amigo una cerveza.','¿Tienen algo sin gluten?','¿Puedo pagar con tarjeta?'],'They order, ask one question and pay without switching to English.','In round one let them keep the menu; take it away for round three.'),
+  ST('Wrap-up',5,'Correct up to three errors. Set homework.',[],'','')]},
+{id:'z-time',lvl:'A0',t:'Days, dates and telling the time',can:'Say the day, the date and the time, and when something happens.',
+ notes:['Days (lowercase): <i>lunes, martes, miércoles, jueves, viernes, sábado, domingo</i>. <i>el lunes</i> = on Monday; <i>los lunes</i> = on Mondays.','Months (lowercase): <i>enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre</i>.','Dates: <i>Hoy es lunes, 3 de marzo.</i> Ask: <i>¿Qué día es hoy?</i>','Time: <i>¿Qué hora es?</i> — <i>Es la una.</i> / <i>Son las dos, son las tres…</i> Add <i>y cuarto</i> (:15), <i>y media</i> (:30), <i>menos cuarto</i> (:45), or <i>y diez, menos veinte</i>.','When something happens: <i>a las</i> + time: <i>La clase es a las seis.</i>'],
+ ex:[['¿Qué día es hoy? — Hoy es viernes.','What day is it? — It’s Friday.'],['Mi cumpleaños es el 12 de mayo.','My birthday is on the 12th of May.'],['Son las tres y media.','It’s half past three.'],['La reunión es el lunes a las diez.','The meeting is on Monday at ten.']],
+ pit:['“En lunes” → <b>el</b> lunes.','“Es las tres” → <b>Son</b> las tres (only <i>es la una</i> is singular).','Days and months are lowercase in Spanish.'],drill:{v:'z-time'},
+ mat:'A clock face with movable hands (or a drawn one); a blank weekly schedule for each of you.',hw:'Each morning say the full date and the time aloud. Review the “Days and time” deck.',
+ ses:[
+  ST('Warm-up: café',5,'Quick café exchange: you are the waiter; the learner orders two things and pays.',['¿Qué le pongo?'],'',''),
+  ST('Days of the week',10,'Chant the days twice; then ask what day it was yesterday, is today and is tomorrow. The learner asks you too.',['lunes, martes, miércoles, jueves','viernes, sábado, domingo','¿Qué día es hoy?','Hoy es martes. Mañana es miércoles.'],'“If today is jueves, what is tomorrow?” → viernes.',''),
+  ST('Months and dates',10,'Go through the months season by season. The learner asks your birthday and tells you theirs.',['enero, febrero, marzo','¿Cuándo es tu cumpleaños?','Mi cumpleaños es el doce de mayo.'],'They give a full date: el + number + de + month.',''),
+  ST('Telling the time',15,'With the clock: o’clock first, then y cuarto, y media, menos cuarto, then minutes. Set times and the learner says them. Swap: they set, you say (make a few mistakes for them to catch).',['Es la una.','Son las cuatro.','Son las cinco y cuarto.','Son las seis y media.','Son las ocho menos cuarto.'],'Set 1:30 and 7:45: “Es la una y media”, “Son las ocho menos cuarto”.','If menos cuarto is too much, accept “las siete y cuarenta y cinco” for now.'),
+  ST('Find a time to meet',15,'Each of you fills a blank week with five plans, kept secret. Ask each other questions to find a time when both are free for a coffee.',['¿Qué haces el miércoles?','El miércoles a las siete tengo yoga.','¿Estás libre el viernes a las seis?','Sí, perfecto.'],'They find a shared free slot using only Spanish.','Give them “tengo + activity” as a fixed chunk; no new verbs needed.'),
+  ST('Wrap-up',5,'Correct up to three errors. Set homework.',[],'','')]},
+{id:'z-family',lvl:'A0',t:'Family and describing people',can:'Talk about your family: who they are, their names and ages, and what they are like.',
+ notes:['Family: <i>el padre, la madre, los padres</i> (parents), <i>el hermano, la hermana</i>, <i>el hijo, la hija</i>, <i>la pareja</i> (partner), <i>el abuelo, la abuela</i>.','The masculine plural covers mixed groups: <i>tengo dos hermanos</i> can mean a brother and a sister.','<i>Tengo</i> / <i>no tengo</i>: <i>Tengo una hija. No tengo hermanos.</i>','Possessives: <i>mi</i> (my), <i>tu</i> (your), <i>su</i> (his/her/their); plural <i>mis, tus, sus</i>: <i>mis padres</i>.','Describe with <i>es</i> / <i>son</i>, and make the adjective agree: <i>mi hermano es alto</i>, <i>mi hermana es alta</i>, <i>mis padres son simpáticos</i>.'],
+ ex:[['Tengo dos hermanos: Marta y Luis.','I have two siblings: Marta and Luis.'],['Mi madre se llama Elena y tiene sesenta años.','My mother is called Elena and she’s sixty.'],['Mis hijos son muy divertidos.','My children are really fun.'],['¿Tienes hermanos? — No, soy hijo único.','Do you have siblings? — No, I’m an only child.']],
+ pit:['“Mi hermanos” → <b>mis</b> hermanos.','“Mi hermana es alto” → alt<b>a</b>: the adjective agrees.','“Tiene 60” → tiene 60 <b>años</b>.'],drill:{v:'z-family'},
+ mat:'Your own family tree on paper (real or invented); the learner’s photo, or a sheet to draw theirs.',hw:'Write six sentences about your family and record yourself reading them.',
+ ses:[
+  ST('Warm-up: time',5,'Ask the date, the time, and what the learner does on Saturday.',['¿Qué día es hoy?','¿Qué hora es?'],'',''),
+  ST('My family tree',10,'Present your family tree: point and name each person. The learner repeats the family words, then answers questions about your tree.',['Este es mi padre. Se llama Juan.','Esta es mi hermana, Ana.','¿Quién es Ana? — Es tu hermana.'],'Ask about three people: the right family word each time.',''),
+  ST('Tengo / no tengo',10,'Ask yes/no questions about family; the learner answers with tengo or no tengo and asks you back.',['¿Tienes hermanos?','Sí, tengo un hermano.','No, no tengo hijos.','Soy hijo único. — Soy hija única.'],'',''),
+  ST('Mi, tu, mis, tus',10,'Point at people on your tree and theirs, alternating: mi padre, tu padre, mis abuelos, tus hermanos. The learner completes.',['mi madre — tu madre','mis padres — tus padres','su hermano'],'“Your parents?” → tus padres.',''),
+  ST('What are they like?',10,'Teach six adjectives with gestures. Describe people on your tree; the learner describes theirs, making the adjective agree.',['Mi hermano es alto y simpático.','Mi abuela es muy divertida.','Mis padres son jóvenes.'],'At least three correct agreements (-o, -a, -os).','Write the endings -o, -a, -os, -as on a card as a support.'),
+  ST('Present your family',10,'The learner presents their family (photo or drawn tree) for two minutes without interruption. Then ask five follow-up questions.',['¿Cómo se llama tu madre?','¿Cuántos años tiene?','¿Dónde vive?','¿Cómo es?'],'They speak for two minutes with a name, age and description for each person.',''),
+  ST('Wrap-up',5,'Correct up to three errors. Point out what they can now do: greet, introduce themselves, count, order, find places, talk about time and family. Set homework.',[],'','')]},
+{id:'a1-basics',lvl:'A1',t:'Introducing yourself: ser, estar, tener',can:'Give your name, origin, job and how you are; ask others the same.',
+ notes:['<b>Ser</b> for identity, origin, profession, nationality: <i>Soy ingeniera. Somos de Chile.</i>','<b>Estar</b> for how you are right now and where things are: <i>Estoy cansado. ¿Dónde está la estación?</i>','<b>Tener</b> covers age and many physical states English does with “to be”: <i>tengo 34 años, tengo hambre, tengo frío, tengo prisa</i>.','Spanish drops subject pronouns: the verb ending already says who. Use <i>yo, tú</i> only for contrast or emphasis.'],
+ ex:[['Me llamo Ana y soy de Valencia.','My name is Ana and I’m from Valencia.'],['Trabajo como diseñador, pero hoy estoy en casa.','I work as a designer, but today I’m at home.'],['Tengo treinta años y tengo mucha prisa.','I’m thirty and I’m in a real hurry.']],
+ pit:['“Soy 30 años” → <b>Tengo</b> 30 años.','“Estoy médico” → <b>Soy</b> médico (no article with professions after ser).'],drill:{c:'serestar'}},
+{id:'a1-pres',lvl:'A1',t:'Regular present tense',can:'Describe your routine, work and habits in the present.',
+ notes:['Drop -ar/-er/-ir and add: -ar <i>o, as, a, amos, áis, an</i>; -er <i>o, es, e, emos, éis, en</i>; -ir <i>o, es, e, imos, ís, en</i>.','The present also covers near-future plans: <i>Mañana trabajo desde casa.</i>','It translates “I do”, “I am doing” and “I do do”: <i>¿Qué haces?</i> can mean “What are you doing?”'],
+ ex:[['Vivo en el centro y trabajo en una consultora.','I live in the centre and work at a consultancy.'],['¿Comes en la oficina o en casa?','Do you eat at the office or at home?']],
+ pit:['Don’t translate “do” in questions: “¿Haces tú hablas…?” → <b>¿Hablas…?</b>'],drill:{t:['pres']}},
+{id:'a1-agree',lvl:'A1',t:'Gender, articles and agreement',can:'Use nouns with the right article and make adjectives agree.',
+ notes:['Most -o nouns are masculine, most -a feminine, but learn the article with every noun: <i>el día, el mapa, el problema, la mano, la foto</i>.','-ción, -dad, -tud are feminine; -ma words from Greek are often masculine (<i>el sistema, el tema</i>).','Adjectives follow the noun and agree in gender and number: <i>unas reuniones largas</i>.','Feminine nouns starting with stressed <i>a-</i> take <i>el</i> in the singular: <i>el agua fría, las aguas</i>.'],
+ ex:[['El problema es que la reunión es muy larga.','The problem is that the meeting is very long.'],['Tengo unas ideas interesantes.','I have some interesting ideas.']],
+ pit:['“La problema” → <b>el</b> problema.','“Las personas interesantes” agrees with <i>personas</i> even when they’re men.']},
+{id:'a1-gustar',lvl:'A1',t:'Gustar and verbs like it',can:'Say what you like, love, care about and find annoying.',
+ notes:['The thing liked is the grammatical subject: <i>Me gusta el café</i> / <i>Me gustan los lunes</i>.','Pronouns: <i>me, te, le, nos, os, les</i>. Clarify or stress with <i>a mí, a ella, a mis padres</i>.','Same pattern: <i>encantar, interesar, importar, molestar, doler, faltar, quedar</i>.'],
+ ex:[['A mi jefa le molestan las reuniones sin agenda.','Meetings without an agenda annoy my boss.'],['Nos interesa mucho el proyecto.','We’re very interested in the project.']],
+ pit:['“Yo gusto el café” → <b>Me gusta</b> el café.','Plural thing → plural verb: me gusta<b>n</b> las películas.']},
+{id:'a1-stem',lvl:'A1',t:'Stem-changing and yo-irregular verbs',can:'Use the most frequent irregular verbs in the present.',
+ notes:['Boot verbs change the stem in all forms except nosotros/vosotros: e→ie (<i>quiero</i>), o→ue (<i>puedo</i>), e→i (<i>pido</i>), u→ue (<i>juego</i>).','Yo-irregulars: <i>hago, pongo, salgo, traigo, conozco, sé, veo, doy</i>.','Both at once: <i>tengo/tienes, vengo/vienes, digo/dices</i>.'],
+ ex:[['No puedo ir hoy, pero quiero ir mañana.','I can’t go today, but I want to go tomorrow.'],['Siempre pido lo mismo.','I always order the same thing.']],
+ pit:['“Podemos” keeps the o: <b>no</b> stem change in nosotros.'],drill:{t:['pres']}},
+{id:'a1-ira',lvl:'A1',t:'Near future: ir a + infinitive',can:'Talk about plans and intentions.',
+ notes:['<i>ir</i> (voy, vas, va, vamos, vais, van) + <i>a</i> + infinitive.','Pair with time expressions: <i>esta tarde, el fin de semana, la semana que viene</i>.','Pronouns can go before <i>ir</i> or attach to the infinitive: <i>Lo voy a llamar / Voy a llamarlo</i>.'],
+ ex:[['Esta tarde voy a terminar el informe.','This afternoon I’m going to finish the report.'],['¿Vas a venir a la cena?','Are you going to come to the dinner?']],
+ pit:['Don’t drop the <i>a</i>: “Voy terminar” → Voy <b>a</b> terminar.']},
+{id:'a2-pret',lvl:'A2',t:'Preterite: completed events',can:'Narrate what happened yesterday, last week or on a trip.',
+ notes:['-ar: <i>é, aste, ó, amos, asteis, aron</i>; -er/-ir: <i>í, iste, ió, imos, isteis, ieron</i>.','Strong stems take unstressed endings: <i>tuve, estuve, pude, puse, supe, quise, vine, hice (hizo), dije, traje</i>.','<i>ser</i> and <i>ir</i> share forms: <i>fui, fuiste, fue…</i> Context tells them apart.','Spelling: <i>busqué, llegué, empecé</i>; -ir stem changers shift in 3rd person: <i>pidió, durmieron</i>.'],
+ ex:[['El lunes llegué tarde porque perdí el tren.','On Monday I arrived late because I missed the train.'],['¿Qué hiciste el fin de semana?','What did you do at the weekend?']],
+ pit:['No accent on strong forms: “tuvé” → <b>tuve</b>, “hizó” → <b>hizo</b>.'],drill:{t:['pret']}},
+{id:'a2-imp',lvl:'A2',t:'Imperfect: background and habits',can:'Describe how things were and what you used to do.',
+ notes:['-ar: <i>aba, abas, aba, ábamos, abais, aban</i>; -er/-ir: <i>ía, ías, ía, íamos, íais, ían</i>.','Only three irregulars: <i>ser (era), ir (iba), ver (veía)</i>.','Use it for descriptions, age, time, ongoing actions and repeated past habits (“used to”, “would”).'],
+ ex:[['Cuando vivía en Lima, iba al trabajo en bicicleta.','When I lived in Lima, I used to cycle to work.'],['Eran las ocho y llovía.','It was eight o’clock and it was raining.']],
+ pit:['“Used to” is the imperfect, not <i>usar</i>: “Usaba ir” → <b>Iba</b>.'],drill:{t:['imp']}},
+{id:'a2-pi',lvl:'A2',t:'Preterite vs imperfect',can:'Tell a story with background and events in the right tenses.',
+ notes:['Preterite moves the story forward: bounded, completed events.','Imperfect paints the scene: what was going on, what things were like.','Classic frame: <i>Estaba en la ducha cuando sonó el teléfono</i>.','Meaning shifts: <i>sabía</i> (knew) vs <i>supe</i> (found out); <i>conocía</i> (knew) vs <i>conocí</i> (met); <i>no quería</i> (didn’t want) vs <i>no quise</i> (refused).'],
+ ex:[['Hacía sol, así que salimos a dar un paseo.','It was sunny, so we went out for a walk.'],['Conocí a mi socio cuando trabajaba en Bogotá.','I met my business partner when I was working in Bogotá.']],
+ pit:['A long duration doesn’t make it imperfect: <i>Viví diez años en México</i> (closed period).'],drill:{c:'pretimp'}},
+{id:'a2-obj',lvl:'A2',t:'Direct and indirect object pronouns',can:'Avoid repetition by replacing nouns with pronouns.',
+ notes:['Direct: <i>lo, la, los, las</i>. Indirect: <i>le, les</i> (plus <i>me, te, nos, os</i> for both).','Order is indirect before direct: <i>Me lo dio.</i>','<i>le/les</i> becomes <i>se</i> before lo/la: <i>Se lo envié</i> (not “le lo”).','Attach to infinitives, gerunds and affirmative commands: <i>Envíamelo. Estoy leyéndolo.</i>'],
+ ex:[['¿El informe? Se lo mando a Marta esta tarde.','The report? I’ll send it to Marta this afternoon.'],['Dímelo cuando lo sepas.','Tell me when you know.']],
+ pit:['“Le lo dije” → <b>Se lo</b> dije.']},
+{id:'a2-refl',lvl:'A2',t:'Reflexive and pronominal verbs',can:'Describe routines and changes of state.',
+ notes:['Routine: <i>levantarse, ducharse, vestirse, acostarse</i>.','Change of state: <i>ponerse nervioso, quedarse dormido, darse cuenta de</i>.','Meaning changes: <i>ir/irse</i> (go/leave), <i>dormir/dormirse</i> (sleep/fall asleep), <i>llevar/llevarse bien</i>.'],
+ ex:[['Me quedé dormido y llegué tarde.','I overslept and arrived late.'],['Nos llevamos muy bien con los vecinos.','We get on really well with the neighbours.']],
+ pit:['Body parts use the article, not a possessive: <i>Me lavo <b>las</b> manos</i>.']},
+{id:'a2-pp',lvl:'A2',t:'Por vs para',can:'Express purpose, cause, deadlines, routes and exchange correctly.',
+ notes:['<b>Para</b>: purpose, destination, deadline, recipient, opinion — where something is headed.','<b>Por</b>: cause, motive, route, means, exchange, duration, “per” — where something comes from or passes through.','Fixed: <i>por fin, por ejemplo, por cierto, por lo menos, para siempre</i>.'],
+ ex:[['Lo necesito para el viernes.','I need it by Friday.'],['Te lo cambio por el mío.','I’ll swap it for mine.']],
+ pit:['“Gracias para todo” → Gracias <b>por</b> todo.'],drill:{c:'porpara'}},
+{id:'b1-subj',lvl:'B1',t:'Present subjunctive: wishes and advice',can:'Make recommendations and express wishes about other people.',
+ notes:['Form: take the yo present, drop -o, swap vowel: -ar → -e, -er/-ir → -a (<i>tengo → tenga, hablo → hable</i>).','Irregulars: <i>sea, vaya, esté, dé, sepa, haya</i>.','Trigger: one subject wants/advises/asks something of a different subject: <i>Quiero que vengas.</i> Same subject → infinitive: <i>Quiero venir.</i>','Also after <i>ojalá, es importante que, te recomiendo que, espero que</i>.'],
+ ex:[['Te recomiendo que hables con recursos humanos.','I recommend you talk to HR.'],['Ojalá no haya tráfico.','Hopefully there won’t be traffic.']],
+ pit:['“Quiero que tú vienes” → Quiero que <b>vengas</b>.'],drill:{t:['subj']}},
+{id:'b1-sub2',lvl:'B1',t:'Subjunctive vs indicative',can:'Distinguish belief from doubt, and fact from feeling.',
+ notes:['Belief/certainty → indicative: <i>Creo que tiene razón. Es verdad que…</i>','Doubt, denial, negated belief → subjunctive: <i>No creo que tenga razón. Dudo que…</i>','Emotion/judgement about something → subjunctive: <i>Me alegra que estés aquí. Es raro que no llame.</i>','Unknown or nonexistent antecedent → subjunctive: <i>Busco un piso que tenga terraza.</i>'],
+ ex:[['Es obvio que está cansada, pero no creo que lo admita.','It’s obvious she’s tired, but I don’t think she’ll admit it.']],
+ pit:['Questions with <i>¿Crees que…?</i> usually take indicative in everyday speech.'],drill:{c:'subj'}},
+{id:'b1-futcond',lvl:'B1',t:'Future and conditional',can:'Make predictions, polite requests and guesses about the present or past.',
+ notes:['Both attach to the full infinitive: <i>hablaré, hablaría</i>. Shared irregular stems: <i>tendr-, pondr-, saldr-, vendr-, podr-, sabr-, habr-, querr-, dir-, har-</i>.','Future of probability: <i>¿Dónde estará Luis? — Estará en el atasco.</i>','Conditional for politeness and advice: <i>¿Podrías…? Yo que tú, hablaría con ella.</i>','Conditional of probability in the past: <i>Serían las diez.</i> (It must have been about ten.)'],
+ ex:[['¿Te importaría cerrar la ventana?','Would you mind closing the window?'],['No contesta; estará en una reunión.','He’s not answering; he must be in a meeting.']],
+ pit:['Spoken Spanish prefers <i>ir a</i> for plans; the future sounds more formal or predictive.'],drill:{t:['fut','cond']}},
+{id:'b1-perf',lvl:'B1',t:'Present perfect vs preterite',can:'Talk about experiences and recent events in a regionally appropriate way.',
+ notes:['<i>haber</i> + participle: <i>he trabajado, has comido, ha vivido</i>. Irregular participles: <i>hecho, dicho, visto, puesto, escrito, vuelto, abierto, roto, muerto</i>.','Spain: perfect for today/this week/unfinished periods (<i>Hoy he tenido tres reuniones</i>), preterite for closed periods.','Most of Latin America uses the preterite for recent completed events; the perfect is for life experience or continuing situations.'],
+ ex:[['¿Has estado alguna vez en Oaxaca?','Have you ever been to Oaxaca?'],['Esta semana he dormido fatal.','I’ve slept terribly this week.']],
+ pit:['Nothing goes between haber and the participle: “He ya comido” → <b>Ya he comido</b>.']},
+{id:'b1-serestar',lvl:'B1',t:'Ser vs estar beyond the basics',can:'Use adjectives that change meaning with ser or estar.',
+ notes:['Events take place with <b>ser</b>: <i>La boda es en Sevilla.</i>','Results of actions with <b>estar</b>: <i>La puerta está abierta.</i>','Meaning shifts: <i>ser listo/estar listo</i> (clever/ready), <i>ser aburrido/estar aburrido</i> (boring/bored), <i>ser rico/estar rico</i> (wealthy/tasty), <i>ser malo/estar malo</i> (bad/ill).'],
+ ex:[['La comida está riquísima.','The food is delicious.'],['El evento es en el auditorio.','The event is in the auditorium.']],
+ pit:['“Estoy aburrido” means bored, not boring.'],drill:{c:'serestar'}},
+{id:'b1-rel',lvl:'B1',t:'Relative clauses',can:'Link ideas into longer, precise sentences.',
+ notes:['<i>que</i> is the default for people and things.','After a preposition: <i>el/la/los/las que</i> or <i>quien(es)</i> for people: <i>la persona con la que hablé</i>.','<i>lo que</i> = “what/which” referring to an idea: <i>Lo que más me preocupa es el plazo.</i>','<i>donde</i> for places, <i>cuyo/a</i> for “whose” (agrees with the thing owned).'],
+ ex:[['El cliente con el que hablamos ayer ha firmado.','The client we spoke to yesterday has signed.']],
+ pit:['Never end a clause with a preposition: move it before the relative.']},
+{id:'b2-subjtime',lvl:'B2',t:'Subjunctive in time and purpose clauses',can:'Talk about future conditions, purposes and concessions.',
+ notes:['Future-pointing time clauses take subjunctive: <i>cuando, en cuanto, hasta que, antes de que (always), después de que</i>.','Habitual or past → indicative: <i>Cuando llego a casa, ceno.</i>','Always subjunctive: <i>para que, a menos que, con tal de que, sin que, antes de que</i>.','<i>Aunque</i> + indicative states a fact; + subjunctive concedes a possibility or dismisses it.'],
+ ex:[['Avísame en cuanto sepas algo.','Let me know as soon as you know anything.'],['Te lo explico para que no te pierdas.','I’ll explain it so you don’t get lost.']],
+ pit:['“Cuando llegaré” → cuando <b>llegue</b>: never future after cuando.'],drill:{c:'subj'}},
+{id:'b2-impsubj',lvl:'B2',t:'Imperfect subjunctive and hypotheticals',can:'Discuss unreal situations and report past wishes.',
+ notes:['Form: 3rd person plural preterite, drop -ron, add <i>-ra, -ras, -ra, -ramos, -rais, -ran</i> (<i>tuvieron → tuviera</i>). Nosotros takes an accent: <i>tuviéramos</i>.','Si + imperfect subjunctive, conditional: <i>Si tuviera tiempo, aprendería portugués.</i>','After past triggers: <i>Me pidió que lo revisara.</i>','Politeness: <i>Quisiera reservar una mesa.</i>'],
+ ex:[['Si fuera tú, pediría un aumento.','If I were you, I’d ask for a raise.']],
+ pit:['Never conditional after <i>si</i>: “Si tendría” → Si <b>tuviera</b>.']},
+{id:'b2-se',lvl:'B2',t:'Passive and impersonal se',can:'Describe processes and rules without naming who does them.',
+ notes:['Passive se agrees with the thing: <i>Se vende piso. Se venden pisos.</i>','Impersonal se with people/intransitives is always singular: <i>Se vive bien aquí. Se contrató a dos personas.</i>','Accidental se: <i>Se me olvidó la llave. Se nos rompió el portátil.</i> — distances you from blame.','<i>ser</i> + participle passive exists but is mostly written/formal.'],
+ ex:[['Aquí se habla inglés y francés.','English and French are spoken here.'],['Se me cayó el móvil.','I dropped my phone.']],
+ pit:['“Yo olvidé las llaves” is fine but blunt; natives often say <i>se me olvidaron</i>.']},
+{id:'b2-rep',lvl:'B2',t:'Reported speech',can:'Pass on what others said, asked and requested.',
+ notes:['Backshift when the reporting verb is past: present → imperfect, preterite → pluperfect, future → conditional.','Commands become subjunctive: <i>“Llámame” → Me dijo que lo llamara.</i>','Questions: <i>Me preguntó si/dónde/cuándo…</i>','Adjust time words: <i>hoy → ese día, mañana → al día siguiente</i>.'],
+ ex:[['Dijo que llegaría tarde y que empezáramos sin él.','He said he’d be late and that we should start without him.']],
+ pit:['Requests aren’t reported with infinitive like English “told me to”: <i>Me dijo <b>que</b> fuera</i>.']},
+{id:'b2-conn',lvl:'B2',t:'Connectors for argument',can:'Structure an opinion: contrast, concede, give consequences.',
+ notes:['Contrast: <i>sin embargo, no obstante, en cambio, por otro lado</i>.','Consequence: <i>por lo tanto, así que, de ahí que (+ subj.)</i>.','Concession: <i>aunque, a pesar de que, si bien</i>.','Reformulating: <i>es decir, o sea, en otras palabras</i>. Adding: <i>además, es más, incluso</i>.'],
+ ex:[['El plan es caro; sin embargo, a largo plazo nos ahorra dinero.','The plan is expensive; however, in the long run it saves us money.']],
+ pit:['<i>Sin embargo</i> needs punctuation around it, like “however”.'],drill:{v:'conn'}},
+{id:'b2-reg',lvl:'B2',t:'Register: tú, usted and softening',can:'Adjust formality and make requests sound polite, not abrupt.',
+ notes:['<i>Usted</i> with strangers, clients, older people — expectations vary: Spain uses tú quickly; parts of Latin America keep usted longer.','Soften with conditional and imperfect: <i>¿Podría…? Quería preguntarle…</i>','Hedges: <i>a lo mejor, igual, tal vez (+ subj.)</i>; <i>¿Te importa si…?</i>','Imperatives are normal in Spanish service contexts (<i>Ponme un café</i>) but add <i>por favor</i> and tone.'],
+ ex:[['Perdone, ¿le importaría repetirlo más despacio?','Excuse me, would you mind repeating that more slowly?']],
+ pit:['Mixing tú and usted in one message sounds careless — pick one.']}
+];
+const LEVELS=['A0','A1','A2','B1','B2'];
+const LVN={A0:'Zero'},lvN=l=>LVN[l]||l;
+
+/* ---------- content: teacher briefings ---------- */
+const BRIEFS={
+'z-sounds':{why:'Confidence. Once learners can read Spanish aloud, every later unit is easier and new words stop being scary. This session is about sounds, not meaning.',focus:['Short, clean vowels: this matters more than any consonant.','The silent h.','The stress rule, so they say words with the right rhythm.'],skip:'Phonetic symbols, regional accents beyond your own, and perfecting the rolled rr. It comes with time.',qs:[['Why does c sound different in Spain?','Both are correct. Most of Spain says “th” for z and ce/ci; Latin America says “s”. Pick one and be consistent.'],['Do I have to roll my r?','Eventually, for rr. A single tapped r is enough to be understood for now.'],['Why do some words have accents?','They show the stress when the normal rule doesn’t apply, and tell apart pairs like si (if) and sí (yes).']]},
+'z-greet':{why:'The first real exchanges, and politeness. Learners leave able to open and close any conversation.',focus:['Buenos días but buenas tardes and buenas noches.','Answering ¿qué tal? and asking back with ¿y tú?','Tú with friends, usted with older strangers: just the idea, through two phrases.'],skip:'The grammar of estar. ¿Cómo estás? and ¿cómo está usted? are fixed phrases today.',qs:[['When does tarde become noche?','Roughly when it gets dark. In Spain the afternoon runs late, often until 8 or 9 p.m.'],['Should I use tú or usted with you?','Agree on tú between you; practise usted in the role-plays.'],['Why the upside-down question mark?','It tells the reader a question is starting, because Spanish word order often doesn’t change in questions.']]},
+'z-survival':{why:'Control. With these phrases the learner never gets stuck in silence again, and you can stay in Spanish more of the time.',focus:['The six phrases, said in Spanish from now on.','Spelling with letter names, especially vowels, ge, jota and hache.'],skip:'The verb poder (puedes is a fixed phrase) and old letters like ch and ll.',qs:[['Why puedes and puede?','Puedes is for someone you call tú, puede for usted. Learn both as phrases for now.'],['Entiendo or comprendo?','Both are correct; entiendo is far more common in speech.']]},
+'z-name':{why:'The first exchange of personal information, the start of every conversation with a new person.',focus:['Me llamo and ¿cómo te llamas?','Soy de (from) vs vivo en (in).','Rising intonation in questions.'],skip:'Full conjugation of llamarse or ser. Me llamo, te llamas and se llama are chunks.',qs:[['Why “me” llamo?','Literally “I call myself”. Treat it as a fixed phrase.'],['Can I say mi nombre es?','Yes. It’s correct, just a bit formal.'],['Encantado or encantada?','It matches the person speaking: men say encantado, women encantada.']]},
+'z-num':{why:'Numbers are everywhere: prices, times, phone numbers, age. Learners need them fast and automatic.',focus:['0–15 instantly, without counting up.','Tengo… años for age.','16–29 as one word; y from 30.'],skip:'Numbers above 100 and ordinal numbers (primero, segundo).',qs:[['Why tengo for age?','Spanish says you “have” years. It also uses tener for hunger and cold: tengo hambre, tengo frío.'],['Why un euro but veintiún euros?','Uno shortens to un before a masculine noun, also inside 21, 31 and so on.']]},
+'z-things':{why:'Articles and gender appear in every sentence from now on. Building the habit of learning el or la with each noun saves months of errors.',focus:['Learning each noun with its article.','-o usually masculine, -a usually feminine, plus a few exceptions.','Plurals with -s and -es.'],skip:'Long lists of gender rules and the neuter lo.',qs:[['How do I know if a word is masculine?','Usually -o is masculine and -a feminine; otherwise learn the article with the word.'],['Why el agua if it’s feminine?','Feminine words starting with a stressed a take el in the singular: el agua, las aguas.'],['What about people?','Many change only the article: el estudiante, la estudiante.']]},
+'z-town':{why:'The first real-world task: finding things. It also starts the hay / está distinction learners will need for years.',focus:['Hay + un/una/number for what exists.','El/la + está for where a known thing is.','Right, left and straight on.'],skip:'Ser vs estar in general. Está is a chunk here: ¿dónde está?',qs:[['Why not es for location?','Location of things uses estar. The full ser vs estar story comes in A1.'],['Is hay singular or plural?','Both: hay un banco, hay dos bancos.']]},
+'z-cafe':{why:'The most common real task for anyone travelling. Success here is very motivating.',focus:['Polite ordering with por favor, quería or para mí.','Asking for the bill and understanding the price.'],skip:'The tense behind quería (it’s a polite chunk) and the verb poner behind ¿me pone?',qs:[['Isn’t quiero rude?','Not with por favor and a friendly tone; quería and ¿me pone…? just sound softer.'],['Zumo or jugo?','Zumo in Spain, jugo in Latin America.'],['Do I need to tip?','In Spain small tips are optional; in much of Latin America around 10% is usual. It varies, so check locally.']]},
+'z-time':{why:'Arranging to meet and understanding schedules, which learners need as soon as they use Spanish outside class.',focus:['Es la una, but son las dos, las tres…','El lunes means “on Monday”.','Y cuarto, y media, menos cuarto.'],skip:'The full verb hacer (¿qué haces? is a chunk) and the 24-hour clock.',qs:[['Why son for time?','Las tres stands for las tres horas, which is plural; la una is singular.'],['Do people use the 24-hour clock?','In timetables, yes. In speech they say las ocho de la tarde.']]},
+'z-family':{why:'The first longer talk about the learner’s own life, combining names, numbers and descriptions from earlier units.',focus:['Mis and tus before plural nouns.','Adjectives agreeing: alto, alta, altos.','Tiene … años.'],skip:'Comparatives (más alto que) and every possessive form at once.',qs:[['Does hermanos mean only brothers?','It means brothers, or brothers and sisters together.'],['Su means his, her and their?','Yes, and your for usted. Context makes it clear.'],['Esposo or marido?','Both mean husband. Pareja means partner and is neutral.']]}};
+UNITS.forEach(u=>{if(BRIEFS[u.id])u.brief=BRIEFS[u.id]});
+
+/* ---------- content: teaching techniques ---------- */
+const TECH=[
+{id:'model',n:'Modelling',kw:/model/i,what:'You say the word or sentence clearly, at natural speed, before the learner tries it.',how:['Say it twice at natural speed.','Say it once a little slower, without breaking up the rhythm.','Show the meaning with a gesture, object or picture.','Signal their turn with an open palm towards them.'],tip:'Don’t over-slow it: “ho… la” teaches the wrong rhythm. Practise the lines yourself with Listen before the lesson.'},
+{id:'repeat',n:'Repetition',kw:/repeat|chant/i,what:'The learner says what you said, to build mouth memory before they have to think.',how:['Model, then they repeat.','If a sound is wrong, repeat just that word and point to your mouth.','They repeat again. Three tries at most, then move on and come back later.'],tip:'Vary it so it doesn’t get boring: whisper it, say it fast, say it as a question.'},
+{id:'backchain',n:'Backchaining',kw:/backchain/i,what:'Building a long sentence from the end, so the learner keeps natural rhythm.',how:['Say the last chunk; they repeat: “¿Y tú?”','Add the chunk before it: “gracias. ¿Y tú?”','Add the next: “Bien, gracias. ¿Y tú?”'],tip:'Use it whenever a learner can’t get through a sentence of more than five words.'},
+{id:'elicit',n:'Eliciting',kw:/elicit|works? out|discover/i,what:'Getting the learner to notice the pattern or remember the word before you tell them. People remember what they work out.',how:['Show two or three examples.','Ask a guiding question: “What do you notice about the endings?”','Wait about five seconds in silence.','Give a hint. Only then tell them.'],tip:'Silence feels long to you but is thinking time for them. Don’t fill it.'},
+{id:'sub',n:'Substitution drill',kw:/substitution|swap/i,what:'The learner says the same sentence again and again, swapping in a new word you give them.',how:['Model the full sentence: “Quería un té, por favor.”','Say a cue: “café”. They say: “Quería un café, por favor.”','Speed up as they get it.','Mix in cues that change something else, such as una for a feminine noun.'],tip:'Keep the cues short, one or two words. Stop when it’s easy: that’s the point to move to a real task.'},
+{id:'tpr',n:'Gestures and pointing',kw:/gesture|point|with your body|flash/i,what:'Using the body, objects and pictures to carry meaning, so you don’t need English.',how:['Pick one gesture per word and always use the same one.','Point first, say the word second.','Then swap: you say the word, they point or do the action.'],tip:'Online, hold objects up to the camera or share pictures on screen.'},
+{id:'roleplay',n:'Role-play',kw:/role-play|scene/i,what:'A short, real-life scene where the learner uses the new language for a purpose.',how:['Set the scene in English: who they are, where, and what they want.','Give them 30 seconds to think.','Play the other role. Don’t correct; write errors down.','Swap roles, or repeat with a twist (something is sold out, the person is older and needs usted).'],tip:'If they freeze, say the first word of their line and let them finish.'},
+{id:'dict',n:'Dictation',kw:/dictation|writes? (it )?down|write the digits|writes the digits/i,what:'You say something and the learner writes it. It trains listening and spelling at the same time.',how:['Say each item twice at natural speed.','They write.','Show the answers and let them mark their own work.','Swap: they say, you write.'],tip:'Keep items short. Numbers, names and cities work well at zero.'},
+{id:'info',n:'Information gap',kw:/interview|secret|id card|find a time|each other/i,what:'Each person has information the other needs, so they have to ask real questions in Spanish to complete a task.',how:['Give each person their information, kept hidden.','Show the goal: fill the card, find a free time.','They ask; you answer only in Spanish.','Check the result together at the end.'],tip:'It’s the best way to make learners ask questions, not only answer them.'},
+{id:'later',n:'Correcting later',kw:/note errors|noted|error clinic|errors you noted|write up to three/i,what:'During speaking tasks you stay quiet and write errors down; you fix them together at the end.',how:['Write the learner’s exact words while they speak.','At the end, show up to three errors, without saying who said what.','Ask: “Can you fix this?” Let them try first.','Praise one thing they said well.'],tip:'Pick errors that matter for this unit or that keep coming back, not every small slip.'},
+{id:'warm',n:'Warm-up and recycling',kw:/warm-up/i,what:'An easy opening that gets the learner talking and reuses last session’s language.',how:['Greet them in Spanish and ask two or three easy questions.','Use something from last session: words, a phrase, an error from your reflection.','Keep it light; nothing new yet.'],tip:'Your reflection from last time, shown on the Run start screen, tells you what to recycle.'},
+{id:'read',n:'Reading aloud and shadowing',kw:/read(s)? (aloud|the|a list|each)|shadow/i,what:'The learner reads text aloud, or speaks along with you a split second behind.',how:['Read it yourself first.','The learner reads it alone; correct at most one sound per word.','Read it again together, with them shadowing your rhythm.'],tip:'Praise the sounds they get right; it builds confidence for speaking.'}];
+const techFor=s=>TECH.filter(t=>t.kw.test((s.n||'')+' '+(s.a||''))).slice(0,3);
+const techHTML=t=>`<details class="tech"><summary>How to: ${t.n}</summary><p style="margin:0 0 6px">${t.what}</p><ol>${t.how.map(x=>`<li>${x}</li>`).join('')}</ol>${t.tip?`<p class="muted" style="margin:0">${t.tip}</p>`:''}</details>`;
+
+/* ---------- content: verbs & conjugation engine ---------- */
+const PERS=['yo','tú','él / ella / usted','nosotros','vosotros','ellos / ustedes'];
+const TENSES=[{id:'pres',n:'Present'},{id:'pret',n:'Preterite'},{id:'imp',n:'Imperfect'},{id:'fut',n:'Future'},{id:'cond',n:'Conditional'},{id:'subj',n:'Present subjunctive'}];
+const V=(inf,en,o={})=>({inf,en,...o});
+const VERBS=[V('hablar','to speak'),V('trabajar','to work'),V('vivir','to live'),V('comer','to eat'),V('aprender','to learn'),V('escribir','to write'),V('necesitar','to need'),V('decidir','to decide'),V('llevar','to carry, to wear'),
+V('buscar','to look for'),V('llegar','to arrive'),V('empezar','to begin',{ch:'ie'}),V('pensar','to think',{ch:'ie'}),V('querer','to want',{ch:'ie',pret:'quis',fut:'querr'}),V('entender','to understand',{ch:'ie'}),
+V('preferir','to prefer',{ch:'ie'}),V('sentir','to feel',{ch:'ie'}),V('poder','to be able to',{ch:'ue',pret:'pud',fut:'podr'}),V('volver','to return',{ch:'ue'}),V('dormir','to sleep',{ch:'ue'}),V('encontrar','to find',{ch:'ue'}),
+V('jugar','to play',{ch:'uue'}),V('pedir','to ask for, to order',{ch:'i'}),V('repetir','to repeat',{ch:'i'}),V('seguir','to follow, to continue',{ch:'i',yo:'sigo'}),V('tener','to have',{ch:'ie',yo:'tengo',pret:'tuv',fut:'tendr'}),
+V('venir','to come',{ch:'ie',yo:'vengo',pret:'vin',fut:'vendr'}),V('hacer','to do, to make',{yo:'hago',pret:'hic',fut:'har'}),V('poner','to put',{yo:'pongo',pret:'pus',fut:'pondr'}),V('salir','to go out, to leave',{yo:'salgo',fut:'saldr'}),
+V('decir','to say',{ch:'i',yo:'digo',pret:'dij',fut:'dir'}),V('traer','to bring',{yo:'traigo',pret:'traj'}),V('conocer','to know (people, places)',{yo:'conozco'}),V('conducir','to drive',{yo:'conduzco',pret:'conduj'}),
+V('saber','to know (facts)',{yo:'sé',pret:'sup',fut:'sabr'}),V('estar','to be (state, location)',{pret:'estuv'}),V('ser','to be (identity)'),V('ir','to go'),V('dar','to give'),V('ver','to see'),V('haber','to have (auxiliary)',{pret:'hub',fut:'habr'}),
+V('leer','to read'),V('creer','to believe')];
+const FULL={
+ser:{pres:'soy eres es somos sois son',pret:'fui fuiste fue fuimos fuisteis fueron',imp:'era eras era éramos erais eran',subj:'sea seas sea seamos seáis sean'},
+ir:{pres:'voy vas va vamos vais van',pret:'fui fuiste fue fuimos fuisteis fueron',imp:'iba ibas iba íbamos ibais iban',subj:'vaya vayas vaya vayamos vayáis vayan'},
+estar:{pres:'estoy estás está estamos estáis están',subj:'esté estés esté estemos estéis estén'},
+dar:{pres:'doy das da damos dais dan',pret:'di diste dio dimos disteis dieron',subj:'dé des dé demos deis den'},
+ver:{pres:'veo ves ve vemos veis ven',pret:'vi viste vio vimos visteis vieron',imp:'veía veías veía veíamos veíais veían',subj:'vea veas vea veamos veáis vean'},
+haber:{pres:'he has ha hemos habéis han',subj:'haya hayas haya hayamos hayáis hayan'},
+saber:{subj:'sepa sepas sepa sepamos sepáis sepan'}};
+const END={pres:{ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},
+imp:{ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían']},
+fut:['é','ás','á','emos','éis','án'],cond:['ía','ías','ía','íamos','íais','ían'],
+subj:{ar:['e','es','e','emos','éis','en'],er:['a','as','a','amos','áis','an']}};
+const SHIFT={ie:['e','ie'],ue:['o','ue'],i:['e','i'],uue:['u','ue'],u:['o','u']};
+const WEAK={ie:'i',i:'i',ue:'u'};
+const BOOT=[0,1,2,5];
+const shift=(s,ch)=>{const[f,t]=SHIFT[ch];const i=s.lastIndexOf(f);return i<0?s:s.slice(0,i)+t+s.slice(i+1)};
+function conj(v,t){
+  const f=FULL[v.inf]?.[t]; if(f) return f.split(' ');
+  const inf=v.inf,ty=inf.slice(-2),base=inf.slice(0,-2),ch=v.ch;
+  const sp=s=>/car$/.test(inf)?s.replace(/c$/,'qu'):/gar$/.test(inf)?s.replace(/g$/,'gu'):/zar$/.test(inf)?s.replace(/z$/,'c'):s;
+  if(t==='pres'){const r=END.pres[ty].map((e,i)=>(ch&&BOOT.includes(i)?shift(base,ch):base)+e);if(v.yo)r[0]=v.yo;return r}
+  if(t==='pret'){
+    if(v.pret){const r=['e','iste','o','imos','isteis',/j$/.test(v.pret)?'eron':'ieron'].map(e=>v.pret+e);if(inf==='hacer')r[2]='hizo';return r}
+    if(ty==='ar')return['é','aste','ó','amos','asteis','aron'].map((e,i)=>(i===0?sp(base):base)+e);
+    if(/[aeo]$/.test(base))return['í','íste','yó','ímos','ísteis','yeron'].map(e=>base+e);
+    const w=ty==='ir'&&WEAK[ch]?shift(base,WEAK[ch]):base;
+    return['í','iste','ió','imos','isteis','ieron'].map((e,i)=>(i===2||i===5?w:base)+e);
+  }
+  if(t==='imp')return END.imp[ty==='ar'?'ar':'er'].map(e=>base+e);
+  if(t==='fut'||t==='cond')return END[t].map(e=>(v.fut||inf)+e);
+  if(t==='subj'){
+    const E=END.subj[ty==='ar'?'ar':'er'];
+    if(v.yo){const s=v.yo.replace(/o$/,'');return E.map(e=>s+e)}
+    return E.map((e,i)=>{let s=base;if(ch&&BOOT.includes(i))s=shift(base,ch);else if(ty==='ir'&&WEAK[ch])s=shift(base,WEAK[ch]);return(ty==='ar'?sp(s):s)+e});
+  }
+}
+const isIrr=v=>!!(FULL[v.inf]||v.ch||v.yo||v.pret||v.fut||/(car|gar|zar)$/.test(v.inf)||/[aeo]er$/.test(v.inf));
+
+/* ---------- content: vocabulary ---------- */
+const DECKS=[
+{id:'z-first',n:'First words: greetings and survival',w:`hello|hola
+good morning|buenos días
+good afternoon|buenas tardes
+good evening, good night|buenas noches
+how are you? (informal)|¿qué tal?;¿cómo estás?
+fine, thanks|bien, gracias
+and you?|¿y tú?
+goodbye|adiós
+see you later|hasta luego
+please|por favor
+thank you|gracias
+you’re welcome|de nada
+sorry (I apologise)|lo siento;perdón
+I don’t understand|no entiendo
+can you repeat, please?|¿puedes repetir, por favor?
+slower, please|más despacio, por favor
+my name is…|me llamo
+I’m from…|soy de
+I live in…|vivo en
+nice to meet you|mucho gusto;encantado;encantada`},
+{id:'z-num',n:'Numbers',w:`one|uno
+two|dos
+three|tres
+four|cuatro
+five|cinco
+six|seis
+seven|siete
+eight|ocho
+nine|nueve
+ten|diez
+eleven|once
+twelve|doce
+fifteen|quince
+sixteen|dieciséis
+twenty|veinte
+twenty-one|veintiuno
+thirty|treinta
+fifty|cincuenta
+a hundred|cien
+how old are you?|¿cuántos años tienes?
+I’m thirty years old|tengo treinta años;tengo 30 años
+how much is it?|¿cuánto cuesta?;¿cuánto es?`},
+{id:'z-things',n:'Everyday things',w:`the book|el libro
+the table|la mesa
+the key|la llave
+the mobile phone|el móvil;el celular
+the pen|el bolígrafo;el boli
+the bag|el bolso;la bolsa
+the cup|la taza
+the window|la ventana
+the door|la puerta
+the day|el día
+the hand|la mano
+the map|el mapa
+the photo|la foto
+the chair|la silla
+what is this?|¿qué es esto?`},
+{id:'z-town',n:'Places and directions',w:`the bank|el banco
+the pharmacy|la farmacia
+the supermarket|el supermercado
+the station|la estación
+the toilet|el baño;los servicios
+the square|la plaza
+the street|la calle
+there is, there are|hay
+where is…?|¿dónde está?
+to the right|a la derecha
+to the left|a la izquierda
+straight on|todo recto;todo derecho
+near|cerca
+far|lejos
+here|aquí
+there|allí;ahí`},
+{id:'z-cafe',n:'At the café',w:`coffee with milk|café con leche
+black coffee|café solo
+tea|té
+water|el agua;agua
+sparkling water|agua con gas
+still water|agua sin gas
+beer|la cerveza;cerveza
+red wine|vino tinto;el vino tinto
+orange juice|zumo de naranja;jugo de naranja
+sandwich (on a baguette)|el bocadillo;bocadillo
+for me, …|para mí
+anything else?|¿algo más?
+nothing else, thanks|nada más, gracias
+the bill, please|la cuenta, por favor
+can I pay by card?|¿puedo pagar con tarjeta?`},
+{id:'z-time',n:'Days and time',w:`Monday|lunes;el lunes
+Tuesday|martes;el martes
+Wednesday|miércoles;el miércoles
+Thursday|jueves;el jueves
+Friday|viernes;el viernes
+Saturday|sábado;el sábado
+Sunday|domingo;el domingo
+today|hoy
+tomorrow|mañana
+yesterday|ayer
+what time is it?|¿qué hora es?
+it’s one o’clock|es la una
+it’s three o’clock|son las tres
+half past|y media
+quarter past|y cuarto
+quarter to|menos cuarto
+the week|la semana
+the month|el mes`},
+{id:'z-family',n:'Family',w:`the father|el padre
+the mother|la madre
+the parents|los padres
+the brother|el hermano
+the sister|la hermana
+the son|el hijo
+the daughter|la hija
+the grandmother|la abuela
+the grandfather|el abuelo
+the partner|la pareja
+my parents|mis padres
+your brother (informal)|tu hermano
+tall|alto;alta
+nice, friendly|simpático;simpática
+fun|divertido;divertida
+young|joven`},
+{id:'work',n:'Work and meetings',w:`the meeting|la reunión
+the deadline|el plazo;la fecha límite
+to postpone|aplazar;posponer
+the schedule, timetable|el horario
+the salary|el sueldo;el salario
+to hire|contratar
+to resign, quit (a job)|renunciar;dimitir
+the job interview|la entrevista de trabajo
+the colleague|el compañero de trabajo;la compañera de trabajo;el colega
+to be in charge of|encargarse de
+the task|la tarea
+to attach (a file)|adjuntar
+to sign (a contract)|firmar
+the company|la empresa
+the skill|la habilidad;la destreza
+to achieve|lograr;conseguir
+the goal|el objetivo;la meta
+the shift (at work)|el turno`},
+{id:'travel',n:'Travel and logistics',w:`the flight|el vuelo
+the delay|el retraso
+to miss (a train)|perder
+the luggage|el equipaje
+the boarding pass|la tarjeta de embarque
+the platform (train)|el andén
+one-way ticket|el billete de ida;el boleto de ida
+return ticket|el billete de ida y vuelta;el boleto de ida y vuelta
+to book|reservar
+the accommodation|el alojamiento
+to get lost|perderse
+the neighbourhood|el barrio
+the traffic jam|el atasco;el embotellamiento
+the receipt|el recibo;el ticket
+the change (coins back)|el cambio;la vuelta`},
+{id:'health',n:'Health',w:`the appointment|la cita
+the prescription|la receta
+I have a headache|me duele la cabeza
+to feel dizzy|marearse;estar mareado
+the fever|la fiebre
+the cough|la tos
+to be allergic to|ser alérgico a;ser alérgica a
+the health insurance|el seguro médico
+the side effect|el efecto secundario
+to recover|recuperarse
+to get sick|enfermarse;ponerse enfermo
+the bruise|el moretón;el moratón
+the painkiller|el analgésico
+to sprain (one's ankle)|torcerse el tobillo`},
+{id:'home',n:'Home and errands',w:`the rent|el alquiler;la renta
+the landlord|el casero;el propietario;el dueño
+the deposit|la fianza;el depósito
+to fix, repair|arreglar;reparar
+the plumber|el fontanero;el plomero
+the bill (utilities)|la factura
+to move (house)|mudarse
+the neighbour|el vecino;la vecina
+the washing machine|la lavadora
+the groceries|la compra;las compras
+to run errands|hacer recados;hacer mandados
+the bank account|la cuenta bancaria
+to withdraw money|sacar dinero;retirar dinero
+the lease|el contrato de alquiler`},
+{id:'conn',n:'Connectors and opinions',w:`however|sin embargo;no obstante
+therefore|por lo tanto;por eso
+although|aunque
+meanwhile|mientras tanto
+in fact|de hecho
+on the other hand|por otro lado;en cambio
+as far as I know|que yo sepa
+it seems to me that|me parece que
+I doubt that|dudo que
+above all|sobre todo
+in other words|es decir;o sea;en otras palabras
+instead of|en vez de;en lugar de
+unless|a menos que;a no ser que
+so that|para que
+as soon as|en cuanto;tan pronto como
+to agree|estar de acuerdo
+to make a decision|tomar una decisión
+in the long run|a largo plazo`},
+{id:'social',n:'Feelings and relationships',w:`to get along well with|llevarse bien con
+to miss (someone)|echar de menos;extrañar
+to be fed up|estar harto;estar harta
+to complain|quejarse
+to apologize|disculparse;pedir perdón
+to look forward to|tener ganas de
+to realize|darse cuenta de
+to worry|preocuparse
+to be proud of|estar orgulloso de;estar orgullosa de
+to fall in love with|enamorarse de
+to break up|romper;cortar
+to keep in touch|mantener el contacto;seguir en contacto
+to bother, annoy|molestar
+to be embarrassed|tener vergüenza;darle vergüenza`}];
+DECKS.forEach(d=>d.cards=d.w.split('\n').map((l,i)=>{const[en,es]=l.split('|');return{k:d.id+':'+i,en,es:es.split(';')}}));
+const CARDS=Object.fromEntries(DECKS.flatMap(d=>d.cards.map(c=>[c.k,{...c,deck:d.id}])));
+
+/* ---------- content: contrasts ---------- */
+const CONTRASTS=[
+{id:'serestar',n:'Ser vs estar',q:[
+['La reunión ___ en la sala 3.',['es','está'],0,'Events (meetings, parties, concerts) “take place” with ser, even though it’s a location.'],
+['Mi hermana ___ abogada.',['es','está'],0,'Profession is identity: ser, no article.'],
+['La sopa ___ fría; caliéntala.',['es','está'],1,'Current condition, not a defining trait.'],
+['Hoy ___ aburrido; no tengo nada que hacer.',['soy','estoy'],1,'Estar aburrido = bored. Ser aburrido = boring.'],
+['Madrid ___ en el centro de España.',['es','está'],1,'Location of things and places uses estar.'],
+['___ las tres y media.',['Son','Están'],0,'Clock time always uses ser.'],
+['La ventana ___ rota desde ayer.',['es','está'],1,'Result of an action (it got broken) → estar.'],
+['Ella ___ muy lista; siempre resuelve los problemas.',['es','está'],0,'Ser listo = clever. Estar listo = ready.'],
+['¿Ya ___ lista? El taxi está abajo.',['eres','estás'],1,'Estar lista = ready.'],
+['Este pescado ___ riquísimo.',['es','está'],1,'Estar rico = tastes good (this dish, now). Ser rico = wealthy.']]},
+{id:'porpara',n:'Por vs para',q:[
+['Gracias ___ tu ayuda.',['por','para'],0,'Cause/reason for thanks: por.'],
+['Necesito el informe ___ el viernes.',['por','para'],1,'Deadline: para.'],
+['Caminamos ___ el parque.',['por','para'],0,'Movement through a place: por.'],
+['Estudio español ___ trabajar en México.',['por','para'],1,'Purpose (in order to): para + infinitive.'],
+['Pagué veinte euros ___ la cena.',['por','para'],0,'Exchange/price: por.'],
+['Mañana salimos ___ Sevilla.',['por','para'],1,'Destination: para.'],
+['Te llamo ___ teléfono esta tarde.',['por','para'],0,'Means of communication: por.'],
+['___ mí, es la mejor opción.',['Por','Para'],1,'Opinion (“in my view”): para mí.'],
+['Lo hizo ___ amor.',['por','para'],0,'Motive: por.'],
+['Este regalo es ___ tu madre.',['por','para'],1,'Recipient: para.']]},
+{id:'pretimp',n:'Preterite vs imperfect',q:[
+['Cuando era niño, ___ en Bogotá.',['viví','vivía'],1,'Background situation in the past: imperfect.'],
+['Ayer ___ al médico a las nueve.',['fui','iba'],0,'Single completed event at a specific time: preterite.'],
+['___ las diez cuando sonó el teléfono.',['Fueron','Eran'],1,'Telling time in the past: imperfect.'],
+['Mientras cocinaba, ___ las noticias.',['escuché','escuchaba'],1,'Two ongoing simultaneous actions: imperfect.'],
+['De repente, ___ la luz.',['se fue','se iba'],0,'Sudden event interrupting the scene: preterite.'],
+['No ___ que tenías hermanos.',['supe','sabía'],1,'Ongoing state of knowledge: sabía. (Supe = found out.)'],
+['Esta mañana ___ que la reunión estaba cancelada.',['supe','sabía'],0,'Moment of finding out: supe.'],
+['El hotel ___ muy limpio y tenía vistas al mar.',['fue','era'],1,'Description of how something was: imperfect.'],
+['Ayer ___ tres horas en un atasco.',['estuvimos','estábamos'],0,'Bounded period, viewed as a whole: preterite.'],
+['Viví en Lima diez años y luego ___ a Madrid.',['me mudé','me mudaba'],0,'Sequence of completed events: preterite.']]},
+{id:'subj',n:'Subjunctive vs indicative',q:[
+['Espero que ___ bien.',['estás','estés'],1,'Wish about someone else: subjunctive.'],
+['Creo que ___ razón.',['tienes','tengas'],0,'Affirmative belief: indicative.'],
+['No creo que ___ razón.',['tienes','tengas'],1,'Negated belief = doubt: subjunctive.'],
+['Cuando ___ a Madrid, llámame.',['llegas','llegues'],1,'Time clause pointing to the future: subjunctive.'],
+['Cuando ___ a casa, siempre cocino.',['llego','llegue'],0,'Habitual action: indicative.'],
+['Busco un piso que ___ terraza.',['tiene','tenga'],1,'Unknown/hypothetical antecedent: subjunctive.'],
+['Vivo en un piso que ___ terraza.',['tiene','tenga'],0,'Known, existing antecedent: indicative.'],
+['Es importante que ___ a tiempo.',['llegas','llegues'],1,'Impersonal judgement: subjunctive.'],
+['Es obvio que ___ cansado.',['está','esté'],0,'Certainty (es obvio, es verdad, está claro): indicative.'],
+['Te lo explico para que lo ___.',['entiendes','entiendas'],1,'Para que always takes subjunctive.']]}];
+
+/* ---------- lesson templates ---------- */
+const TPL=[
+{id:'ppp',n:'Grammar lesson, PPP (60 min)',st:[['Warm-up',5,'Quick personal questions that recycle last lesson’s structure.'],['Presentation',15,'Introduce the form through a short text or dialogue; elicit the rule, then board it with 3 clear examples.'],['Controlled practice',15,'Gap-fill / transformation drill; check in pairs, then whole class.'],['Freer practice',20,'Role-play or discussion task that needs the target structure.'],['Wrap-up',5,'Board 3–4 errors heard during the task; learners self-correct. Set homework.']]},
+{id:'conv',n:'Conversation class (45 min)',st:[['Warm-up',5,'Two open questions related to the topic.'],['Input',10,'Short article, podcast clip or video; gist then detail questions.'],['Vocabulary',5,'Pre-teach 6–8 useful chunks from the input.'],['Discussion task',20,'Structured debate, ranking or problem-solving task.'],['Feedback',5,'Delayed error correction and upgrade useful phrases.']]},
+{id:'self',n:'Self-study block (30 min)',st:[['Review',10,'Clear due vocabulary cards.'],['Grammar',8,'Read one syllabus unit; write 3 example sentences about my own life.'],['Drill',7,'Conjugation or contrast drill on the same point.'],['Output',5,'Voice note or short paragraph using the new structure.']]},
+{id:'exam',n:'DELE / SIELE prep (90 min)',st:[['Timed reading',25,'One reading task under exam conditions.'],['Answer review',15,'Go through answers; note the distractor types.'],['Writing task',30,'Timed writing task to the official word count.'],['Speaking mock',15,'Monologue + interaction with a timer.'],['Feedback',5,'Log recurring errors in the reflection box.']]}];
+
+window.CX={UNITS,LEVELS,LVN,BRIEFS,TECH,techFor,PERS,TENSES,VERBS,conj,isIrr,DECKS,CARDS,CONTRASTS,TPL};return;
+/* ---------- state & persistence ---------- */
+const LS='cuaderno.v1';
+const blank=()=>({profile:{streak:{last:'',n:0},units:{},learned:{},stats:{},newDay:{d:'',n:0},set:{vosotros:false,strict:false,tenses:['pres','pret','imp'],verbs:'all',decks:DECKS.map(d=>d.id),known:DECKS.map(d=>d.id),daily:10}},srs:{c:{}},plans:{}});
+let S=blank();
+const fix=s=>{const b=blank();s=s||{};const kn=s.profile?.set?.known||['work','travel','health','home','conn','social'];s.profile={...b.profile,...s.profile,set:{...b.profile.set,...(s.profile?.set||{})}};{const st=s.profile.set,add=DECKS.map(d=>d.id).filter(id=>!kn.includes(id));if(add.length)st.decks=[...new Set([...(st.decks||[]),...add])];st.known=DECKS.map(d=>d.id)}s.srs=s.srs&&s.srs.c?s.srs:b.srs;s.plans=s.plans||{};return s};
+try{S=fix(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+let DB=null,PATH='',dbReady=false;
+const dirty=new Set(),timers={},chain={};
+const valOf=k=>k==='profile'?S.profile:k==='srs'?S.srs:S.plans[k.slice(5)];
+function write(k){
+  clearTimeout(timers[k]);
+  timers[k]=setTimeout(()=>{
+    chain[k]=(chain[k]||Promise.resolve()).then(async()=>{
+      const v=valOf(k),d=DB.doc(PATH+'/'+k);
+      try{v?await d.set(JSON.parse(JSON.stringify(v))):await d.delete();sync('Saved to your account')}catch(e){sync('Couldn’t save to your account — kept in this browser')}
+    });
+  },500);
+}
+function persist(k){saveLocal();if(dbReady)write(k);else dirty.add(k)}
+const sync=t=>{$('#sync').textContent=t};
+(async()=>{
+  try{
+    const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    DB=db;PATH='data/users/'+id;UID=id;USER=user;shared();
+    sync('Connecting to your account…');
+    const to=setTimeout(()=>sync('Saved in this browser (account sync is slow to answer)'),10000);
+    const snap=await db.collection(PATH).get();
+    clearTimeout(to);
+    const docs=snap.docs||[];
+    if(docs.length){
+      const n=blank();
+      for(const d of docs){const id=d.id,v=d.data();if(id==='profile')n.profile=v;else if(id==='srs')n.srs=v;else if(id.startsWith('plan-'))n.plans[id.slice(5)]=v}
+      const keep=fix(n);
+      for(const k of dirty){if(k==='profile')keep.profile=S.profile;else if(k==='srs')keep.srs=S.srs;else{const p=S.plans[k.slice(5)];if(p)keep.plans[k.slice(5)]=p;else delete keep.plans[k.slice(5)]}}
+      S=keep;saveLocal();dbReady=true;dirty.forEach(write);dirty.clear();render();
+    }else if(!snap.metadata?.fromCache){
+      dbReady=true;['profile','srs',...Object.keys(S.plans).map(i=>'plan-'+i)].forEach(write);dirty.clear();
+    }else return;
+    sync('Saved to your account');
+  }catch(e){sync('Saved in this browser')}
+})();
+
+/* capabilities: Claude + voice */
+let AI=null,TTS=null;
+(async()=>{try{AI=await window.claude?.use?.('sample')}catch(e){}if(AI){$('#ed-ai').hidden=false;$('#tu-off').hidden=true}else{$('#tu-off').hidden=false}renderTutor()})();
+(async()=>{try{TTS=await window.claude?.use?.('tts')}catch(e){}if(TTS)document.body.classList.add('tts')})();
+const say=t=>{if(TTS)TTS.speak(t,{language:'es'}).catch(()=>{})};
+
+/* ---------- toast ---------- */
+let tT;
+function toast(msg,undo){clearTimeout(tT);$('#toast-t').textContent=msg;const b=$('#toast-b');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').hidden=true};$('#toast').hidden=false;tT=setTimeout(()=>$('#toast').hidden=true,undo?6000:2500)}
+
+/* ---------- streak & stats ---------- */
+function bump(){const p=S.profile,t=today();if(p.streak.last===t)return;p.streak.n=p.streak.last===addDays(t,-1)?p.streak.n+1:1;p.streak.last=t}
+const streakNow=()=>{const s=S.profile.streak;return s.last===today()||s.last===addDays(today(),-1)?s.n:0};
+
+/* ---------- routing ---------- */
+const VIEWS=['today','plan','syllabus','teach','practice','tutor','home','learn','tasks'];
+function route(){
+  const v=fitView(location.hash.slice(1));
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  render();
+}
+addEventListener('hashchange',route);
+
+/* ---------- today ---------- */
+const plansSorted=()=>Object.values(S.plans).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
+const unitById=id=>UNITS.find(u=>u.id===id);
+const mins=p=>(p.stages||[]).reduce((s,x)=>s+(+x.m||0),0);
+function lessonBtn(p){return`<button class="les${p.done?' done':''}" data-open="${esc(p.id)}"><b>${esc(p.title||'Untitled lesson')}</b><small>${esc([p.time,p.who,lvN(p.level),mins(p)?mins(p)+' min':''].filter(Boolean).join(' · '))}</small></button>`}
+function weekHTML(start,addable){
+  const t=today();
+  return Array.from({length:7},(_,i)=>{const d=addDays(start,i);const ps=plansSorted().filter(p=>p.date===d);
+    return`<div class="day${d===t?' now':''}"><h4><span>${esc(fmtDay(d))}</span>${addable?`<button data-add="${d}" aria-label="Add lesson on ${esc(fmtLong(d))}">+</button>`:''}</h4>${ps.map(lessonBtn).join('')}</div>`}).join('');
+}
+function dueKeys(){
+  const t=today(),c=S.srs.c,set=S.profile.set,act=new Set(set.decks);
+  const due=Object.keys(c).filter(k=>CARDS[k]&&act.has(CARDS[k].deck)&&c[k].due<=t);
+  const nd=S.profile.newDay.d===t?S.profile.newDay.n:0;
+  const fresh=Object.keys(CARDS).filter(k=>!c[k]&&act.has(CARDS[k].deck)).slice(0,Math.max(0,set.daily-nd));
+  return{due,fresh};
+}
+function renderToday(){
+  const t=today(),ws=monday(t);
+  const up=plansSorted().filter(p=>p.date>=t&&!p.done);
+  const n=up[0];
+  $('#t-next').innerHTML=n?`<div class="card next"><div class="lbl">Next lesson · ${esc(fmtLong(n.date))}${n.time?' at '+esc(n.time):''}</div><h3 style="font-size:28px">${esc(n.title||'Untitled lesson')}</h3>${n.objective?`<div>${esc(n.objective)}</div>`:''}<div class="stagesmini">${(n.stages||[]).map(s=>`<span class="chip">${esc(s.n)} · ${+s.m||0}′</span>`).join('')}</div><div class="row"><button class="pri" data-run="${esc(n.id)}">Run session</button><button data-open="${esc(n.id)}">Open plan</button>${n.unit&&unitById(n.unit)?`<button class="ghost" data-unit="${esc(n.unit)}">Review: ${esc(unitById(n.unit).t)}</button>`:''}</div></div>`
+   :`<div class="empty"><h3>No lessons planned yet</h3><p class="muted">Starting from zero? Plan the beginner course in one go: ten ready-to-run sessions, from the sounds of Spanish to talking about your family.</p><div class="row" style="justify-content:center;margin-bottom:14px"><button class="pri" data-course>Plan a course from zero</button><button data-unit="guide">How it works</button></div><p class="muted">Or start a single lesson from a template:</p><div class="row" style="justify-content:center">${TPL.map(x=>`<button data-tpl="${x.id}">${esc(x.n)}</button>`).join('')}</div></div>`;
+  $('#t-week').innerHTML=weekHTML(ws,false);
+  const{due,fresh}=dueKeys();
+  $('#t-due').textContent=due.length+fresh.length;
+  $('#t-due-sub').textContent=`${due.length} review${due.length===1?'':'s'} + ${fresh.length} new card${fresh.length===1?'':'s'} today`;
+  $('#t-streak').textContent=streakNow();
+  const st=S.profile.stats;
+  $('#t-acc').innerHTML=TENSES.map(x=>{const s=st[x.id];const p=s&&s.n?Math.round(100*s.ok/s.n):0;return`<div class="bar"><span>${x.n}</span><i><span style="width:${p}%"></span></i><em>${s&&s.n?p+'%':'—'}</em></div>`}).join('');
+  $('#t-syl').innerHTML=LEVELS.map(l=>{const us=UNITS.filter(u=>u.lvl===l),d=us.filter(u=>S.profile.units[u.id]).length;return`<div class="bar"><span>${lvN(l)}</span><i><span style="width:${100*d/us.length}%"></span></i><em>${d}/${us.length}</em></div>`}).join('');
+}
+
+/* ---------- planner ---------- */
+let weekStart=monday(today());
+function renderPlan(){
+  $('#p-range').textContent=`${pd(weekStart).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${pd(addDays(weekStart,6)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
+  $('#week').innerHTML=weekHTML(weekStart,true);
+  const up=plansSorted().filter(p=>p.date>=today()&&!p.done).slice(0,6);
+  $('#p-up').innerHTML=up.length?up.map(p=>`<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.title||'Untitled lesson')}</b><div class="muted" style="font-size:14px">${esc(fmtLong(p.date))}${p.time?' · '+esc(p.time):''}${p.who?' · '+esc(p.who):''}</div></div><button data-open="${esc(p.id)}">Open</button></div>`).join(''):'<p class="muted">Nothing upcoming. Use + on a day to add a lesson.</p>';
+  const wk=plansSorted().filter(p=>p.date>=weekStart&&p.date<=addDays(weekStart,6));
+  const tot=wk.reduce((s,p)=>s+mins(p),0),done=wk.filter(p=>p.done).length;
+  const lv={};wk.forEach(p=>lv[p.level]=(lv[p.level]||0)+mins(p));
+  $('#p-sum').innerHTML=`<div class="row" style="gap:24px"><div><div class="big" style="font-size:40px">${wk.length}</div><div class="lbl">lessons</div></div><div><div class="big" style="font-size:40px">${Math.round(tot/6)/10}h</div><div class="lbl">planned</div></div><div><div class="big" style="font-size:40px">${done}</div><div class="lbl">taught</div></div></div>`+
+   Object.entries(lv).map(([l,m])=>`<div class="bar"><span>${esc(lvN(l))} minutes</span><i><span style="width:${tot?100*m/tot:0}%"></span></i><em>${m}</em></div>`).join('');
+}
+$('#p-prev').onclick=()=>{weekStart=addDays(weekStart,-7);renderPlan()};
+$('#p-next').onclick=()=>{weekStart=addDays(weekStart,7);renderPlan()};
+$('#p-today').onclick=()=>{weekStart=monday(today());renderPlan()};
+
+/* ---------- editor ---------- */
+let draft=null;
+$('#ed-tpl').insertAdjacentHTML('beforeend','<option value="unit">The selected unit’s ready-made session</option>'+TPL.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join(''));
+$('#ed-unit').insertAdjacentHTML('beforeend',LEVELS.map(l=>`<optgroup label="${lvN(l)}">${UNITS.filter(u=>u.lvl===l).map(u=>`<option value="${u.id}">${esc(u.t)}</option>`).join('')}</optgroup>`).join(''));
+function newPlan(o={}){return{id:uid(),date:today(),time:'',title:'',who:'',level:'A2',unit:'',objective:'',stages:[],mat:'',hw:'',notes:'',done:false,...o}}
+function applyTpl(p,id){if(id==='unit'){const u=unitById(p.unit);if(u){p.stages=sessionFor(u,mins(p)||60);p.mat=p.mat||u.mat||'';p.hw=p.hw||u.hw||''}else $('#ed-msg').textContent='Pick a syllabus unit first.';return}const t=TPL.find(x=>x.id===id);if(!t)return;p.stages=t.st.map(([n,m,a])=>({n,m,a}));if(!p.title)p.title=t.n.replace(/ \(.*/,'')}
+function openEd(p,isNew){
+  draft=JSON.parse(JSON.stringify(p));draft._new=!!isNew;
+  fillEd();$('#ed-del').hidden=$('#ed-dup').hidden=!!isNew;$('#ed-msg').textContent='';
+  if(!$('#ed').open)$('#ed').showModal();
+}
+function fillEd(){
+  const p=draft;
+  $('#ed-h').textContent=p._new?'New lesson':'Edit lesson';
+  for(const[k,f]of[['title','ed-title'],['date','ed-date'],['time','ed-time'],['who','ed-who'],['level','ed-level'],['unit','ed-unit'],['objective','ed-obj'],['mat','ed-mat'],['hw','ed-hw'],['notes','ed-notes']])$('#'+f).value=p[k]||'';
+  $('#ed-done').checked=!!p.done;$('#ed-tpl').value='';
+  drawStages();
+}
+function drawStages(){
+  $('#ed-stages').innerHTML=draft.stages.map((s,i)=>`<div class="stw"><div class="stg"><input id="st-${i}-n" aria-label="Stage name" value="${esc(s.n)}" placeholder="Stage"><input id="st-${i}-m" aria-label="Minutes" type="number" min="0" max="300" value="${+s.m||0}"><textarea id="st-${i}-a" aria-label="Activity" rows="2" placeholder="What happens">${esc(s.a)}</textarea><button type="button" data-rm="${i}" aria-label="Remove stage">✕</button></div><details class="scr"><summary>Script${(s.say||[]).length?' · '+s.say.length+' line'+(s.say.length===1?'':'s')+' to model':''}</summary><label class="f">Lines to model, one per line<textarea id="st-${i}-s" rows="3">${esc((s.say||[]).join('\n'))}</textarea></label><label class="f">Check before moving on<input id="st-${i}-c" value="${esc(s.check||'')}"></label><label class="f">If they get stuck<input id="st-${i}-t" value="${esc(s.tip||'')}"></label></details></div>`).join('')||'<p class="muted" style="margin:0">No stages yet — apply a template or add one.</p>';
+  totals();
+}
+function totals(){const t=mins(draft);$('#ed-total').textContent=t+' min';$('#ed-tbar').innerHTML=draft.stages.map(s=>`<span style="flex:${+s.m||0}" title="${esc(s.n)}"></span>`).join('')}
+function readEd(){
+  const p=draft;
+  Object.assign(p,{title:$('#ed-title').value.trim(),date:$('#ed-date').value,time:$('#ed-time').value,who:$('#ed-who').value.trim(),level:$('#ed-level').value,unit:$('#ed-unit').value,objective:$('#ed-obj').value.trim(),mat:$('#ed-mat').value.trim(),hw:$('#ed-hw').value.trim(),notes:$('#ed-notes').value.trim(),done:$('#ed-done').checked});
+  p.stages=p.stages.map((s,i)=>{const g=k=>$('#st-'+i+'-'+k);return{n:g('n')?.value??s.n,m:+(g('m')?.value??s.m)||0,a:g('a')?.value??s.a,say:g('s')?g('s').value.split('\n').map(x=>x.trim()).filter(Boolean):(s.say||[]),check:g('c')?.value??(s.check||''),tip:g('t')?.value??(s.tip||'')}});
+  return p;
+}
+$('#ed-stages').addEventListener('input',e=>{if(/^st-\d+-m$/.test(e.target.id)){readEd();totals()}});
+$('#ed-stages').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;readEd();draft.stages.splice(+b.dataset.rm,1);drawStages()});
+$('#ed-addst').onclick=()=>{readEd();draft.stages.push({n:'',m:10,a:''});drawStages();$('#st-'+(draft.stages.length-1)+'-n').focus()};
+$('#ed-tpl').onchange=e=>{if(!e.target.value)return;readEd();applyTpl(draft,e.target.value);fillEd()};
+$('#ed-unit').onchange=e=>{const u=unitById(e.target.value);if(u){readEd();if(!draft.stages.length){draft.stages=sessionFor(u,60);draft.mat=draft.mat||u.mat||'';draft.hw=draft.hw||u.hw||''}if(!draft.objective)draft.objective=u.can;draft.level=u.lvl;if(!draft.title||TPL.some(t=>draft.title===t.n.replace(/ \(.*/,'')))draft.title=u.t;fillEd()}};
+$('#ed-x').onclick=()=>{draft=null;$('#ed').close()};
+function saveDraft(){
+  const p=readEd();
+  if(!p.date){$('#ed-msg').textContent='Pick a date.';return null}
+  if(!p.title)p.title=unitById(p.unit)?.t||'Untitled lesson';
+  delete p._new;p.updated=Date.now();S.plans[p.id]=p;persist('plan-'+p.id);
+  draft=null;$('#ed').close();weekStart=monday(p.date);render();return p;
+}
+$('#ed-form').addEventListener('submit',e=>{e.preventDefault();if(saveDraft())toast('Lesson saved')});
+$('#ed-run').onclick=()=>{const p=saveDraft();if(p)openRun(p)};
+$('#ed-del').onclick=()=>{const p=S.plans[draft.id];if(!p)return;delete S.plans[p.id];persist('plan-'+p.id);draft=null;$('#ed').close();render();
+  toast('Lesson deleted',()=>{S.plans[p.id]=p;persist('plan-'+p.id);render()})};
+$('#ed-dup').onclick=()=>{const p=readEd();const c=newPlan({...JSON.parse(JSON.stringify(p)),id:uid(),date:addDays(p.date,7),done:false,notes:''});openEd(c,true);$('#ed-msg').textContent='Copy for the same day next week — adjust and save.'};
+const planText=p=>[`${p.title} — ${fmtLong(p.date)}${p.time?' '+p.time:''}`,[p.who,p.level,mins(p)+' min'].filter(Boolean).join(' · '),p.unit&&unitById(p.unit)?'Unit: '+unitById(p.unit).t:'',p.objective?'Objective: '+p.objective:'','',...p.stages.map((s,i)=>[`${i+1}. ${s.n} (${s.m} min) — ${s.a}`,(s.say||[]).length?'   Say: '+s.say.join(' / '):'',s.check?'   Check: '+s.check:'',s.tip?'   If stuck: '+s.tip:''].filter(Boolean).join('\n')),'',p.mat?'Materials: '+p.mat:'',p.hw?'Homework: '+p.hw:'',p.notes?'Reflection: '+p.notes:''].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n').trim();
+$('#ed-copy').onclick=()=>{const t=planText(readEd());navigator.clipboard.writeText(t).then(()=>toast('Copied to clipboard')).catch(()=>{$('#copybox').value=t;$('#cp').showModal();$('#copybox').select()})};
+$('#cp-x').onclick=()=>$('#cp').close();
+$('#ed-ai').onclick=async()=>{
+  if(!AI)return;const p=readEd(),u=unitById(p.unit),b=$('#ed-ai');
+  const dur=mins(p)||60;
+  b.disabled=true;$('#ed-msg').textContent='Drafting the lesson…';
+  try{
+    const r=await AI.json(`You are an experienced teacher of Spanish as a foreign language planning a lesson for an adult learner (not a child). Use communicative methodology, realistic adult contexts (work, travel, relationships, current affairs) and no games aimed at children.
+Lesson details:
+- Learner/group: ${p.who||'one adult learner'}
+- CEFR level: ${p.level==='A0'?'absolute beginner (A0): knows no Spanish yet, so model every word before asking for it and keep English as a safety net':p.level}
+- Total time: about ${dur} minutes
+- Title: ${p.title||'(none yet)'}
+- Syllabus unit: ${u?u.t+' — '+u.can+'. Key points: '+u.notes.map(n=>n.replace(/<[^>]+>/g,'')).join(' '):'(none)'}
+- Objective: ${p.objective||'(suggest one)'}
+- Existing reflection notes from previous lessons: ${p.notes||'(none)'}
+Return JSON only: {"title":string,"objective":"Can-do statement","stages":[{"n":"stage name","m":minutes,"a":"concrete activity: what the teacher does and what the learner does","say":["exact Spanish lines the teacher models, one per item"],"check":"how the teacher knows the learner is ready to move on","tip":"what to do if the learner gets stuck"}],"mat":"materials","hw":"homework"}. 4–6 stages; minutes must sum to ${dur}.`,{modelTier:'default'});
+    if(!r||!Array.isArray(r.stages))throw 0;
+    Object.assign(draft,{title:p.title||String(r.title||''),objective:String(r.objective||p.objective),stages:r.stages.map(s=>({n:String(s.n||''),m:+s.m||0,a:String(s.a||''),say:Array.isArray(s.say)?s.say.map(String):[],check:String(s.check||''),tip:String(s.tip||'')})),mat:String(r.mat||p.mat),hw:String(r.hw||p.hw)});
+    fillEd();$('#ed-msg').textContent='Draft added — edit anything before saving.';
+  }catch(e){$('#ed-msg').textContent=e?.code==='rate_limited'?'Claude is busy; try again in a minute.':'Couldn’t draft the lesson this time.'}
+  b.disabled=false;
+};
+
+/* ---------- syllabus ---------- */
+let curUnit='guide';
+function renderSyllabus(){
+  $('#s-list').innerHTML=`<button data-unit="guide" aria-current="${curUnit==='guide'}"><span class="tick" style="background:var(--acc);border-color:var(--acc)"></span>How to teach from zero</button>`+LEVELS.map(l=>`<h4>${l==='A0'?'Zero — start here':l}</h4>`+UNITS.filter(u=>u.lvl===l).map(u=>`<button data-unit="${u.id}" aria-current="${u.id===curUnit}"><span class="tick${S.profile.units[u.id]?' on':''}"></span>${esc(u.t)}</button>`).join('')).join('');
+  if(!unitById(curUnit)){renderGuide();return}
+  const u=unitById(curUnit),done=!!S.profile.units[u.id],ses=sessionFor(u,60),nx=UNITS[UNITS.indexOf(u)+1];
+  const dr=u.drill;
+  const drillBtn=dr?(dr.t?`<button data-drill-t="${dr.t.join(',')}">Drill: ${dr.t.map(x=>TENSES.find(t=>t.id===x).n).join(' + ')}</button>`:dr.c?`<button data-drill-c="${dr.c}">Drill: ${esc(CONTRASTS.find(c=>c.id===dr.c).n)}</button>`:`<button data-drill-v="${dr.v}">Review: ${esc(DECKS.find(d=>d.id===dr.v).n)}</button>`):'';
+  $('#s-unit').innerHTML=`<span class="chip lv">${lvN(u.lvl)}</span><h2>${esc(u.t)}</h2><p style="font-size:18px;margin:0 0 12px"><b>Can-do:</b> ${esc(u.can)}</p>
+  <div class="row"><button class="pri" data-plan-unit="${u.id}">Plan this session</button><button data-run-unit="${u.id}">Run it now</button>${drillBtn}<button data-cover="${u.id}">${done?'Covered ✓':'Mark as covered'}</button></div>
+  <h3 style="margin-top:24px">How it works</h3><ul>${u.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+  <h3 style="margin-top:20px">Examples</h3><div class="ex">${u.ex.map(([es,en])=>`<div><p>${esc(es)}<span>${esc(en)}</span></p>${TTS?`<button class="say" data-say="${esc(es)}">Listen</button>`:''}</div>`).join('')}</div>
+  <h3 style="margin-top:20px">Common mistakes</h3>${u.pit.map(p=>`<div class="pit">${p}</div>`).join('')}
+  ${teacherFilesHTML(u)}
+  <h3 style="margin-top:24px">Teacher briefing</h3>${briefHTML(u)}
+  <h3 style="margin-top:24px">Session plan · 60 minutes</h3><p class="muted" style="margin:4px 0 0">Ready to run: every stage comes with lines to model, a check before moving on, and what to do if the learner gets stuck.${u.mat?' You’ll need: '+esc(u.mat):''}</p>
+  <ol class="steps">${ses.map(s=>`<li><em>${s.m} min</em><div><b>${esc(s.n)}</b>${esc(s.a)}</div></li>`).join('')}</ol>
+  <div class="row"><button class="pri" data-plan-unit="${u.id}">Plan this session</button><button data-run-unit="${u.id}">Run it now</button>${nx?`<button class="ghost" data-unit="${nx.id}">Next unit: ${esc(nx.t)} →</button>`:''}</div>`;
+}
+
+/* ---------- practice ---------- */
+let sub='vocab';
+function setSub(s){sub=s;$$('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===s));['vocab','conj','contrast'].forEach(x=>$('#pr-'+x).hidden=x!==s);renderPractice()}
+$$('[data-sub]').forEach(b=>b.onclick=()=>setSub(b.dataset.sub));
+function renderPractice(){if(sub==='vocab')renderVocab();else if(sub==='conj')renderConj();else renderContrast()}
+
+/* vocab SRS */
+let vq=null,vcur=null,vstate='ask',vres=null;
+function sched(c,q){
+  c=c?{...c}:{ef:2.5,int:0,reps:0,lapses:0};
+  if(q===0){c.reps=0;c.int=0;c.lapses++;c.ef=Math.max(1.3,c.ef-.2);c.due=today();return c}
+  c.reps++;
+  c.int=c.reps===1?(q===3?3:1):c.reps===2?(q===1?3:q===3?8:6):Math.max(c.int+1,Math.round(c.int*(q===1?1.2:q===3?c.ef*1.3:c.ef)));
+  c.ef=Math.max(1.3,c.ef+(q===1?-.15:q===3?.15:0));c.due=addDays(today(),c.int);return c;
+}
+const ivl=n=>n===0?'today':n===1?'1 day':n<31?n+' days':Math.round(n/30)+' mo';
+function buildQ(){const{due,fresh}=dueKeys();vq=shuffle(due).concat(fresh)}
+function renderVocab(){
+  if(!vq)buildQ();
+  const set=S.profile.set;
+  const deckUI=`<details style="margin-top:18px"><summary class="lbl" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Decks and daily limit</summary><div class="settings">${DECKS.map(d=>`<label class="ck"><input type="checkbox" id="dk-${d.id}" data-deck="${d.id}" ${set.decks.includes(d.id)?'checked':''}> ${esc(d.n)} <span class="muted">(${d.cards.length})</span></label>`).join('')}</div><label class="f" style="max-width:220px;margin-top:8px">New cards per day<input type="number" id="dk-daily" min="0" max="50" value="${set.daily}"></label></details>`;
+  if(!vcur&&vq.length)vcur=vq.shift(),vstate='ask';
+  if(!vcur){$('#pr-vocab').innerHTML=`<div class="drill"><div class="lbl">Vocabulary review</div><div class="prompt">Al día.</div><p>Nothing due right now. New cards unlock tomorrow, or raise the daily limit below.</p><div class="row"><button data-go-conj>Do a conjugation drill</button><button data-go-contrast>Practise contrasts</button></div>${deckUI}</div>`;return}
+  const c=CARDS[vcur],st=S.srs.c[vcur];
+  const g=[0,1,2,3].map(q=>sched(st,q).int);
+  $('#pr-vocab').innerHTML=`<div class="drill">
+   <div class="row sp"><span class="lbl">${esc(DECKS.find(d=>d.id===c.deck).n)} · ${st?'review':'new card'}</span><span class="lbl">${vq.length+1} left</span></div>
+   <div class="prompt">${esc(c.en)}</div>
+   <form id="v-form" class="row" style="margin-top:14px"><input class="answer" id="v-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="En español…" style="flex:1 1 260px" ${vstate!=='ask'?`disabled value="${esc(vres.given||'')}"`:''}><button class="pri" ${vstate!=='ask'?'hidden':''}>Check</button></form>
+   ${vstate==='ask'?`<button class="ghost" id="v-show" style="margin-top:6px">I don’t know — show me</button>`:`<div class="fb ${vres.ok?'ok':'bad'}">${vres.ok?(vres.exact?'Correct.':'Correct — check the accents: '):'Answer: '}<b>${esc(c.es.join(' / '))}</b>${TTS?` <button class="say" data-say="${esc(c.es[0])}">Listen</button>`:''}</div>
+   <div class="grade">${['Again','Hard','Good','Easy'].map((n,q)=>`<button data-grade="${q}" ${(vres.ok?q===2:q===0)?'class="acc"':''}>${n}<small>${ivl(g[q])}</small></button>`).join('')}</div>`}
+   ${deckUI}</div>`;
+  if(vstate==='ask')$('#v-in').focus();else $('.grade .acc')?.focus();
+}
+function checkVocab(given){
+  const c=CARDS[vcur],g=norm(given);
+  const forms=c.es.flatMap(x=>[x,x.replace(/^(el|la|los|las) /,'')]);
+  const exact=!!g&&forms.some(f=>norm(f)===g),loose=!!g&&forms.some(f=>strip(norm(f))===strip(g));
+  vres={ok:exact||loose,exact,given};vstate='shown';renderVocab();
+}
+$('#pr-vocab').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='v-form'&&vstate==='ask')checkVocab($('#v-in').value)});
+$('#pr-vocab').addEventListener('click',e=>{
+  if(e.target.id==='v-show'){vres={ok:false};vstate='shown';renderVocab();return}
+  const g=e.target.closest('[data-grade]');
+  if(g){const q=+g.dataset.grade;const was=S.srs.c[vcur];S.srs.c[vcur]=sched(was,q);
+    if(!was){const t=today();if(S.profile.newDay.d!==t)S.profile.newDay={d:t,n:0};S.profile.newDay.n++}
+    if(q===0)vq.push(vcur);bump();persist('srs');persist('profile');vcur=null;renderVocab();return}
+  if(e.target.closest('[data-go-conj]'))setSub('conj');
+  if(e.target.closest('[data-go-contrast]'))setSub('contrast');
+});
+$('#pr-vocab').addEventListener('change',e=>{
+  const set=S.profile.set;
+  if(e.target.dataset.deck){const id=e.target.dataset.deck;set.decks=e.target.checked?[...new Set([...set.decks,id])]:set.decks.filter(x=>x!==id)}
+  else if(e.target.id==='dk-daily')set.daily=Math.max(0,Math.min(50,+e.target.value||0));else return;
+  persist('profile');vq=null;vcur=null;renderVocab();
+});
+
+/* conjugation */
+let cq=null,cstate='ask',cres=null;
+function nextConj(){
+  const set=S.profile.set;
+  let vs=VERBS.filter(v=>set.verbs==='all'||(set.verbs==='irr')===isIrr(v));
+  const ts=set.tenses.length?set.tenses:['pres'];
+  const ps=[0,1,2,3,...(set.vosotros?[4]:[]),5];
+  cq={v:pick(vs),t:pick(ts),p:pick(ps)};cstate='ask';
+}
+function renderConj(){
+  if(!cq)nextConj();
+  const set=S.profile.set,{v,t,p}=cq,forms=conj(v,t),tn=TENSES.find(x=>x.id===t).n;
+  $('#pr-conj').innerHTML=`<div class="drill">
+   <div class="row sp"><span class="lbl">${tn}</span><span class="lbl">${isIrr(v)?'irregular / spelling change':'regular'}</span></div>
+   <div class="prompt">${esc(PERS[p])} · ${esc(v.inf)}</div><div class="muted">${esc(v.en)}</div>
+   <form id="c-form" class="row" style="margin-top:14px"><input class="answer" id="c-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Conjugated form" style="flex:1 1 260px" ${cstate!=='ask'?`disabled value="${esc(cres.given)}"`:''}><button class="pri" ${cstate!=='ask'?'hidden':''}>Check</button></form>
+   ${cstate==='ask'?'':`<div class="fb ${cres.ok?'ok':'bad'}">${cres.ok?(cres.exact?'Correct.':'Accepted, but the accent matters: '):'Not quite — '}<b>${esc(forms[p])}</b>${cres.ok&&cres.exact?'':cres.given?` <span class="muted">(you wrote “${esc(cres.given)}”)</span>`:''}</div>
+   <div class="scroll"><table class="ctab"><tbody>${forms.map((f,i)=>i===4&&!set.vosotros?'':`<tr class="${i===p?'hl':''}"><td class="muted">${PERS[i]}</td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="row" style="margin-top:14px"><button class="pri" id="c-next">Next verb</button>${TTS?`<button class="say" data-say="${esc(forms[p])}">Listen</button>`:''}</div>`}
+   <div class="settings">${TENSES.map(x=>`<label class="ck"><input type="checkbox" id="ct-${x.id}" data-tense="${x.id}" ${set.tenses.includes(x.id)?'checked':''}> ${x.n}</label>`).join('')}</div>
+   <div class="settings">
+    <label class="f" style="min-width:200px">Verbs<select id="c-verbs"><option value="all">All ${VERBS.length} verbs</option><option value="irr">Irregular only</option><option value="reg">Regular only</option></select></label>
+    <label class="ck"><input type="checkbox" id="c-vos" ${set.vosotros?'checked':''}> Include vosotros</label>
+    <label class="ck"><input type="checkbox" id="c-strict" ${set.strict?'checked':''}> Accents must be exact</label>
+   </div></div>`;
+  $('#c-verbs').value=set.verbs;
+  if(cstate==='ask')$('#c-in').focus();else $('#c-next').focus();
+}
+$('#pr-conj').addEventListener('submit',e=>{
+  e.preventDefault();if(cstate!=='ask')return;
+  const given=$('#c-in').value.trim(),want=conj(cq.v,cq.t)[cq.p];
+  const exact=norm(given)===norm(want),loose=strip(norm(given))===strip(norm(want));
+  const ok=exact||(loose&&!S.profile.set.strict&&!!given);
+  cres={ok,exact,given};cstate='shown';
+  const st=S.profile.stats[cq.t]||(S.profile.stats[cq.t]={ok:0,n:0});st.n++;if(ok)st.ok++;
+  bump();persist('profile');renderConj();
+});
+$('#pr-conj').addEventListener('click',e=>{if(e.target.id==='c-next'){nextConj();renderConj()}});
+$('#pr-conj').addEventListener('change',e=>{
+  const set=S.profile.set,el=e.target;
+  if(el.dataset.tense){const id=el.dataset.tense;set.tenses=el.checked?[...new Set([...set.tenses,id])]:set.tenses.filter(x=>x!==id);if(!set.tenses.length){set.tenses=[id];el.checked=true}}
+  else if(el.id==='c-verbs')set.verbs=el.value;else if(el.id==='c-vos')set.vosotros=el.checked;else if(el.id==='c-strict')set.strict=el.checked;else return;
+  persist('profile');if(cstate==='ask'){nextConj()}renderConj();
+});
+
+/* contrasts */
+let ks='serestar',kq=[],ki=0,kans=null,kscore={ok:0,n:0};
+function startContrast(id){ks=id;kq=shuffle(CONTRASTS.find(c=>c.id===id).q);ki=0;kans=null;kscore={ok:0,n:0}}
+function renderContrast(){
+  if(!kq.length)startContrast(ks);
+  const set=CONTRASTS.find(c=>c.id===ks);
+  const head=`<div class="row sp"><label class="f" style="min-width:240px">Contrast<select id="k-set">${CONTRASTS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select></label><span class="lbl">${kscore.ok}/${kscore.n} correct</span></div>`;
+  if(ki>=kq.length){$('#pr-contrast').innerHTML=`<div class="drill">${head}<div class="prompt">${kscore.ok}/${kscore.n}</div><p>${kscore.ok===kscore.n?'Clean run.':'Go back over the explanations for the ones you missed, then run it again.'}</p><div class="row"><button class="pri" id="k-again">Run again</button>${(()=>{const u=UNITS.find(u=>u.drill?.c===ks);return u?`<button data-unit="${u.id}">Read the unit</button>`:''})()}</div></div>`;$('#k-set').value=ks;return}
+  const[s,opts,ans,why]=kq[ki];
+  const parts=s.split('___');
+  $('#pr-contrast').innerHTML=`<div class="drill">${head}
+   <div class="lbl" style="margin-top:12px">${ki+1} of ${kq.length}</div>
+   <div class="prompt">${esc(parts[0])}<span style="border-bottom:3px solid var(--acc);padding:0 6px">${kans===null?'&nbsp;&nbsp;&nbsp;&nbsp;':esc(opts[ans])}</span>${esc(parts[1])}</div>
+   <div class="opts">${opts.map((o,i)=>`<button data-k="${i}" ${kans!==null?'disabled':''} class="${kans===null?'':i===ans?'right':i===kans?'wrong':''}">${esc(o)}</button>`).join('')}</div>
+   ${kans===null?'':`<div class="fb ${kans===ans?'ok':'bad'}">${kans===ans?'Correct.':'Not this time.'} <span style="color:var(--ink)">${esc(why)}</span></div><div class="row" style="margin-top:14px"><button class="pri" id="k-next">Next</button>${TTS?`<button class="say" data-say="${esc(parts.join(opts[ans]))}">Listen</button>`:''}</div>`}
+  </div>`;
+  $('#k-set').value=ks;
+  (kans===null?$('.opts button'):$('#k-next'))?.focus();
+}
+$('#pr-contrast').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');
+  if(b&&kans===null){kans=+b.dataset.k;kscore.n++;if(kans===kq[ki][2])kscore.ok++;bump();persist('profile');renderContrast();return}
+  if(e.target.id==='k-next'){ki++;kans=null;renderContrast()}
+  if(e.target.id==='k-again'){startContrast(ks);renderContrast()}
+});
+$('#pr-contrast').addEventListener('change',e=>{if(e.target.id==='k-set'){startContrast(e.target.value);renderContrast()}});
+
+/* ---------- tutor ---------- */
+let chat=[],busy=false;
+function scen(){return $('#tu-preset').value==='custom'?($('#tu-custom').value.trim()||'free conversation about daily life'):$('#tu-preset').value}
+function renderTutor(){
+  const en=$('#tu-en').checked;
+  $('#tu-chat').innerHTML=chat.map(m=>m.me?`<div class="msg me">${esc(m.text)}</div>${m.corr?m.corr.length?m.corr.map(c=>`<div class="corr"><s>${esc(c.original)}</s> → <b>${esc(c.better)}</b><div class="muted">${esc(c.why)}</div></div>`).join(''):`<div class="corr muted">No errors spotted${m.praise?' — '+esc(m.praise):'.'}</div>`:''}`
+   :`<div class="msg">${esc(m.text)}${en&&m.en?`<div class="en">${esc(m.en)}</div>`:''}${TTS?`<div style="margin-top:6px"><button class="say" data-say="${esc(m.text)}">Listen</button></div>`:''}</div>`).join('')+(busy?'<div class="msg muted">…</div>':'')
+   ||(AI?'<div class="empty"><h3>Pick a scenario and start</h3><p class="muted">Your partner opens the conversation in Spanish. Reply as you would in real life; corrections appear under each of your messages.</p></div>':'');
+  $('#tu-send').disabled=$('#tu-start').disabled=busy||!AI;$('#tu-in').disabled=!AI||!chat.length;
+  const box=$('#tu-chat');box.scrollTop=box.scrollHeight;
+}
+async function tutorTurn(){
+  busy=true;renderTutor();
+  const lvl=$('#tu-level').value;
+  const hist=chat.map(m=>(m.me?'Learner: ':'Partner: ')+m.text).join('\n');
+  const last=[...chat].reverse().find(m=>m.me);
+  try{
+    const r=await AI.json(`You are a native Spanish speaker acting as a conversation partner for ${lvl==='A0'?'an adult absolute beginner in their first weeks (only greetings, names, origin, numbers, café orders, days and family; very short sentences, one simple question at a time)':'an adult learner at CEFR level '+lvl}. Scenario: ${scen()}.
+Stay in role. Reply in natural, idiomatic Spanish pitched at ${lvl} (1–3 sentences), and usually end with a question that keeps the conversation going. Don't be patronising or childish.
+${last?`Then review ONLY the learner's latest message: "${last.text}". List real errors (grammar, agreement, verb tense/mood, word choice, missing accents, unnatural phrasing). Quote the smallest wrong fragment exactly as written in "original" and give the fix in "better"; explain in one short English sentence. If it's correct, return [] and a short English note on something done well in "praise".`:'This is the opening line: set the scene briefly and start the conversation. corrections must be [].'}
+Conversation so far:
+${hist||'(none)'}
+Return JSON only: {"reply":"Spanish reply","english":"English translation of reply","corrections":[{"original":"","better":"","why":""}],"praise":""}`,{modelTier:'default',cache:false});
+    if(last&&!last.corr){last.corr=(Array.isArray(r?.corrections)?r.corrections:[]).filter(c=>c&&c.original).map(c=>({original:String(c.original),better:String(c.better||''),why:String(c.why||'')}));last.praise=String(r?.praise||'')}
+    chat.push({text:String(r?.reply||'…'),en:String(r?.english||'')});
+  }catch(e){toast(e?.code==='rate_limited'?'Claude is busy — wait a moment and resend.':'No reply this time — try sending again.')}
+  busy=false;renderTutor();$('#tu-in').focus();
+}
+$('#tu-start').onclick=()=>{if(!AI||busy)return;chat=[];tutorTurn()};
+$('#tu-form').addEventListener('submit',e=>{e.preventDefault();const t=$('#tu-in').value.trim();if(!t||busy||!AI||!chat.length)return;chat.push({me:true,text:t});$('#tu-in').value='';tutorTurn()});
+$('#tu-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#tu-form').requestSubmit()}});
+$('#tu-en').onchange=renderTutor;
+$('#tu-preset').onchange=e=>{$('#tu-custom-w').hidden=e.target.value!=='custom'};
+
+/* ---------- ready-made sessions ---------- */
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+const clone=x=>JSON.parse(JSON.stringify(x));
+function genSession(u){
+  const prev=UNITS[UNITS.indexOf(u)-1],dr=u.drill;
+  const dn=!dr?'':dr.t?'conjugation drill ('+dr.t.map(x=>TENSES.find(t=>t.id===x).n).join(' + ')+')':dr.c?'contrast drill ('+CONTRASTS.find(c=>c.id===dr.c).n+')':'vocabulary review ('+DECKS.find(d=>d.id===dr.v).n+')';
+  const can=u.can.charAt(0).toLowerCase()+u.can.slice(1);
+  return[
+   ST('Warm-up',5,prev?`Recycle the last unit, ${prev.t}: ask three personal questions that need it. The learner answers in full sentences.`:'Three personal questions to get the learner talking.',prev?prev.ex.slice(0,2).map(e=>e[0]):[],'',''),
+   ST('Lead-in',5,`Set the goal: by the end, the learner can ${can} Ask them to try it now, before any teaching, and note what they say and what is missing.`,[],'',''),
+   ST('Presentation',15,`Show the examples one at a time. The learner reads each aloud and translates it; then elicit the pattern before you write it up. Points to cover: ${u.notes.map(plain).join(' / ')}`,u.ex.map(e=>e[0]),'The learner explains in English why each example uses the form it does.',u.pit[0]?'Common confusion: '+plain(u.pit[0]):''),
+   ST('Controlled practice',15,dr?`Do the in-app ${dn} together for ten items. For every error, ask “why?” before giving the answer.`:'The learner writes five true sentences about their own life with the new language; correct them together, then they read them aloud.',[],'At least 8 out of 10 right before moving on; if not, do five more.',''),
+   ST('Freer practice',15,`A short role-play or conversation where the learner has to ${can} Ask follow-up questions, and note errors silently instead of interrupting.`,[],'The learner uses the new language at least three times without prompting.','If they avoid it, ask a question that can only be answered with it.'),
+   ST('Wrap-up',5,`Error clinic: write up to three errors you noted and let the learner correct them. Watch especially for: ${u.pit.map(plain).join(' / ')} Set homework.`,[],'','')];
+}
+function reviewSession(us){
+  return[
+   ST('Warm-up',5,'Chat for five minutes about the learner’s week, using anything learnt so far.',[],'',''),
+   ST('Quick-fire recap',15,'Read each line; the learner translates it into English. Then give the English and they say the Spanish.',us.flatMap(u=>u.ex.slice(0,2).map(e=>e[0])),'Two thirds or more without help.','Mark the ones they miss; they become the next warm-up.'),
+   ST('Vocabulary check',10,'Open Practice, Vocabulary review, and clear the due cards together; the learner says each answer aloud before typing.',[],'',''),
+   ST('Speaking check',25,'One long role-play combining the units: '+us.map(u=>u.t).join('; ')+'. For example: meet a stranger in a café, introduce yourselves, order, and agree when to meet again. Note errors; do not interrupt.',[],'The learner keeps going for five minutes without switching to English.',''),
+   ST('Feedback and plan',5,'Go through the noted errors. Agree on the two weakest points and write them in the reflection so the next warm-ups recycle them.',[],'','')];
+}
+function scaleSt(st,total){st=clone(st);const sum=st.reduce((s,x)=>s+(+x.m||0),0);if(!total||!sum||total===sum)return st;const f=total/sum;st.forEach(x=>x.m=Math.max(2,Math.round(x.m*f)));const big=st.reduce((a,b)=>b.m>a.m?b:a);big.m=Math.max(2,big.m+total-st.reduce((s,x)=>s+x.m,0));return st}
+function sessionFor(u,total){return scaleSt(u.ses||genSession(u),total)}
+function unitPlan(u,o={}){return newPlan({unit:u.id,level:u.lvl,title:u.t,objective:u.can,stages:sessionFor(u,60),mat:u.mat||'',hw:u.hw||'',...o})}
+
+const GUIDE={
+run:[['Plan.','Open a unit and press “Plan this session”, or plan the whole zero course at once. Each plan already has timed stages and a script; change anything in the editor.'],['Prepare.','Read the plan once and gather the materials it lists. Five minutes is enough.'],['Run.','Press “Run session”. You see one stage at a time with a countdown, the Spanish to model, the check that tells you when to move on, and what to do if the learner gets stuck.'],['Reflect.','At the end, write two lines: what worked and which errors kept coming up. The next session’s start screen shows them, so its warm-up can recycle them.']],
+principles:[['Model before you ask.','Never ask for something the learner hasn’t heard you say two or three times. The rhythm is always: you model, they repeat, they use it alone.'],['Spanish first, English as a safety net.','Gestures, objects and pictures carry the meaning. Use English for a ten-second explanation or to rescue a frozen learner, then go back to Spanish.'],['Teach chunks, not grammar.','“¿Cómo te llamas?” is one thing to learn, not three words to analyse. Grammar names can wait until the learner already uses the pattern.'],['Check; don’t ask “do you understand?”.','Ask a question that proves it: “It’s 9 p.m. — buenas tardes or buenas noches?”'],['Correct by stage.','In practice stages, correct straight away. In role-plays, stay quiet, write errors down, and fix at most three in the wrap-up.'],['Change activity every 10–15 minutes.','Beginners tire fast. If you run over, shorten the freer practice, never the wrap-up.'],['Recycle every time.','Each warm-up reuses the last session’s language, and every sixth session is a review. Two shorter sessions a week beat one long one.']]};
+function renderGuide(){
+  const Z=UNITS.filter(u=>u.lvl==='A0');
+  $('#s-unit').innerHTML=`<span class="chip lv">Start here</span><h2>How to teach from zero</h2><p style="font-size:18px;margin:0 0 12px">The Zero level takes a learner who knows no Spanish to simple conversations about themselves in ten sessions. Every unit, at every level, comes with a ready-made session: timed stages, the exact Spanish to model, a check for when to move on, and what to do if the learner gets stuck. Plan it, press Run, and the app walks you through it with a timer.</p>
+  <div class="row"><button class="pri" data-course>Plan the zero course</button><button data-unit="${Z[0].id}">Open unit 1</button><button data-go="teach">Teacher guide</button></div>
+  <h3 style="margin-top:24px">The ten zero sessions</h3><ol class="steps">${Z.map((u,i)=>`<li><em>${i+1}</em><div><b>${esc(u.t)}</b>${esc(u.can)}</div></li>`).join('')}</ol><p class="muted" style="margin:0">The course planner adds a review session after units 5 and 10. Then carry on with A1.</p>
+  <h3 style="margin-top:24px">How to run a session</h3><ol class="steps">${GUIDE.run.map(([b,t],i)=>`<li><em>${i+1}</em><div><b>${b}</b>${t}</div></li>`).join('')}</ol>
+  <h3 style="margin-top:24px">Teaching absolute beginners</h3><ul>${GUIDE.principles.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('')}</ul>`;
+}
+
+/* ---------- run a session ---------- */
+let R=null,RT=null;
+const mmss=s=>{const a=Math.abs(s);return`${s<0?'+':''}${Math.floor(a/60)}:${pad(a%60)}`};
+function openRun(p){
+  if(!p)return;R={id:p.id,i:-1,left:0,el:0,on:false};
+  if(!$('#run').open)$('#run').showModal();drawRun();
+  clearInterval(RT);RT=setInterval(()=>{if(R&&R.on){R.left--;R.el++;tickRun()}},1000);
+}
+$('#run').addEventListener('close',()=>{clearInterval(RT);R=null});
+$('#run-x').onclick=()=>$('#run').close();
+function goRun(i){const p=S.plans[R.id],s=p.stages[i];R.i=i;R.left=s?(+s.m||0)*60:0;R.on=!!s;drawRun();$('#run').scrollTop=0}
+function drawRun(){
+  const p=S.plans[R.id];if(!p){$('#run').close();return}
+  const st=p.stages||[],n=st.length,i=R.i;
+  $('#run-sub').textContent=[fmtLong(p.date),p.who,lvN(p.level),mins(p)+' min'].filter(Boolean).join(' · ');
+  $('#run-h').textContent=p.title||'Untitled lesson';
+  $('#run-prog').innerHTML=st.map((s,k)=>`<span class="${k<i?'past':k===i?'on':''}" style="flex:${+s.m||1}" title="${esc(s.n)}"></span>`).join('');
+  let h;
+  if(i<0){
+    const prev=plansSorted().filter(x=>x.id!==p.id&&x.done&&x.notes&&(x.who||'')===(p.who||'')&&x.date<=p.date).pop();
+    const tips=['One stage at a time, with a countdown. It keeps counting past zero so you can see any overrun; move on when the check is met.','Model the lines first; the learner repeats, then uses them alone.'+(TTS?' Listen plays a line aloud.':''),'Correct straight away in practice stages; in role-plays, note errors for the wrap-up.','Running late? Shorten the freer practice, never the wrap-up.','New to a technique? Each stage has “How to” cards, and the Teacher guide tab explains everything.'];
+    h=`<div class="rgrid"><div class="grid" style="gap:14px;align-content:start"><div><div class="lbl">Before you start</div><h2>${esc(p.objective||p.title||'')}</h2></div>${prev?`<p class="note"><b>From last session (${esc(fmtLong(prev.date))}):</b> ${esc(prev.notes)}</p>`:''}${p.mat?`<p style="margin:0"><b>You’ll need:</b> ${esc(p.mat)}</p>`:''}<ol class="steps" style="margin:0">${st.map(s=>`<li><em>${+s.m||0} min</em><div><b>${esc(s.n)}</b>${esc(s.a)}</div></li>`).join('')||'<li><em></em><div>This plan has no stages yet. Open it and apply the unit’s ready-made session or a template.</div></li>'}</ol>${unitById(p.unit)?`<details class="tech"><summary>Teacher briefing: ${esc(unitById(p.unit).t)}</summary>${briefHTML(unitById(p.unit))}</details>`:''}</div><div class="card" style="align-self:start"><h3>How this works</h3><ul style="padding-left:20px;margin:10px 0 0">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
+  }else if(i<n){
+    const s=st[i],say=s.say||[];
+    h=`<div class="rgrid"><div class="grid" style="gap:14px;align-content:start"><div><div class="lbl">Stage ${i+1} of ${n} · ${+s.m||0} min</div><h2>${esc(s.n)}</h2></div><p style="font-size:18px;margin:0">${esc(s.a)}</p>${say.length?`<div><div class="lbl">Model these${TTS?' (Listen plays them)':''}</div><ul class="lines">${say.map(l=>`<li><span>${esc(l)}</span>${TTS?`<button class="say" data-say="${esc(l)}">Listen</button>`:''}</li>`).join('')}</ul></div>`:''}</div><div class="grid" style="gap:14px;align-content:start"><div class="card"><div class="timer" id="run-t"></div><div class="muted" id="run-tl"></div><div class="row" style="margin-top:10px"><button type="button" id="run-pause">Pause</button><button type="button" id="run-add">+1 min</button></div></div>${s.check?`<p class="note"><b>Check before moving on:</b> ${esc(s.check)}</p>`:''}${s.tip?`<p class="note stuck"><b>If they get stuck:</b> ${esc(s.tip)}</p>`:''}${techFor(s).map(techHTML).join('')}</div></div>`;
+  }else{
+    h=`<div class="grid" style="gap:14px;max-width:720px"><div><div class="lbl">Session finished · ${mmss(R.el)} taught against ${mins(p)} min planned</div><h2>How did it go?</h2></div><label class="f">Reflection: what worked, and which errors kept coming up. The next session’s start screen shows this.<textarea id="run-notes" rows="4">${esc(p.notes||'')}</textarea></label>${p.hw?`<div class="card"><div class="lbl">Homework to set</div><p style="margin:4px 0 0">${esc(p.hw)}</p></div>`:''}<label class="ck"><input type="checkbox" id="run-done" checked> Mark this lesson as taught</label></div>`;
+  }
+  $('#run-body').innerHTML=h;
+  $('#run-prev').hidden=i<0;
+  $('#run-next').textContent=i<0?'Start stage 1':i<n-1?'Next: '+st[i+1].n:i===n-1?'Finish session':'Save and close';
+  $('#run-next').disabled=!n;
+  tickRun();
+}
+function tickRun(){
+  if(!R)return;const p=S.plans[R.id];if(!p)return;const s=p.stages[R.i],t=$('#run-t');
+  if(t&&s){t.textContent=mmss(R.left);t.classList.toggle('over',R.left<0);$('#run-tl').textContent=R.left<0?'Over time: move on once the check is met':`left of ${+s.m||0} min`;$('#run-pause').textContent=R.on?'Pause':'Resume'}
+  $('#run-clock').textContent=R.i>=0?`${mmss(R.el)} elapsed · ${mins(p)} min planned`:'';
+}
+$('#run-next').onclick=()=>{
+  const p=S.plans[R.id],n=p.stages.length;
+  if(R.i<n){goRun(R.i+1);return}
+  p.notes=$('#run-notes').value.trim();p.done=$('#run-done').checked;p.updated=Date.now();persist('plan-'+p.id);$('#run').close();render();toast('Session saved');
+};
+$('#run-prev').onclick=()=>{if(R&&R.i>-1)goRun(R.i-1)};
+$('#run-body').addEventListener('click',e=>{if(!R)return;if(e.target.id==='run-pause'){R.on=!R.on;tickRun()}else if(e.target.id==='run-add'){R.left+=60;tickRun()}});
+
+/* ---------- course planner ---------- */
+function courseItems(){const sc=$('#co-scope').value,us=UNITS.filter(u=>u.lvl==='A0'||(sc==='A1'&&u.lvl==='A1')),rev=$('#co-rev').checked,out=[];us.forEach((u,i)=>{out.push({u});if(rev&&(i+1)%5===0)out.push({rev:us.slice(i-4,i+1)})});return out}
+function courseDates(n){const days=[0,1,2,3,4,5,6].filter(d=>$('#co-d'+d).checked),out=[];let d=$('#co-start').value||today();if(!days.length)return out;for(let k=0;out.length<n&&k<900;k++,d=addDays(d,1))if(days.includes(pd(d).getDay()))out.push(d);return out}
+function courseSum(){const it=courseItems(),ds=courseDates(it.length);$('#co-sum').textContent=ds.length?`${it.length} sessions of ${$('#co-len').value} minutes, from ${fmtLong(ds[0])} to ${fmtLong(ds[ds.length-1])}.`:'Pick at least one day of the week.';$('#co-go').disabled=!ds.length;$('#co-go').textContent=ds.length?`Add ${it.length} sessions`:'Add sessions'}
+function openCourse(){if(!$('#co-start').value)$('#co-start').value=today();courseSum();$('#co').showModal()}
+$('#co-form').addEventListener('input',courseSum);$('#co-form').addEventListener('change',courseSum);
+$('#co-x').onclick=$('#co-cancel').onclick=()=>$('#co').close();
+$('#co-form').addEventListener('submit',e=>{
+  e.preventDefault();const it=courseItems(),ds=courseDates(it.length);if(!ds.length)return;
+  const len=+$('#co-len').value,who=$('#co-who').value.trim(),time=$('#co-time').value;
+  const made=it.map((x,k)=>x.u?unitPlan(x.u,{date:ds[k],time,who,stages:sessionFor(x.u,len)}):newPlan({date:ds[k],time,who,level:x.rev[x.rev.length-1].lvl,title:'Review and speaking check',objective:'Use everything from the last five units in one conversation, and find the two weakest points to recycle.',stages:scaleSt(reviewSession(x.rev),len),mat:'The vocabulary review in this app; role-play cards that combine the last five units.',hw:'Review the decks for the two weakest points.'}));
+  made.forEach(p=>{S.plans[p.id]=p;persist('plan-'+p.id)});
+  $('#co').close();weekStart=monday(ds[0]);location.hash='plan';render();
+  toast(`${made.length} sessions added`,()=>{made.forEach(p=>{delete S.plans[p.id];persist('plan-'+p.id)});render()});
+});
+
+/* ---------- LMS: roles, sidebar, shared data ---------- */
+let ROLE=(()=>{try{return localStorage.getItem('cuaderno.role')||'teacher'}catch(e){return'teacher'}})();
+let UID=null,USER=null,MY={items:{}},MYok=false,FB={items:{}},FILES={},FILESok=false,ALLSUBS=null,ALLFB={},subsOn=false,ASSETS=null,DL=null,FBK=[];
+const NAMES={},DRAFT={};
+(async()=>{try{ASSETS=await window.claude?.use?.('assets')}catch(e){}if(ASSETS)softRender()})();
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}})();
+const TONLY={today:'home',plan:'home',syllabus:'learn',teach:'home'},SONLY={home:'today',learn:'syllabus'};
+function fitView(v){v=VIEWS.includes(v)?v:'';if(!v)return ROLE==='student'?'home':'today';if(ROLE==='student'&&TONLY[v])return TONLY[v];if(ROLE==='teacher'&&SONLY[v])return SONLY[v];return v}
+function setRole(r){ROLE=r;try{localStorage.setItem('cuaderno.role',r)}catch(e){}if(r==='student'&&!unitById(curUnit))curUnit=UNITS[0].id;const h=location.hash.slice(1),m=fitView(h);if(m!==h)location.hash=m;else route();scrollTo(0,0)}
+function softRender(){const a=document.activeElement;if(a&&/TEXTAREA|INPUT|SELECT/.test(a.tagName)&&$('main').contains(a))return;render()}
+const modName=l=>l==='A0'?'Module 1 · Zero':`Module ${LEVELS.indexOf(l)+1} · ${l}`;
+const fmtDT=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const hwFor=u=>u.hw||`Write five sentences about your own life using what you learnt in “${u.t}”.`;
+function shared(){
+  try{
+    DB.doc('subs/'+UID).onSnapshot(s=>{MYok=MYok||!s.metadata?.fromCache;MY=s.exists?{items:{},...s.data()}:{items:{}};softRender()},()=>{});
+    DB.doc('feedback/'+UID).onSnapshot(s=>{FB=s.exists?{items:{},...s.data()}:{items:{}};softRender()},()=>{});
+    DB.collection('files').onSnapshot(q=>{FILES={};(q.docs||[]).forEach(d=>FILES[d.id]=d.data());FILESok=FILESok||!q.metadata?.fromCache;softRender()},()=>{});
+  }catch(e){}
+}
+function watchSubs(){
+  if(subsOn||!DB)return;subsOn=true;
+  try{
+    DB.collection('subs').onSnapshot(q=>{ALLSUBS=(q.docs||[]).map(d=>({id:d.id,items:(d.data()||{}).items||{}}));const ids=ALLSUBS.map(s=>s.id).filter(id=>!(id in NAMES));if(ids.length&&USER?.profiles)USER.profiles(ids).then(ps=>{ids.forEach(id=>NAMES[id]=ps?.[id]?.name||'');softRender()}).catch(()=>{});softRender()},()=>{ALLSUBS='denied';softRender()});
+    DB.collection('feedback').onSnapshot(q=>{ALLFB={};(q.docs||[]).forEach(d=>ALLFB[d.id]=d.data());softRender()},()=>{});
+  }catch(e){ALLSUBS='denied'}
+}
+const needsFb=()=>Array.isArray(ALLSUBS)?ALLSUBS.reduce((n,s)=>n+Object.entries(s.items).filter(([k,v])=>!(ALLFB[s.id]?.items?.[k]?.at>=v.at)).length,0):0;
+function renderSide(){
+  const T=ROLE==='teacher',cur=fitView(location.hash.slice(1)),lv=T?'syllabus':'learn',dm=T?S.profile.units:S.profile.learned;
+  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===ROLE));
+  const todo=UNITS.slice(0,UNITS.findIndex(u=>!S.profile.learned[u.id])+1||UNITS.length).filter(u=>!MY.items?.[u.id]).length;
+  const badge=T?needsFb():todo;
+  const links=T?[['today','Dashboard'],['plan','Planner'],['tasks','Assignments'],['teach','Teacher guide'],['practice','Practice'],['tutor','Conversation']]:[['home','My course'],['tasks','Assignments'],['practice','Practice'],['tutor','Conversation']];
+  $('#side').innerHTML=`<nav class="snav" aria-label="Sections">${links.map(([h,n])=>`<a href="#${h}" aria-current="${cur===h?'page':'false'}"><span>${n}</span>${h==='tasks'&&badge?`<span class="chip lv">${badge}</span>`:''}</a>`).join('')}</nav>
+  <div class="lbl" style="margin:20px 0 6px">Course: Spanish from zero to B2</div>
+  ${T?`<button class="ls" data-unit="guide" aria-current="${cur==='syllabus'&&curUnit==='guide'}"><span class="tick" style="background:var(--acc);border-color:var(--acc)"></span><span>Start here: how to teach from zero</span></button>`:''}
+  ${LEVELS.map(l=>{const us=UNITS.filter(u=>u.lvl===l),n=us.filter(u=>dm[u.id]).length,open=us.some(u=>u.id===curUnit)||(l==='A0'&&!unitById(curUnit));return`<details class="mod"${open?' open':''}><summary><span>${modName(l)}</span><em>${n}/${us.length}</em></summary>${us.map((u,i)=>`<button class="ls" data-unit="${u.id}" aria-current="${cur===lv&&u.id===curUnit}"><span class="tick${dm[u.id]?' on':''}"></span><span>${i+1}. ${esc(u.t)}</span></button>`).join('')}</details>`}).join('')}`;
+}
+
+/* ---------- student views ---------- */
+function fileRows(u,teacher){
+  const it=(FILES[u.id]?.items)||[];
+  return`<div class="files"><div class="frow"><span><b>Lesson handout (PDF)</b><small>Key phrases, explanations, words, the assignment and space for notes</small></span><button data-pdf="${u.id}">Download PDF</button></div>${it.map(f=>`<div class="frow"><span><b>${esc(f.name)}</b><small>${esc(/pdf/i.test(f.type||'')?'PDF':(f.type||'File'))}${f.size?' · '+Math.max(1,Math.round(f.size/1024))+' KB':''}</small></span><span class="row"><a class="btn" href="/_blob/${encodeURIComponent(f.id)}" target="_blank" rel="noopener">Open</a>${teacher?`<button class="ghost" data-unlink="${esc(u.id+'|'+f.id)}">Remove</button>`:''}</span></div>`).join('')}</div>`;
+}
+function teacherFilesHTML(u){
+  return`<h3 style="margin-top:24px">Materials for students</h3><p class="muted" style="margin:4px 0 0">Students see these on their lesson page in Student view.</p>${fileRows(u,true)}${ASSETS&&DB?`<div class="row"><label class="btn">Upload a PDF or image<input type="file" id="up-file" class="sr" accept="application/pdf,image/*" multiple></label><span class="muted" id="up-msg"></span></div>`:`<p class="muted" style="margin:0">Only the owner or an editor of this page, signed in, can upload files.</p>`}`;
+}
+function renderHome(){
+  const L=S.profile.learned,done=UNITS.filter(u=>L[u.id]).length,ni=UNITS.findIndex(u=>!L[u.id]),next=UNITS[ni<0?UNITS.length-1:ni];
+  const todo=UNITS.slice(0,(ni<0?UNITS.length:ni+1)).filter(u=>!MY.items?.[u.id]).slice(-4);
+  const fbs=UNITS.filter(u=>FB.items?.[u.id]).slice(-3).reverse();
+  const{due,fresh}=dueKeys();
+  $('#home').innerHTML=`<h2>My course</h2><p class="muted" style="margin:4px 0 0">Spanish from zero to B2 · ${done} of ${UNITS.length} lessons completed</p>
+  <div class="grid two" style="margin-top:18px"><div class="grid" style="align-content:start">
+   <div class="card next"><div class="lbl">${done?'Continue where you left off':'Start here'} · ${modName(next.lvl)}</div><h3 style="font-size:28px">${esc(next.t)}</h3><div>${esc(next.can)}</div><div class="row"><button class="pri" data-unit="${next.id}">Open lesson</button></div></div>
+   <div class="card"><h3>Assignments to do</h3>${todo.length?todo.map(u=>`<div class="trow"><span><b>${esc(u.t)}</b><br><span class="muted" style="font-size:14px">${esc(hwFor(u))}</span></span><button data-unit="${u.id}">Open</button></div>`).join(''):'<p class="muted">Nothing to hand in right now.</p>'}</div>
+   ${fbs.length?`<div class="card"><h3>Feedback from your teacher</h3>${fbs.map(u=>`<div class="trow"><span><b>${esc(u.t)}</b><br><span style="font-size:15px">${esc(FB.items[u.id].text)}</span></span><button data-unit="${u.id}">Open</button></div>`).join('')}</div>`:''}
+  </div><div class="grid" style="align-content:start">
+   <div class="card"><div class="lbl">Words to review today</div><div class="row sp"><div class="big">${due.length+fresh.length}</div><button class="acc" data-go="practice">Review now</button></div></div>
+   <div class="card"><div class="lbl">Practice streak</div><div class="big">${streakNow()}</div><div class="muted">days in a row</div></div>
+   <div class="card"><h3>Progress by module</h3><div class="bars" style="margin-top:12px">${LEVELS.map(l=>{const us=UNITS.filter(u=>u.lvl===l),d=us.filter(u=>L[u.id]).length;return`<div class="bar"><span>${lvN(l)}</span><i><span style="width:${100*d/us.length}%"></span></i><em>${d}/${us.length}</em></div>`}).join('')}</div></div>
+  </div></div>`;
+}
+function renderLearn(){
+  if(!unitById(curUnit))curUnit=UNITS[0].id;
+  const u=unitById(curUnit),mod=UNITS.filter(x=>x.lvl===u.lvl),ai=UNITS.indexOf(u),prev=UNITS[ai-1],nx=UNITS[ai+1];
+  const sub=MY.items?.[u.id],fb=FB.items?.[u.id],done=!!S.profile.learned[u.id],dr=u.drill,deck=dr?.v?DECKS.find(d=>d.id===dr.v):null;
+  const drill=dr?(dr.t?`<button data-drill-t="${dr.t.join(',')}">Conjugation drill</button>`:dr.c?`<button data-drill-c="${dr.c}">Practise: ${esc(CONTRASTS.find(c=>c.id===dr.c).n)}</button>`:`<button data-drill-v="${dr.v}">Review the words</button>`):'';
+  $('#learn').innerHTML=`<span class="chip lv">${modName(u.lvl)}</span> <span class="muted">Lesson ${mod.indexOf(u)+1} of ${mod.length}</span><h2 style="margin:10px 0 14px">${esc(u.t)}</h2>
+  <div class="card"><div class="lbl">By the end of this lesson you can</div><p style="font-size:19px;margin:4px 0 0">${esc(u.can)}</p></div>
+  <h3 style="margin-top:24px">Key phrases</h3><div class="ex">${u.ex.map(([es,en])=>`<div><p>${esc(es)}<span>${esc(en)}</span></p>${TTS?`<button class="say" data-say="${esc(es)}">Listen</button>`:''}</div>`).join('')}</div>
+  <h3 style="margin-top:20px">How it works</h3><ul>${u.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+  <h3 style="margin-top:20px">Watch out</h3>${u.pit.map(p=>`<div class="pit">${p}</div>`).join('')}
+  ${deck?`<h3 style="margin-top:20px">Words for this lesson</h3><div class="scroll"><table class="ctab"><tbody>${deck.cards.map(c=>`<tr><td><b>${esc(c.es[0])}</b></td><td class="muted">${esc(c.en)}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <h3 style="margin-top:24px">Practise</h3><div class="row" style="margin-top:8px">${drill}<button data-go="tutor">Practise a conversation</button></div>
+  <h3 style="margin-top:24px" id="lr-mat">Lesson materials</h3>${fileRows(u,false)}${(FILES[u.id]?.items||[]).length?'':'<p class="muted" style="margin:0">Your teacher hasn’t added extra files for this lesson.</p>'}
+  <h3 style="margin-top:24px" id="lr-task">Assignment</h3><div class="card grid" style="gap:10px;margin-top:8px"><p style="margin:0;font-size:17px">${esc(hwFor(u))}</p>${fb?`<p class="note"><b>Teacher feedback (${esc(fmtDT(fb.at))}):</b> ${esc(fb.text)}</p>`:''}<label class="f">Your answer<textarea id="lt-${u.id}" rows="5" placeholder="Write your answer here…">${esc(DRAFT[u.id]??sub?.text??'')}</textarea></label><div class="row sp"><span class="muted">${sub?'Handed in '+esc(fmtDT(sub.at)):'Not handed in yet'}</span><button class="pri" data-submit="${u.id}">${sub?'Update my answer':'Hand in'}</button></div></div>
+  <div class="row sp" style="margin-top:28px;border-top:1px solid var(--line);padding-top:16px">${prev?`<button data-unit="${prev.id}">← Previous</button>`:'<span></span>'}<button class="${done?'':'acc'}" data-learned="${u.id}">${done?'Completed ✓':'Mark lesson complete'}</button>${nx?`<button data-unit="${nx.id}">Next →</button>`:'<span></span>'}</div>`;
+}
+$('#v-learn').addEventListener('input',e=>{if(e.target.id.startsWith('lt-'))DRAFT[e.target.id.slice(3)]=e.target.value});
+async function submitTask(id){
+  const t=($('#lt-'+id)?.value||'').trim();
+  if(!t){toast('Write your answer first');return}
+  if(!DB||!UID){toast('Sign in to hand in assignments');return}
+  if(!MYok){toast('Still connecting — try again in a moment');return}
+  const items={...(MY.items||{}),[id]:{text:t,at:Date.now()}};
+  try{await DB.doc('subs/'+UID).set({items});MY={items};delete DRAFT[id];toast('Assignment handed in');render()}
+  catch(e){toast('Couldn’t hand it in. Ask your teacher to let you interact with this page.')}
+}
+function renderTasks(){
+  if(ROLE==='student'){
+    $('#tasks').innerHTML=`<h2>Assignments</h2><p class="muted" style="margin:4px 0 0">One per lesson. Open a lesson to read the task and hand in your answer.</p>${LEVELS.map(l=>`<h3 style="margin-top:24px">${modName(l)}</h3>${UNITS.filter(u=>u.lvl===l).map(u=>{const s=MY.items?.[u.id],f=FB.items?.[u.id];return`<div class="trow"><span><b>${esc(u.t)}</b><br><span class="muted" style="font-size:14px">${esc(hwFor(u))}</span></span><span class="row"><span class="st${f?' ok':s?'':' due'}">${f?'Feedback ready':s?'Handed in':'To do'}</span><button data-unit="${u.id}">Open</button></span></div>`}).join('')}`).join('')}`;
+    return;
+  }
+  watchSubs();
+  let body;
+  if(!DB)body='<p class="muted">Sign in to see what students hand in.</p>';
+  else if(ALLSUBS===null)body='<p class="muted">Loading submissions…</p>';
+  else if(ALLSUBS==='denied')body='<p class="muted">Only the owner and editors of this page can see students’ work.</p>';
+  else{
+    const rows=[];ALLSUBS.forEach(s=>Object.entries(s.items).forEach(([k,v])=>{const u=unitById(k);if(u)rows.push({sid:s.id,u,v,f:ALLFB[s.id]?.items?.[k]})}));
+    rows.sort((a,b)=>((a.f&&a.f.at>=a.v.at)-(b.f&&b.f.at>=b.v.at))||b.v.at-a.v.at);
+    FBK=rows.map(r=>[r.sid,r.u.id]);
+    body=rows.length?rows.map((r,i)=>{const fresh=!(r.f&&r.f.at>=r.v.at);return`<div class="card" style="margin-top:12px"><div class="row sp"><b>${esc(NAMES[r.sid]||'A student')}</b><span class="st${fresh?' due':' ok'}">${fresh?'Needs feedback':'Feedback sent'}</span></div><div class="muted" style="font-size:14px">${esc(r.u.t)} · handed in ${esc(fmtDT(r.v.at))}</div><div class="sub-txt">${esc(r.v.text)}</div><label class="f">Your feedback<textarea id="fb-${i}" rows="2">${esc(r.f?.text||'')}</textarea></label><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="pri" data-fb="${i}">${r.f?'Update feedback':'Send feedback'}</button></div></div>`}).join(''):'<div class="empty" style="margin-top:16px"><h3>No work handed in yet</h3><p class="muted">Share this page with your students, giving them permission to interact with it. They switch to Student view, open a lesson and hand in its assignment; it appears here.</p></div>';
+  }
+  $('#tasks').innerHTML=`<h2>Assignments</h2><p class="muted" style="margin:4px 0 0">What your students have handed in. Work that needs feedback comes first.</p>${body}`;
+}
+async function saveFb(i){
+  const k=FBK[+i];if(!k||!DB)return;const[sid,unit]=k,t=($('#fb-'+i)?.value||'').trim();if(!t){toast('Write some feedback first');return}
+  const items={...(ALLFB[sid]?.items||{}),[unit]:{text:t,at:Date.now()}};
+  try{await DB.doc('feedback/'+sid).set({items});ALLFB[sid]={items};toast('Feedback sent');render()}catch(e){toast('Couldn’t save the feedback')}
+}
+async function uploadFiles(list){
+  const u=unitById(curUnit);if(!u||!ASSETS||!DB||!list.length)return;
+  if(!FILESok){toast('Still connecting — try again in a moment');return}
+  const add=[];
+  for(const f of list){$('#up-msg')&&($('#up-msg').textContent='Uploading '+f.name+'…');try{const r=await ASSETS.upload(f);add.push({id:r.id,name:f.name,size:r.sizeBytes||f.size,type:r.contentType||f.type})}catch(e){toast(e?.message||'Couldn’t upload '+f.name)}}
+  if(add.length){const items=[...((FILES[u.id]?.items)||[]),...add];try{await DB.doc('files/'+u.id).set({items});FILES[u.id]={items};toast(add.length+(add.length>1?' files':' file')+' added to the lesson')}catch(e){toast('Uploaded, but couldn’t attach it to the lesson')}}
+  render();
+}
+$('#v-syllabus').addEventListener('change',e=>{if(e.target.id==='up-file')uploadFiles([...e.target.files])});
+async function unlinkFile(key){
+  const i=key.indexOf('|'),uid=key.slice(0,i),id=key.slice(i+1),items=((FILES[uid]?.items)||[]).filter(f=>f.id!==id);
+  try{items.length?await DB.doc('files/'+uid).set({items}):await DB.doc('files/'+uid).delete();FILES[uid]={items};render();toast('File removed from the lesson')}catch(e){toast('Couldn’t remove it')}
+}
+
+/* ---------- PDF handouts ---------- */
+function makePDF(u){
+  const{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),W=595.28,H=841.89,M=48,CW=W-2*M;let y=0;
+  const cl=s=>plain(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/\u2192/g,'->').replace(/\u20ac/g,'EUR').replace(/&nbsp;/g,' ').replace(/[^\x0A\x20-\xFF]/g,'');
+  const need=h=>{if(y+h>H-M){d.addPage();y=M}};
+  const para=(t,o={})=>{const s=o.s||11,lh=s*1.35;d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(s);d.setTextColor(...(o.c||[27,18,20]));d.splitTextToSize(cl(t),o.w||CW).forEach(l=>{need(lh);d.text(l,o.x||M,y+s);y+=lh});y+=o.after??4};
+  const head=t=>{y+=12;need(44);para(t,{b:1,s:14,c:[107,20,38],after:6})};
+  const bullet=t=>{need(16);d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(107,20,38);d.text('-',M+2,y+11);para(t,{x:M+14,w:CW-14,after:5})};
+  const mod=UNITS.filter(x=>x.lvl===u.lvl);
+  d.setFillColor(107,20,38);d.rect(0,0,W,100,'F');d.setTextColor(255,255,255);d.setFont('helvetica','normal');d.setFontSize(10);d.text(cl(modName(u.lvl)+' · Lesson '+(mod.indexOf(u)+1)+' of '+mod.length),M,38);d.setFont('helvetica','bold');d.setFontSize(22);d.text(d.splitTextToSize(cl(u.t),CW)[0],M,70);y=124;
+  para('Name: ______________________________     Date: ________________',{s:10,c:[110,95,99]});
+  head('By the end of this lesson you can');para(u.can,{s:12});
+  head('Key phrases');u.ex.forEach(([es,en])=>{para(es,{b:1,s:12,after:0});para(en,{s:10,c:[110,95,99],after:7})});
+  head('How it works');u.notes.forEach(bullet);
+  head('Watch out');u.pit.forEach(bullet);
+  const deck=u.drill?.v?DECKS.find(x=>x.id===u.drill.v):null;
+  if(deck){head('Words for this lesson');deck.cards.forEach(c=>{need(17);d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(27,18,20);d.text(d.splitTextToSize(cl(c.es.join(' / ')),CW/2-12)[0],M,y+11);d.setFont('helvetica','normal');d.setTextColor(110,95,99);d.text(d.splitTextToSize(cl(c.en),CW/2)[0],M+CW/2,y+11);y+=17})}
+  head('Assignment');para(hwFor(u),{s:12});
+  head('Notes');d.setDrawColor(220,205,209);while(y+26<H-M){d.line(M,y+22,W-M,y+22);y+=26}
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(140,125,129);d.text(cl('Spanish course handout · '+u.t+' · page '+i+' of '+n),M,H-24)}
+  return d.output('blob');
+}
+async function handout(u,btn){
+  if(!u)return;if(!DL){toast('Downloads aren’t available in this view');return}
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Making PDF…';
+  const quit=e=>/declin|cancel|abort|denied|refus/i.test(String(e?.code||'')+String(e?.message||''));
+  try{
+    if(!window.jspdf)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    const blob=makePDF(u),fn=u.id+'-handout.pdf';
+    try{await DL.save({filename:fn,data:blob})}catch(e){if(quit(e))throw e;await DL.save({filename:fn,data:new Uint8Array(await blob.arrayBuffer())})}
+  }catch(e){if(!quit(e))toast('Couldn’t make the PDF this time')}
+  btn.disabled=false;btn.textContent=old;
+}
+
+/* ---------- teacher guide ---------- */
+function briefHTML(u){
+  if(!u)return'';
+  const b=u.brief,can=u.can.charAt(0).toLowerCase()+u.can.slice(1);
+  const practise=`<p style="margin:14px 0 4px"><b>Practise saying these before the lesson.</b>${TTS?' Tap Listen to hear them.':''}</p><ul class="lines">${u.ex.map(([es])=>`<li><span>${esc(es)}</span>${TTS?`<button class="say" data-say="${esc(es)}">Listen</button>`:''}</li>`).join('')}</ul>`;
+  if(b)return`<p style="margin:8px 0"><b>What this unit is really about.</b> ${b.why}</p><p style="margin:8px 0 0"><b>Make sure they get these right:</b></p><ul>${b.focus.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pit"><b>Don’t teach yet:</b> ${b.skip}</div><p style="margin:14px 0 0"><b>Questions learners often ask, and what to answer</b></p><div class="qa">${b.qs.map(([q,a])=>`<div><b>${q}</b>${a}</div>`).join('')}</div>${practise}`;
+  return`<p style="margin:8px 0"><b>What this unit is really about.</b> By the end, the learner can ${esc(can)}</p><p style="margin:8px 0 0"><b>What to explain, in this order:</b></p><ol>${u.notes.map(n=>`<li>${n}</li>`).join('')}</ol><p style="margin:8px 0 0"><b>Mistakes to listen for:</b></p><ul>${u.pit.map(p=>`<li>${p}</li>`).join('')}</ul><p class="muted" style="margin:8px 0 0">If a learner asks something you can’t answer, say you’ll check and tell them next session, and write it in your reflection. Never invent a rule.</p>${practise}`;
+}
+const TG={
+first:[['Read two sections of this guide.','“What a good session looks like” and “Teaching techniques”. About ten minutes.'],['Open the first unit.','Syllabus, Zero, “The sounds of Spanish”. Read its Teacher briefing: what it is about, what to get right, what not to teach yet, and answers to the usual questions.'],['Plan it.','Press “Plan this session”, or plan the whole zero course in one go from the Planner.'],['Prepare.','Go through the “Before” checklist below. Practise the Spanish lines aloud with Listen.'],['Teach it.','Press “Run session” and follow the screen, one stage at a time. Each stage tells you what to do and how.'],['Reflect.','Write two lines at the end. Next session starts from them.']],
+shape:[['Warm-up','5 min','Get them talking and reuse last session’s language. Easy and confidence-building; nothing new.'],['New language','10–15 min','You model, they repeat, you check they understand. You talk most here, so keep explanations short.'],['Controlled practice','10–15 min','Guided tasks with one right answer: drills, matching, filling gaps. Correct straight away.'],['Freer practice','15–20 min','A real task: role-play, interview, map, ordering. They talk most. You write errors down and don’t interrupt.'],['Wrap-up','5 min','Fix two or three errors, tell them what they can now do, set homework. Write your reflection afterwards.']],
+corr:{when:[['In practice stages (accuracy)','Correct straight away, gently and quickly. The goal is getting it right.'],['In role-plays and conversation (fluency)','Don’t interrupt. Write errors down and fix up to three in the wrap-up. The goal is keeping going.']],how:[['Recast','Say it back correctly, naturally, and carry on. Learner: “Soy treinta.” You: “Ah, tienes treinta años. ¿Y tu hermano?”'],['Prompt','Repeat up to the error with a questioning tone and let them fix it: “Buenos…?” → “Buenas tardes.”'],['Finger correction','Hold up one finger per word and touch the finger where the mistake is. Quick and wordless.'],['Write it later','In the wrap-up, write the sentence as they said it and ask them to find and fix the mistake.']],rules:['One correction per sentence at most.','Never correct grammar and pronunciation in the same breath.','Let them try to fix it before you tell them.','Praise something specific: “Great, you used buenas tardes without thinking.”','A mistake that doesn’t block meaning can wait. Prioritise this unit’s language.']},
+talk:['Use short sentences and the same words for the same instructions every time.','At zero, give complex instructions in English, then demonstrate. Use Spanish for everything you can show.','Don’t ask “Do you understand?”. Learners always say yes. Ask a question that proves it, such as “It’s 9 p.m.: buenas tardes or buenas noches?”','Talk less as the course goes on. By session 3 the learner should be talking for at least half the time.','Wait. Count to five in your head after asking a question before you help.'],
+phrases:[['Escucha.','Listen.'],['Repite.','Repeat.'],['Otra vez.','Again.'],['Tu turno.','Your turn.'],['Mira.','Look.'],['Lee.','Read.'],['Escribe.','Write.'],['Pregúntame.','Ask me.'],['Más alto, por favor.','Louder, please.'],['Muy bien.','Very good.'],['¡Perfecto!','Perfect!'],['Casi…','Almost…'],['Vamos a empezar.','Let’s start.'],['Hasta la próxima.','See you next time.']],
+trouble:[['The learner freezes and says nothing','Give them the first word. Offer a choice: “¿Café o té?”. Go back to repetition for a minute. Reassure them in English that this is normal.'],['They keep switching to English','At zero that’s fine. Answer in Spanish with the phrase they needed and have them repeat it. Point at the survival phrases card.'],['They ask a grammar question you can’t answer','Say: “Good question, I’ll check and tell you next time.” Write it in your reflection and look in the unit’s notes. Never invent a rule.'],['You’re running out of time','Shorten the freer practice. Always keep the wrap-up. Move what’s left into the next warm-up.'],['You finish early','Repeat the role-play with a twist, do a vocabulary review in the app, or let the learner ask you questions.'],['It’s too easy for them','Take the supports away, speed up, add a complication to the role-play, and move on as soon as the check is met.'],['They’re overwhelmed','Cut the number of new words, repeat more, allow more English, and finish with something they can do well.'],['A sound just won’t come','Accept it if it’s understandable. Don’t drill one sound for more than two minutes; come back to it in a later warm-up.'],['You’re unsure how to say something','Tap Listen. Stick to one variety, Spain or Latin America, for the whole course.'],['The lesson is online','Hold objects up to the camera, type spellings and numbers in the chat, and keep Run mode open on your side only.']],
+check:[['Before the lesson','15 minutes',['Read the plan and the unit’s Teacher briefing.','Say every Spanish line aloud; use Listen if you’re unsure.','Gather the materials the plan lists.','Read your reflection from last session.','Have one extra activity ready in case you finish early.']],['During the lesson','',['Start in Spanish, with a smile.','Watch the check on each stage before moving on.','Write errors down in role-plays instead of interrupting.','Keep an eye on the timer; protect the wrap-up.']],['After the lesson','5 minutes',['Write what worked and two or three errors that kept coming up.','Set the homework from the plan.','Mark the lesson as taught.','Glance at the next unit so you know where you’re heading.']]]};
+const TGS=[['tg-first','Your first session'],['tg-shape','What a good session looks like'],['tg-tech','Teaching techniques'],['tg-corr','Correcting mistakes'],['tg-talk','How to talk in class'],['tg-trouble','When things go wrong'],['tg-check','Checklists'],['tg-units','Unit briefings']];
+let tgUnit=UNITS[0].id;
+function renderTeach(){
+  $('#tg-nav').innerHTML=TGS.map(([id,n])=>`<button data-jump="${id}">${n}</button>`).join('');
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  $('#tg').innerHTML=`
+  <section class="tgsec" id="tg-first"><h2>Your first session, step by step</h2><ol class="steps">${TG.first.map(([b,t],i)=>`<li><em>${i+1}</em><div><b>${b}</b>${t}</div></li>`).join('')}</ol><div class="row"><button class="pri" data-unit="${UNITS[0].id}">Open the first unit</button><button data-course>Plan the zero course</button></div></section>
+  <section class="tgsec" id="tg-shape"><h2>What a good session looks like</h2><p>Every session plan in this app follows the same five-part shape. Learners move from listening, to guided practice, to using the language for real. Knowing why each part is there helps you adapt when something doesn’t go to plan.</p><ol class="steps">${TG.shape.map(([n,m,t])=>`<li><em>${m}</em><div><b>${n}</b>${t}</div></li>`).join('')}</ol></section>
+  <section class="tgsec" id="tg-tech"><h2>Teaching techniques</h2><p>The session plans name these techniques. In Run mode, the stages that use one show its “How to” card next to the timer.</p><div class="tlist">${TECH.map(techHTML).join('')}</div></section>
+  <section class="tgsec" id="tg-corr"><h2>Correcting mistakes</h2><p>Mistakes are how learners find the edges of the language. What matters is when you correct and how.</p><div class="cards">${TG.corr.when.map(([h,t])=>`<div><h3>${h}</h3>${t}</div>`).join('')}</div><h3 style="margin-top:20px">Four ways to correct</h3><div class="qa">${TG.corr.how.map(([h,t])=>`<div><b>${h}</b>${t}</div>`).join('')}</div><h3 style="margin-top:20px">Rules of thumb</h3><ul>${li(TG.corr.rules)}</ul></section>
+  <section class="tgsec" id="tg-talk"><h2>How to talk in class</h2><ul>${li(TG.talk)}</ul><h3 style="margin-top:20px">Classroom Spanish to use from day one</h3><p class="muted" style="margin:4px 0 0">Use these instead of English for instructions; learners pick them up within a few sessions.</p><div class="ex">${TG.phrases.map(([es,en])=>`<div><p>${esc(es)}<span>${esc(en)}</span></p>${TTS?`<button class="say" data-say="${esc(es)}">Listen</button>`:''}</div>`).join('')}</div></section>
+  <section class="tgsec" id="tg-trouble"><h2>When things go wrong</h2><div class="cards">${TG.trouble.map(([h,t])=>`<div><h3>${h}</h3>${t}</div>`).join('')}</div></section>
+  <section class="tgsec" id="tg-check"><h2>Checklists</h2><div class="cards">${TG.check.map(([h,m,a])=>`<div><h3>${h}</h3>${m?`<div class="lbl">${m}</div>`:''}<ul>${li(a)}</ul></div>`).join('')}</div></section>
+  <section class="tgsec" id="tg-units"><h2>Unit briefings</h2><p>What each unit is about, what to get right, what to leave for later, and answers to the questions learners usually ask. The same briefing appears on the unit’s page and on Run mode’s start screen.</p><label class="f" style="max-width:460px">Unit<select id="tg-unit">${LEVELS.map(l=>`<optgroup label="${lvN(l)}">${UNITS.filter(u=>u.lvl===l).map(u=>`<option value="${u.id}">${esc(u.t)}</option>`).join('')}</optgroup>`).join('')}</select></label><div id="tg-brief" style="max-width:820px"></div></section>`;
+  $('#tg-unit').value=tgUnit;$('#tg-brief').innerHTML=briefHTML(unitById(tgUnit));
+}
+$('#v-teach').addEventListener('change',e=>{if(e.target.id==='tg-unit'){tgUnit=e.target.value;$('#tg-brief').innerHTML=briefHTML(unitById(tgUnit))}});
+
+/* ---------- global clicks ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-add],[data-tpl],[data-unit],[data-plan-unit],[data-run-unit],[data-run],[data-course],[data-cover],[data-drill-t],[data-drill-c],[data-drill-v],[data-say],[data-jump],[data-go],[data-role],[data-pdf],[data-learned],[data-submit],[data-fb],[data-unlink]');
+  if(!t)return;const d=t.dataset;
+  if(d.open&&S.plans[d.open])openEd(S.plans[d.open]);
+  else if(d.add)openEd(newPlan({date:d.add}),true);
+  else if(d.tpl){const p=newPlan();applyTpl(p,d.tpl);openEd(p,true)}
+  else if(d.planUnit){openEd(unitPlan(unitById(d.planUnit)),true)}
+  else if(d.runUnit){const p=unitPlan(unitById(d.runUnit));S.plans[p.id]=p;persist('plan-'+p.id);render();toast('Added to today’s lessons');openRun(p)}
+  else if(d.run){if(S.plans[d.run])openRun(S.plans[d.run])}
+  else if(t.hasAttribute('data-course'))openCourse();
+  else if(d.cover){S.profile.units[d.cover]=!S.profile.units[d.cover];persist('profile');renderSyllabus()}
+  else if(d.drillT){S.profile.set.tenses=d.drillT.split(',');persist('profile');cq=null;location.hash='practice';setSub('conj')}
+  else if(d.drillC){startContrast(d.drillC);location.hash='practice';setSub('contrast')}
+  else if(d.drillV){S.profile.set.decks=[d.drillV];persist('profile');vq=null;vcur=null;location.hash='practice';setSub('vocab')}
+  else if(d.say)say(d.say);
+  else if(d.jump)document.getElementById(d.jump)?.scrollIntoView({block:'start'});
+  else if(d.go)location.hash=d.go;
+  else if(d.role)setRole(d.role);
+  else if(d.pdf)handout(unitById(d.pdf),t);
+  else if(d.learned){S.profile.learned[d.learned]=!S.profile.learned[d.learned];persist('profile');render();if(S.profile.learned[d.learned])toast('Lesson complete')}
+  else if(d.submit)submitTask(d.submit);
+  else if(d.fb)saveFb(d.fb);
+  else if(d.unlink)unlinkFile(d.unlink);
+  else if(d.unit){curUnit=d.unit;const lv=ROLE==='student'?'learn':'syllabus';if(location.hash!=='#'+lv)location.hash=lv;else render();scrollTo(0,0)}
+});
+$('#t-new').onclick=$('#p-new').onclick=()=>{const p=newPlan({date:$('#v-plan').hidden?today():(weekStart>today()?weekStart:today())});openEd(p,true)};
+$('#t-review').onclick=()=>{vq=null;vcur=null;location.hash='practice';setSub('vocab')};
+
+/* export rows for markdown export */
+addEventListener('claude:export',e=>e.detail.setRows('#week',plansSorted().map(p=>({Date:p.date,Time:p.time||'',Lesson:p.title,Learner:p.who||'',Level:p.level,Minutes:String(mins(p)),Objective:p.objective||'',Stages:(p.stages||[]).map(s=>`${s.n} (${s.m}′): ${s.a}`).join(' | '),Homework:p.hw||'',Done:p.done?'yes':'no'}))));
+
+/* hot reload: keep an open editor draft */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({draft:draft&&$('#ed').open?readEd():null,run:R&&$('#run').open?{...R}:null,sub,curUnit}));
+function start(d){d=d||{};if(d.curUnit&&unitById(d.curUnit))curUnit=d.curUnit;if(d.sub)sub=d.sub;route();if(d.sub)setSub(d.sub);if(d.draft)openEd(d.draft,d.draft._new);else if(d.run&&S.plans[d.run.id]){openRun(S.plans[d.run.id]);Object.assign(R,d.run);drawRun()}}
+
+function render(){
+  renderSide();
+  const v=VIEWS.find(x=>!$('#v-'+x).hidden);
+  if(v==='home')renderHome();else if(v==='learn')renderLearn();else if(v==='tasks')renderTasks();else if(v==='today')renderToday();else if(v==='plan')renderPlan();else if(v==='syllabus')renderSyllabus();else if(v==='practice')renderPractice();else if(v==='teach')renderTeach();else renderTutor();
+}
+hot?.ready?hot.ready(start):start(hot?.data);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="runtime.js"></script><script src="app.js"></script>
+</body>
+</html>
