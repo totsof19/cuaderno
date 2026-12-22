@@ -86,6 +86,12 @@
       b.id = 'cx-out'; b.type = 'button'; b.className = 'ghost sm'; b.textContent = 'Sign out';
       b.style.marginTop = '8px';
       b.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+      if (window.speechSynthesis) {
+        const v = document.createElement('button');
+        v.id = 'cx-voice'; v.type = 'button'; v.className = 'ghost sm'; v.textContent = 'Spanish voice';
+        v.style.marginTop = '8px'; v.style.minHeight = '44px'; v.onclick = voicePicker;
+        foot.appendChild(v);
+      }
       foot.appendChild(b);
     };
     new MutationObserver(put).observe(document.body, { childList: true, subtree: true });
@@ -218,17 +224,92 @@
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     },
   };
-  const tts = window.speechSynthesis ? {
-    speak: (text, o) => new Promise((resolve) => {
-      const lang = (o && o.language) || 'es';
-      const ut = new SpeechSynthesisUtterance(String(text || ''));
-      ut.lang = lang === 'es' ? 'es-ES' : lang;
-      const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang.toLowerCase()));
+  /* Speech uses the voices installed on each device. Browsers list them in no useful order (a Mac puts the robotic
+     "Eddy" first), so rank them: natural and online voices, then the good standard ones, novelty voices last.
+     A voice the person picks is remembered on that device. */
+  const synth = window.speechSynthesis, VKEY = 'cuaderno-voice';
+  const NOVELTY = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const saved = () => { try { return localStorage.getItem(VKEY) || ''; } catch (e) { return ''; } };
+  function voiceScore(v) {
+    const n = v.name || '', l = (v.lang || '').replace('_', '-').toLowerCase();
+    let s = 0;
+    if (/natural|neural|premium|siri/i.test(n)) s += 60;
+    else if (/enhanced|mejorada|google/i.test(n)) s += 45;
+    else if (/m[oó]nica|paulina|marisol|jorge|juan|diego|ang[eé]lica|soledad|elvira|dalia/i.test(n)) s += 25;
+    if (NOVELTY.test(n)) s -= 80;
+    if (/espeak|compact/i.test(n + v.voiceURI)) s -= 30;
+    return s + (l === 'es-es' ? 8 : l === 'es-mx' ? 5 : 0);
+  }
+  function spanishVoices() {
+    const all = (synth ? synth.getVoices() : []).filter((v) => /^es([-_]|$)/i.test(v.lang || '')).sort((a, b) => voiceScore(b) - voiceScore(a));
+    const good = all.filter((v) => !NOVELTY.test(v.name));
+    return good.length ? good : all;
+  }
+  const currentVoice = () => { const vs = spanishVoices(), k = saved(); return vs.find((v) => v.voiceURI === k) || vs[0] || null; };
+  /* what the page shows isn't always what should be read out: turn dashes, slashes and dots into pauses, drop quotes and brackets */
+  const spoken = (t) => String(t || '').replace(/<[^>]+>/g, '')
+    .replace(/([.!?])?(?:\s+-\s+|\s*[—–/]\s*)/g, (m, end) => (end || '.') + ' ')
+    .replace(/\s*(…|\.{3})\s*(?=[?!])/g, '').replace(/\s*(…|\.{3})\s*/g, ', ').replace(/[“”"«»()[\]]/g, '')
+    .replace(/\s+/g, ' ').replace(/[,\s]+$/, '').trim();
+  /* Chrome loads its voices a moment after the page: wait, so the first word isn't read by the wrong voice */
+  const voicesReady = () => new Promise((resolve) => {
+    if (!synth.addEventListener || synth.getVoices().length) return resolve();
+    const done = () => { clearTimeout(t); synth.removeEventListener('voiceschanged', done); resolve(); };
+    const t = setTimeout(done, 1500);
+    synth.addEventListener('voiceschanged', done);
+  });
+  let told = false;
+  async function speakSpanish(text, rate) {
+    await voicesReady();
+    const v = currentVoice();
+    /* voices exist but none is Spanish: an English voice would teach the wrong sounds, so explain instead of speaking */
+    if (!v && synth.getVoices().length) { if (!told) { told = true; voicePicker(); } return; }
+    return speakWith(v, text, rate);
+  }
+  function speakWith(v, text, rate) {
+    return new Promise((resolve) => {
+      const ut = new SpeechSynthesisUtterance(spoken(text));
       if (v) ut.voice = v;
-      ut.rate = 0.95; ut.onend = resolve; ut.onerror = resolve;
-      speechSynthesis.cancel(); speechSynthesis.speak(ut);
-    }),
-  } : null;
+      ut.lang = v ? v.lang.replace('_', '-') : 'es-ES';
+      ut.rate = rate || 0.95; ut.onend = resolve; ut.onerror = resolve;
+      synth.cancel(); synth.speak(ut);
+    });
+  }
+  if (synth) synth.getVoices(); // the first call starts loading the list
+  const tts = synth ? { speak: (text, o) => speakSpanish(text, o && o.rate) } : null;
+
+  /* "Spanish voice" in the menu: hear each voice and choose one */
+  function voicePicker() {
+    const d = document.createElement('dialog');
+    d.id = 'cx-voices'; d.setAttribute('aria-labelledby', 'cx-vt');
+    d.innerHTML = '<div class="dh"><h2 id="cx-vt">Spanish voice</h2><button type="button" class="ghost" data-x>Close</button></div><div class="dbd"><p class="muted small">Listen, then choose the one you like. Your choice is kept on this device.</p><div class="list" data-l></div><p class="muted small" data-n></p></div>';
+    const list = d.querySelector('[data-l]');
+    const region = (l) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(l.replace('_', '-').split('-')[1].toUpperCase()); } catch (e) { return ''; } };
+    const draw = () => {
+      const vs = spanishVoices(), cur = currentVoice();
+      list.textContent = '';
+      vs.forEach((v) => {
+        const on = cur && v.voiceURI === cur.voiceURI, row = document.createElement('div'), tx = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span');
+        row.className = 'li'; tx.className = 'tx'; b.textContent = v.name; sp.textContent = region(v.lang);
+        tx.append(b, sp);
+        const play = document.createElement('button'), use = document.createElement('button');
+        play.type = use.type = 'button';
+        play.textContent = 'Listen'; play.setAttribute('aria-label', 'Listen to ' + v.name);
+        play.onclick = () => speakWith(v, 'Hola, ¿qué tal? El perro de Juan come jamón y queso en España.');
+        use.className = on ? 'sec' : 'pri'; use.textContent = on ? 'In use' : 'Use'; use.disabled = !!on;
+        use.setAttribute('aria-label', (on ? 'In use: ' : 'Use ') + v.name);
+        use.onclick = () => { try { localStorage.setItem(VKEY, v.voiceURI); } catch (e) {} draw(); };
+        row.append(tx, play, use); list.appendChild(row);
+      });
+      d.querySelector('[data-n]').textContent = vs.length ? 'For more natural voices, open this site in Microsoft Edge, or download an enhanced Spanish voice in your device’s speech settings.' : 'This device has no Spanish voice. Try Chrome or Microsoft Edge, or add a Spanish voice in your device’s speech settings.';
+    };
+    const close = () => d.close();
+    d.querySelector('[data-x]').onclick = close;
+    d.addEventListener('close', () => { synth.cancel(); synth.removeEventListener && synth.removeEventListener('voiceschanged', draw); d.remove(); });
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', draw);
+    draw(); document.body.appendChild(d); d.showModal();
+  }
+
   function makeAI(c) {
     if (!c.cfg.ai) return null;
     return {

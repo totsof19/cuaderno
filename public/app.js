@@ -7,6 +7,9 @@
    msgs/{uid} teacher->student, smsgs/{uid} student->teacher, joins/{uid} "I'm here" pings, settings: everyone reads */
 {
 const CX=window.CX||{};
+/* true on the standalone website (email sign-in through Supabase), false inside claude.ai: only wording depends on it */
+const onWeb=!!window.supabase;
+const noPerm=onWeb?'Check your connection and try again. If it keeps happening, tell your teacher.':'Ask your teacher to give you permission to interact with this page.';
 const UNITS=CX.UNITS||[],LV0=CX.LEVELS||['A0','A1','A2','B1','B2'],DECKS=CX.DECKS||[],CONTRASTS=CX.CONTRASTS||[],TECH=CX.TECH||[],TENSES=CX.TENSES||[],VERBS=CX.VERBS||[],PERS=CX.PERS||[],TPL=CX.TPL||[];
 const conj=CX.conj||(()=>[]),isIrr=CX.isIrr||(()=>false),techFor=CX.techFor||(()=>[]);
 const CEFR=['A0','A1','A2','B1','B2','C1','C2'],lvName=l=>l==='A0'?'Zero (A0)':l||'';
@@ -136,7 +139,7 @@ function sideHTML(nav,v,isT){
 function chipsHTML(){const w=typeof W==='function'?W():{};if(!w)return'';const s=streakOf(w),x=xpOf(w);return`<span class="chip fire" title="Day streak">${ico('flame')}${s}</span><span class="chip gem" title="Total XP">${ico('star')}${x}</span>`}
 function btabHTML(v){const m={home:'home',courses:'courses',unit:'courses',practice:'practice',quiz:'practice',talk:'practice',vocab:'vocab',lessons:'lessons'};const cur=m[v]||'';return`<nav class="btab" aria-label="Quick tabs">${[['home','Home','home'],['courses','Learn','map'],['practice','Practice','bolt'],['vocab','Words','words'],['lessons','Lessons','cal']].map(([h,n,i])=>`<a href="#${h}" aria-current="${h===cur?'page':'false'}">${ico(i)}<span>${n}</span></a>`).join('')}</nav>`}
 function avatar(p,cls=''){p=p||{};const av=avOf(p)||(!p.photo&&(p.sid||p.id)?AV_DEFAULT(p.sid||p.id):'');if(av&&AVS[av])return`<span class="av avs ${cls}" style="background:${AVS[av][1]}">${avSVG(av)}</span>`;const h=hue(p.name||p.id||'x');return`<span class="av ${cls}" style="background:hsl(${h} 55% 52%)">${p.photo?`<img src="${blob(p.photo)}" alt="">`:esc(initials(p.name))}</span>`}
-function outHTML(){return`<div style="max-width:560px;margin:12vh auto;padding:24px" class="card"><div class="brand" style="padding:0 0 12px"><div class="logo">${ico('logo')}</div><div><b>Cuaderno</b><small>Spanish tutoring</small></div></div><h2>Sign in to open your portal</h2><p class="muted" style="margin-top:8px">Cuaderno keeps each student’s lessons, practice and assignments in their own account. Open this page signed in to Claude, with the link your teacher shared with you.</p></div>`}
+function outHTML(){return`<div style="max-width:560px;margin:12vh auto;padding:24px" class="card"><div class="brand" style="padding:0 0 12px"><div class="logo">${ico('logo')}</div><div><b>Cuaderno</b><small>Spanish tutoring</small></div></div><h2>Sign in to open your portal</h2><p class="muted" style="margin-top:8px">Cuaderno keeps each student’s lessons, practice and assignments in their own account. ${onWeb?'Reload the page to sign in with your email.':'Open this page signed in to Claude, with the link your teacher shared with you.'}</p></div>`}
 
 /* ---------- boot ---------- */
 async function boot(){
@@ -228,7 +231,7 @@ function buildPortal(sid){
   const nextL=les.find(l=>l.status==='scheduled'&&l.date>=today()),cur=r.current||(nextL?.key&&!unl[nextL.key]?nextL.key:'');
   const courses=(r.courses||['core']).map(courseById).filter(Boolean);
   const content={};
-  const cview=courses.map(c=>({id:c.id,title:c.title,level:c.level,desc:c.desc||'',objectives:c.objectives||[],modules:(c.modules||[]).map(m=>({id:m.id,title:m.title,items:(m.items||[]).map(it=>{const st=unl[it.key]?'done':it.key===cur?'current':'locked';if(it.key.startsWith('c:')){const f=info(it.key);if(f)content[it.key]=st==='done'?{title:f.title,level:f.level,can:f.can,notes:f.notes,ex:f.ex,vocab:f.vocab,grammar:f.grammar||'',topics:f.topics||'',files:f.files||[]}:{title:f.title,level:f.level,can:st==='current'?f.can:'',locked:true}}return{key:it.key,state:st}})}))}));
+  const cview=courses.map(c=>({id:c.id,title:c.title,level:c.level,desc:c.desc||'',objectives:c.objectives||[],modules:(c.modules||[]).map(m=>({id:m.id,title:m.title,items:(m.items||[]).map(it=>{const st=unl[it.key]?'done':it.key===cur?'current':'locked';if(it.key.startsWith('c:')){const f=info(it.key);if(f)content[it.key]=st==='done'||st==='current'?{locked:st!=='done',title:f.title,level:f.level,can:f.can,notes:f.notes,ex:f.ex,vocab:f.vocab,grammar:f.grammar||'',topics:f.topics||'',files:f.files||[]}:{title:f.title,level:f.level,can:st==='current'?f.can:'',locked:true}}return{key:it.key,state:st}})}))}));
   const lessons=les.map(l=>{const d=l.status==='done';return{id:l.id,title:l.title,date:l.date,time:l.time,dur:l.dur,status:l.status,key:l.key,objectives:l.objectives,topics:l.topics,summary:d?l.review?.summary||'':'',files:d||l.share?l.files||[]:[],hw:d?l.hw||'':'',vocab:d?parseVocab(l.vocab):[],at:l.doneAt||0}});
   const vocab=lessons.flatMap(l=>l.vocab.map(w=>({...w,topic:l.title})));
   const practice=Object.values(A.library).filter(p=>p&&p.kind==='practice'&&(!p.key||unl[p.key])&&(!p.sids?.length||p.sids.includes(sid))).map(p=>({id:p.id,type:p.type,title:p.title,key:p.key||'',items:p.items||[],passage:p.passage||''}));
@@ -437,7 +440,7 @@ TV.dashboard=()=>{
   const legacy=A.legacy.length?`<div class="card c-sun" style="border:0;margin-bottom:18px"><div class="row sp"><div><b>${A.legacy.length} lesson plan${A.legacy.length>1?'s':''} from the old planner</b><p class="small">Bring them into the new lesson planner. Their learner names don’t link to students, so they arrive unassigned.</p></div><button class="pri" data-a="importLegacy">Import them</button></div></div>`:'';
   return head(`${greet}${set.teacherName?', '+esc(set.teacherName.split(' ')[0]):''}`,`${fmtLong(t)} · ${todays.length?`${todays.length} lesson${todays.length>1?'s':''} today`:'No lessons today'}${pend.length?` · ${pend.length} submission${pend.length>1?'s':''} to review`:''}`,`<button class="pri" data-a="newLesson">${ico('plus')} Create a lesson</button>`)+legacy+
   nextBand(all,t)+
-  (act.length?'':`<div class="card c-lav" style="border:0;margin-bottom:18px"><h2>Set up your tutoring space</h2><ol class="steps" style="margin-top:12px"><li><em>1</em><div><b>Add your first student.</b>Their portal is created as soon as you link their Claude account.</div></li><li><em>2</em><div><b>Plan a lesson for them.</b>Pick a lesson from the curriculum and the session plan fills itself in.</div></li><li><em>3</em><div><b>Share this page with them.</b>From the page’s Share menu on claude.ai, with permission to interact. They sign in and see only their own portal.</div></li></ol><div class="row" style="margin-top:14px"><button class="pri" data-a="addStudent">${ico('plus')} Add a student</button>${set.teacherName?'':`<button data-a="go" data-v="settings">Add your name</button>`}</div></div>`)+
+  (act.length?'':`<div class="card c-lav" style="border:0;margin-bottom:18px"><h2>Set up your tutoring space</h2><ol class="steps" style="margin-top:12px"><li><em>1</em><div><b>Add your first student.</b>Their portal is created ${onWeb?'as soon as you link their account, after they sign in for the first time.':'as soon as you link their Claude account.'}</div></li><li><em>2</em><div><b>Plan a lesson for them.</b>Pick a lesson from the curriculum and the session plan fills itself in.</div></li><li><em>3</em><div>${onWeb?'<b>Send them the website address.</b>They sign in with their email and press “Let my teacher know I’m here”. Then you link them, and they see only their own portal.':'<b>Share this page with them.</b>From the page’s Share menu on claude.ai, with permission to interact. They sign in and see only their own portal.'}</div></li></ol><div class="row" style="margin-top:14px"><button class="pri" data-a="addStudent">${ico('plus')} Add a student</button>${set.teacherName?'':`<button data-a="go" data-v="settings">Add your name</button>`}</div></div>`)+
   `<div class="grid g4"><div class="stat c-lav"><b>${act.length}</b><span>Active students</span></div><div class="stat c-blue"><b>${all.filter(l=>l.status==='scheduled'&&l.date>=t&&l.date<=addDays(t,6)).length}</b><span>Lessons in the next 7 days</span></div><div class="stat c-sun"><b>${pend.length}</b><span>Submissions to review</span></div><div class="stat c-green"><b>${all.filter(l=>l.status==='done'&&(l.doneAt||0)>Date.now()-30*864e5).length}</b><span>Lessons taught, last 30 days</span></div></div>
   <div class="card" style="margin-top:18px"><h3>Quick actions</h3><div class="qa">${[['addStudent','users','Add a student'],['newLesson','clip','Create a lesson'],['schedule','cal','Schedule a session'],['newAssignment','check','Create an assignment'],['newPractice','spark','Add a practice activity']].map(([a,i,n])=>`<button data-a="${a}">${ico(i)}<span>${n}</span></button>`).join('')}</div></div>
   <div class="grid main2" style="margin-top:18px"><div class="grid" style="align-content:start">
@@ -471,7 +474,7 @@ ACT.dismissJoin=v=>saved(del('joins/'+v),'Dismissed');
 const stuFields=()=>`<div class="fg">${fld('Full name',inp('stu.name',{req:1,id:'stu-name'}))}${fld('Age',inp('stu.age',{type:'number',min:3}))}${fld('Spanish level',sel('stu.level',CEFR.map(l=>[l,lvName(l)])))}${fld('Status',sel('stu.status',[['active','Active'],['paused','Paused'],['invited','Not linked yet'],['archived','Archived']]))}${fld('Email <small>(for your records)</small>',inp('stu.email',{type:'email'}))}${fld('Phone <small>(for your records)</small>',inp('stu.phone'))}${fld('Learning objectives',area('stu.goals',{rows:3,ph:'e.g. Hold a conversation with family in Mexico by summer'}),'full')}</div>`;
 ACT.addStudent=uid=>{
   A.d.stu={id:nid(),name:uid?nameOf(uid):'',age:'',level:'A0',status:uid?'active':'invited',email:'',phone:'',goals:'',uid:uid||'',courses:['core'],unlocked:{},created:Date.now()};
-  modal(`<form id="stu-form"><div class="dh"><h2>Add a student</h2><button type="button" class="icon ghost" data-a="close" aria-label="Close">${ico('x')}</button></div><div class="dbd">${stuFields()}<p class="muted small">${uid?'This student is linked to the account that asked to join: their portal opens straight away.':'After saving, link their Claude account from their profile (Learning access). Until then they have no portal.'} The built-in course is assigned; change it under Learning access.</p></div><div class="df"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Add student</button></div></form>`);
+  modal(`<form id="stu-form"><div class="dh"><h2>Add a student</h2><button type="button" class="icon ghost" data-a="close" aria-label="Close">${ico('x')}</button></div><div class="dbd">${stuFields()}<p class="muted small">${uid?'This student is linked to the account that asked to join: their portal opens straight away.':onWeb?'After saving, send the student this website’s address. They sign in with their email and press “Let my teacher know I’m here”. You then link them from My students, and their portal opens.':'After saving, link their Claude account from their profile (Learning access). Until then they have no portal.'} The built-in course is assigned; change it under Learning access.</p></div><div class="df"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Add student</button></div></form>`);
   $('#stu-form').onsubmit=async e=>{e.preventDefault();const s=A.d.stu;s.name=s.name.trim();if(!s.name){toast('Add a name');return}try{await put('roster/'+s.id,s);if(s.uid)await del('joins/'+s.uid).catch(()=>{});A.roster[s.id]=s;queuePortal(s.id);closeModal();go('student',{sid:s.id,tab:'profile'});toast(s.name+' added')}catch(err){toast('Couldn’t add the student')}};
   setTimeout(()=>$('#stu-name')?.focus(),30);
 };
@@ -493,7 +496,7 @@ ACT.stab=v=>{A.sel.tab=v;A.d.stu=null;render()};
 function stuProfile(r){
   const ed=A.d.stu&&A.d.stu.id===r.id;
   if(ed)return`<div class="card"><h2>Edit details</h2><div style="margin-top:14px">${stuFields()}</div><div class="row end" style="margin-top:16px"><button data-a="stuCancel">Cancel</button><button class="pri" data-a="stuSave">Save changes</button></div></div>`;
-  return`<div class="grid g2"><div class="card"><div class="hd"><h3>Personal information</h3><button class="sm" data-a="stuEdit">${ico('edit')} Edit</button></div><div class="list">${[['Name',r.name],['Age',r.age],['Email',r.email],['Phone',r.phone],['Account status',({active:'Active',paused:'Paused',invited:'Not linked yet',archived:'Archived'})[r.status]],['Claude account',r.uid?(nameOf(r.uid)||'Linked'):'Not linked'],['Added',r.created?new Date(r.created).toLocaleDateString('en-GB'):'']].map(([k,v])=>`<div class="li"><div class="tx"><span>${k}</span><b>${esc(v||'—')}</b></div></div>`).join('')}</div></div>
+  return`<div class="grid g2"><div class="card"><div class="hd"><h3>Personal information</h3><button class="sm" data-a="stuEdit">${ico('edit')} Edit</button></div><div class="list">${[['Name',r.name],['Age',r.age],['Email',r.email],['Phone',r.phone],['Account status',({active:'Active',paused:'Paused',invited:'Not linked yet',archived:'Archived'})[r.status]],[onWeb?'Sign-in account':'Claude account',r.uid?(nameOf(r.uid)||'Linked'):'Not linked'],['Added',r.created?new Date(r.created).toLocaleDateString('en-GB'):'']].map(([k,v])=>`<div class="li"><div class="tx"><span>${k}</span><b>${esc(v||'—')}</b></div></div>`).join('')}</div></div>
   <div class="grid" style="align-content:start"><div class="card"><h3>Profile picture</h3><div class="row" style="gap:16px">${avatar(r,'lg')}${A.assets?`<label class="btn">${ico('up')} Upload a photo<input type="file" class="sr" id="stu-photo" accept="image/*"></label>${r.photo?'<button class="ghost" data-a="photoDel">Remove</button>':''}`:'<p class="muted small">Only the owner or an editor of this page can upload photos.</p>'}</div></div>
   <div class="card"><div class="hd"><h3>Learning objectives</h3><button class="sm" data-a="stuEdit">${ico('edit')} Edit</button></div><p style="white-space:pre-wrap">${esc(r.goals||'No objectives yet.')}</p></div></div></div>`;
 }
@@ -526,7 +529,7 @@ function stuNotes(r){
 ACT.notesSave=async()=>{const n={...A.d.notes,at:Date.now()},sid=n._sid;delete n._sid;try{await put('notes/'+sid,n);A.notes[sid]=n;toast('Observations saved');render()}catch(e){toast('Couldn’t save')}};
 function stuAccess(r){
   const sid=r.id,cs=r.courses||['core'],p=buildPortal(sid);
-  const link=r.uid?`<div class="li">${avatar({name:nameOf(r.uid)||r.name})}<div class="tx"><b>${esc(nameOf(r.uid)||'Linked account')}</b><span>Signs in to this page and sees only their own portal.</span></div><button class="sm danger" data-a="unlink" data-v="${esc(sid)}">Unlink</button></div>`:`<p class="small">Link the Claude account ${esc(r.name)} signs in with. Search people in your organization or guests you’ve invited, or ask them to open the page and press “Let my teacher know I’m here”; they then appear under My students, waiting to join.</p><div class="row" style="margin-top:10px"><input id="acct-q" placeholder="Search by name" style="flex:1 1 220px" data-a2="search"><button data-a="acctSearch">Search</button></div><div id="acct-res" class="list"></div>`;
+  const link=r.uid?`<div class="li">${avatar({name:nameOf(r.uid)||r.name})}<div class="tx"><b>${esc(nameOf(r.uid)||'Linked account')}</b><span>Signs in to this page and sees only their own portal.</span></div><button class="sm danger" data-a="unlink" data-v="${esc(sid)}">Unlink</button></div>`:`<p class="small">${onWeb?`Link the account ${esc(r.name)} signs in with. First ask them to open this website, sign in with their email and press “Let my teacher know I’m here”. They then appear under My students, waiting to join. You can also search for them here once they’ve signed in.`:`Link the Claude account ${esc(r.name)} signs in with. Search people in your organization or guests you’ve invited, or ask them to open the page and press “Let my teacher know I’m here”; they then appear under My students, waiting to join.`}</p><div class="row" style="margin-top:10px"><input id="acct-q" placeholder="${onWeb?'Search by name or email':'Search by name'}" style="flex:1 1 220px" data-a2="search"><button data-a="acctSearch">Search</button></div><div id="acct-res" class="list"></div>`;
   return`<div class="grid g2" style="align-items:start"><div class="grid">
    <div class="card"><h3>Account</h3>${link}</div>
    <div class="card"><h3>Level</h3><p class="small muted">Only you change a student’s level. Practice and XP never change it.</p><div class="row" style="margin-top:10px"><select id="lvl-set" style="width:auto">${CEFR.map(l=>`<option value="${l}"${r.level===l?' selected':''}>${lvName(l)}</option>`).join('')}</select><button data-a="setLevel">Update level</button></div></div>
@@ -545,7 +548,7 @@ ACT.acctSearch=async()=>{
   const q=$('#acct-q')?.value||'',box=$('#acct-res');if(!box)return;
   if(!A.user?.search){box.innerHTML='<p class="muted small">Search isn’t available here. Ask the student to open the page instead.</p>';return}
   box.innerHTML='<p class="muted small">Searching…</p>';
-  try{const res=await A.user.search(q);const hits=(Array.isArray(res)?res:res?.results||res?.users||[]).filter(h=>h&&h.id&&h.id!==A.uid);box.innerHTML=hits.length?hits.slice(0,8).map(h=>{A.names[h.id]=h.name||A.names[h.id]||'';return`<div class="li">${avatar({name:h.name})}<div class="tx"><b>${esc(h.name||'Someone')}</b>${h.guest?'<span>Guest</span>':''}</div><button class="sm pri" data-a="doLink" data-v="${esc(A.sel.sid+'|'+h.id)}">Link</button></div>`}).join(''):'<p class="muted small">Nobody found. Ask them to open the page and press “Let my teacher know I’m here”.</p>'}catch(e){box.innerHTML='<p class="muted small">Search failed. Try again.</p>'}
+  try{const res=await A.user.search(q);const hits=(Array.isArray(res)?res:res?.results||res?.users||[]).filter(h=>h&&h.id&&h.id!==A.uid);box.innerHTML=hits.length?hits.slice(0,8).map(h=>{A.names[h.id]=h.name||A.names[h.id]||'';return`<div class="li">${avatar({name:h.name})}<div class="tx"><b>${esc(h.name||'Someone')}</b>${h.guest?'<span>Guest</span>':''}</div><button class="sm pri" data-a="doLink" data-v="${esc(A.sel.sid+'|'+h.id)}">Link</button></div>`}).join(''):'<p class="muted small">'+(onWeb?'Nobody found. They need to sign in to this website once before you can find them.':'Nobody found. Ask them to open the page and press “Let my teacher know I’m here”.')+'</p>'}catch(e){box.innerHTML='<p class="muted small">Search failed. Try again.</p>'}
 };
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='acct-q'){e.preventDefault();ACT.acctSearch()}});
 ACT.preview=sid=>{A.preview=sid;A.quiz=null;A.chat=[];location.hash='home';render();scrollTo(0,0)};
@@ -638,7 +641,7 @@ TV.class=()=>{
 ACT.classAdd=cid=>{
   const c=A.classes[cid],out=students().filter(r=>!(c.sids||[]).includes(r.id));A.d.cnew={name:'',level:c.level||'A1'};
   modal(`<div class="dh"><h2>Add students to ${esc(c.name)}</h2><button class="icon ghost" data-a="close" aria-label="Close">${ico('x')}</button></div><div class="dbd">${out.length?`<h3>Existing students</h3><div class="ckg" id="cadd">${out.map(r=>`<label class="ck">${avatar(r,'sm')}<input type="checkbox" value="${esc(r.id)}"> ${esc(r.name)}</label>`).join('')}</div><button class="pri" style="margin-top:12px" data-a="classAddGo" data-v="${esc(cid)}">Add selected</button>`:'<p class="muted">Every current student is already in this class.</p>'}
-   <h3 style="margin-top:22px">Or create a new student</h3><div class="fg">${fld('Full name',inp('cnew.name',{id:'cnew-name'}))}${fld('Level',sel('cnew.level',CEFR.map(l=>[l,lvName(l)])))}</div><button style="margin-top:12px" data-a="classNewStu" data-v="${esc(cid)}">${ico('plus')} Create and add</button><p class="muted small" style="margin-top:8px">New students start as “Not linked yet”. Link their Claude account from their profile so their portal opens.</p></div>`);
+   <h3 style="margin-top:22px">Or create a new student</h3><div class="fg">${fld('Full name',inp('cnew.name',{id:'cnew-name'}))}${fld('Level',sel('cnew.level',CEFR.map(l=>[l,lvName(l)])))}</div><button style="margin-top:12px" data-a="classNewStu" data-v="${esc(cid)}">${ico('plus')} Create and add</button><p class="muted small" style="margin-top:8px">New students start as “Not linked yet”. ${onWeb?'Once they have signed in to this website with their email, link their account from their profile so their portal opens.':'Link their Claude account from their profile so their portal opens.'}</p></div>`);
 };
 async function addToClass(cid,ids){const c=clone(A.classes[cid]);c.sids=[...new Set([...(c.sids||[]),...ids])];
   for(const s of ids){const r=A.roster[s];if(c.course&&r&&!(r.courses||['core']).includes(c.course)){const x=clone(r);x.courses=[...(x.courses||['core']),c.course];await put('roster/'+s,x);A.roster[s]=x}}
@@ -815,7 +818,7 @@ TV.course=()=>{
    <h3 style="margin:22px 0 10px">Modules and lessons</h3>${(c.modules||[]).map((m,mi)=>`<div class="mod" style="padding:12px"><div class="row" style="flex-wrap:nowrap"><input id="m${mi}" data-b="course.modules.${mi}.title" value="${esc(m.title)}" aria-label="Module title"><button class="sm icon ghost" data-a="modMove" data-v="${mi}|-1" aria-label="Move module up"${mi?'':' disabled'}>${ico('au')}</button><button class="sm icon ghost" data-a="modMove" data-v="${mi}|1" aria-label="Move module down"${mi<c.modules.length-1?'':' disabled'}>${ico('ad')}</button><button class="sm icon ghost" data-a="modDel" data-v="${mi}" aria-label="Delete module">${ico('trash')}</button></div><div class="grid" style="gap:6px;margin-top:10px">${(m.items||[]).map((it,ii)=>`<div class="item" style="cursor:default"><span class="st">${ii+1}</span><span class="tx"><b>${esc(titleOf(it.key))}</b><span>${it.key.startsWith('u:')?'Built-in lesson':'Your lesson'}</span></span>${it.key.startsWith('c:')?`<button class="sm" data-a="itemEdit" data-v="${esc(it.key)}">Edit</button>`:''}<button class="sm icon ghost" data-a="itMove" data-v="${mi}|${ii}|-1" aria-label="Move up"${ii?'':' disabled'}>${ico('au')}</button><button class="sm icon ghost" data-a="itMove" data-v="${mi}|${ii}|1" aria-label="Move down"${ii<m.items.length-1?'':' disabled'}>${ico('ad')}</button><button class="sm icon ghost" data-a="itDel" data-v="${mi}|${ii}" aria-label="Remove">${ico('trash')}</button></div>`).join('')}</div><div class="row" style="margin-top:10px"><button class="sm sec" data-a="itemEdit" data-v="new|${mi}">${ico('plus')} Write a lesson</button><select id="addu-${mi}" data-mi="${mi}" style="width:auto;flex:1 1 220px"><option value="">Add a built-in lesson…</option>${LV0.map(lv=>`<optgroup label="${esc(lvName(lv))}">${UNITS.filter(u=>u.lvl===lv).map(u=>`<option value="u:${u.id}">${esc(u.t)}</option>`).join('')}</optgroup>`).join('')}</select></div></div>`).join('')}
    <button data-a="modAdd">${ico('plus')} Add module</button>
    <div class="row end" style="margin-top:18px">${A.curriculum[cid]?'<button class="danger" data-a="courseDel">Delete course</button>':''}<button data-a="courseCancel">Cancel</button><button class="pri" data-a="courseSave">Save course</button></div></div>`;
-  return crumb('curriculum','Courses & curriculum')+head(esc(c.title),esc(c.desc||''),`${c.builtin?`<button data-a="dupCourse" data-v="core|">${ico('copy')} Duplicate to customise</button>`:`<button class="pri" data-a="courseEdit">${ico('edit')} Edit course</button>`}<button data-a="assignCourse">${ico('users')} Assign to students</button>`)+
+  return crumb('curriculum','Courses & curriculum')+head(esc(c.title),esc(c.desc||''),`${c.builtin?`<button data-a="dupCourse" data-v="core|">${ico('copy')} Duplicate to customise</button>`:`<button class="pri" data-a="courseEdit">${ico('edit')} Edit course</button>`}<button data-a="assignCourse">${ico('users')} Assign to students</button><button data-a="workbook" data-v="${esc(cid)}">${ico('book')} Workbook PDF</button>`)+
   `<div class="grid main2"><div>${(c.modules||[]).map((m,mi)=>`<details class="mod"${mi<2?' open':''}><summary><span>${esc(m.title)}</span><span class="muted small">${(m.items||[]).length} lessons</span></summary><div>${(m.items||[]).map((it,ii)=>{const f=info(it.key);return`<button class="item" data-a="openItem" data-v="${esc(it.key)}"><span class="st">${ii+1}</span><span class="tx"><b>${esc(f?.title||'Missing lesson')}</b><span>${esc(lvName(f?.level))}${f?.can?' · '+esc(plain(f.can).slice(0,110)):''}</span></span>${ico('next')}</button>`}).join('')||'<p class="muted small">No lessons yet.</p>'}</div></details>`).join('')}</div>
    <div class="grid" style="align-content:start"><div class="card"><h3>Learning objectives</h3>${(c.objectives||[]).length?`<ul class="prose" style="padding-left:20px">${c.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'<p class="muted small">None yet.</p>'}</div><div class="card"><h3>Students on this course</h3>${who.length?`<div class="list">${who.map(r=>{const d=itemsOf(c).filter(i=>r.unlocked?.[i.key]).length;return`<div class="li">${avatar(r)}<div class="tx"><b>${esc(r.name)}</b><span>${d}/${itemsOf(c).length} lessons</span></div></div>`}).join('')}</div>`:'<p class="muted small">Nobody yet.</p>'}</div></div></div>`;
 };
@@ -951,7 +954,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='msg-in'&&e.key==='Ente
 TV.settings=()=>{
   if(!A.d.set)A.d.set={teacherName:'',school:'',welcome:'',dur:60,...clone(A.settings||{})};
   return head('Settings')+`<div class="grid g2" style="align-items:start"><div class="card"><h3>Your details</h3><div class="fg">${fld('Your name <small>(students see it)</small>',inp('set.teacherName'))}${fld('School or business name',inp('set.school'))}${fld('Welcome message on every student dashboard',area('set.welcome',{rows:3,ph:'¡Hola! Practise a little every day.'}),'full')}${fld('Default lesson length (minutes)',inp('set.dur',{type:'number',min:15}))}</div><label class="ck" style="margin-top:12px"><input type="checkbox" data-b="set.intros"${A.d.set.intros!==false?' checked':''}> Let students write a short introduction on their profile</label><div class="row end" style="margin-top:14px"><button class="pri" data-a="setSave">Save settings</button></div></div>
-  <div class="grid"><div class="card"><h3>Giving students access</h3><ol class="steps"><li><em>1</em><div><b>Add the student</b>under My students.</div></li><li><em>2</em><div><b>Share this page</b>from its Share menu on claude.ai with the student, giving them permission to interact. View-only students can read but can’t practise, hand in work or message.</div></li><li><em>3</em><div><b>Link their account.</b>Search for them on their profile, or they open the page and press “Let my teacher know I’m here”.</div></li></ol><p class="muted small" style="margin-top:10px">Only you and the page’s editors see the teacher portal. Each student sees only their own portal; the server refuses anything else.</p></div>
+  <div class="grid"><div class="card"><h3>Giving students access</h3><ol class="steps"><li><em>1</em><div><b>Add the student</b>under My students.</div></li><li><em>2</em><div>${onWeb?'<b>Send them this website’s address.</b>They type their email, open the sign-in link they receive, and press “Let my teacher know I’m here”.':'<b>Share this page</b>from its Share menu on claude.ai with the student, giving them permission to interact. View-only students can read but can’t practise, hand in work or message.'}</div></li><li><em>3</em><div><b>Link their account.</b>${onWeb?'They appear under My students, waiting to join: press “Link to…” and choose the student you added.':'Search for them on their profile, or they open the page and press “Let my teacher know I’m here”.'}</div></li></ol><p class="muted small" style="margin-top:10px">${onWeb?'Only teacher accounts see the teacher portal.':'Only you and the page’s editors see the teacher portal.'} Each student sees only their own portal; the server refuses anything else.</p></div>
   <div class="card"><h3>Your data</h3><p class="small">${students(true).length} students · ${Object.keys(A.lessons).length} lessons · ${Object.keys(A.assignments).length} assignments · ${courseList().length} courses</p>${A.legacy.length?`<button style="margin-top:10px" data-a="importLegacy">Import ${A.legacy.length} lessons from the old planner</button>`:''}</div></div></div>`;
 };
 ACT.setSave=async()=>{const s=clone(A.d.set);s.dur=+s.dur||60;try{await put('settings/main',s);A.settings=s;A.d.set=null;queueAllPortals();toast('Settings saved');render()}catch(e){toast('Couldn’t save settings')}};
@@ -1158,7 +1161,7 @@ function gate(){
   if(A.portal)return null;
   return`<div class="hero" style="grid-template-columns:minmax(0,1fr)"><div><h1>¡Bienvenido!</h1><p>Your teacher hasn’t connected your account to a class yet. Let them know you’re here: they’ll see your name and open your portal.</p><div class="row" style="margin-top:16px">${A.myjoin?`<span class="pill ok">${ico('ok')} Request sent ${ago(A.myjoin.at)}. Your portal opens as soon as your teacher confirms.</span>`:`<button class="pri" data-a="join">Let my teacher know I’m here</button>`}</div></div></div>`;
 }
-ACT.join=async()=>{try{await put('joins/'+A.uid,{at:Date.now()});toast('Your teacher has been told');render()}catch(e){toast('Couldn’t send it. Ask your teacher to give you permission to interact with this page.')}};
+ACT.join=async()=>{try{await put('joins/'+A.uid,{at:Date.now()});toast('Your teacher has been told');render()}catch(e){toast('Couldn’t send it. '+noPerm)}};
 const g=fn=>()=>gate()||fn();
 
 /* ---------- dashboard ---------- */
@@ -1216,7 +1219,7 @@ SV.courses=g(()=>{
   const p=P(),cs=p.courses||[],w=W(),ts=topicsOf(p),pg=Object.fromEntries(ts.map(t=>[t.key,topicProgress(w,t.key)])),gr=[...new Map(ts.flatMap(t=>t.grammar).map(g=>[g.n,g])).values()],nw=new Set(ts.flatMap(t=>t.words.map(x=>x.k))).size,c4=s=>ts.filter(t=>pg[t.key].st===s).length;
   return`<div class="ph"><div><h1>Your path</h1><p>Green stops are lessons you’ve completed with your teacher: tap one to review and practise it. The purple stop is your next session. Your teacher opens the rest, one session at a time.</p></div></div>
   <div class="card" style="margin-bottom:22px"><h3>What you’ve learnt so far</h3><div class="tstats"><div><b>${ts.length}</b><span>Topics taught</span></div><div><b>${nw}</b><span>Words</span></div><div><b>${gr.length}</b><span>Grammar points</span></div><div><b>${c4('mastered')}</b><span>Understanding shown</span></div><div><b>${c4('revise')}</b><span>Need revision</span></div></div>${gr.length?`<div class="row" style="margin-top:12px;gap:6px">${gr.map(g=>`<span class="pill">${esc(g.n)}</span>`).join('')}</div>`:''}<div class="row" style="margin-top:14px"><button class="sec" data-a="go" data-v="practice">${ico('bolt')} Practise what you’ve learnt</button></div></div>`+cs.map(c=>{const its=c.modules.flatMap(m=>m.items),d=its.filter(i=>i.state==='done').length;
-   return`<div class="card" style="margin-bottom:8px"><div class="row sp" style="flex-wrap:nowrap;gap:16px"><div><span class="pill lv">${esc(c.level||'')}</span><h2 style="margin-top:10px">${esc(c.title)}</h2>${c.desc?`<p class="muted" style="margin-top:6px;max-width:64ch">${esc(c.desc)}</p>`:''}</div><div class="ring" style="--p:${pct(d,its.length)};--c:var(--mintS)"><b>${pct(d,its.length)}%</b></div></div></div>
+   return`<div class="card" style="margin-bottom:8px"><div class="row sp" style="flex-wrap:nowrap;gap:16px"><div><span class="pill lv">${esc(c.level||'')}</span><h2 style="margin-top:10px">${esc(c.title)}</h2>${c.desc?`<p class="muted" style="margin-top:6px;max-width:64ch">${esc(c.desc)}</p>`:''}</div><div class="ring" style="--p:${pct(d,its.length)};--c:var(--mintS)"><b>${pct(d,its.length)}%</b></div></div><div class="row" style="margin-top:14px;align-items:center"><button class="sec" data-a="workbook" data-v="${esc(c.id)}"${d||its.some(i=>i.state==='current')?'':' disabled'}>${ico('book')} Download workbook</button><span class="muted small">${d||its.some(i=>i.state==='current')?'One chapter for each lesson you’ve reached, with practice and answers. It grows after every session.':'Your workbook starts after your first session.'}</span></div></div>
    <div class="map">${c.modules.map(m=>{const md=m.items.filter(i=>i.state==='done').length;let n=0;
     return`<div class="mban"><div><h3>${esc(m.title)}</h3><span>${md} of ${m.items.length} done</span></div><div class="prog"><span style="width:${pct(md,m.items.length)}%"></span></div></div><div class="stops">${m.items.map(i=>{const f=info(i.key,p),x=ZIG[n++%ZIG.length];
      const act=i.state==='done'?`data-a="go" data-v="unit" data-s-key="${esc(i.key)}"`:`data-a="stopInfo" data-v="${i.state}"`;
@@ -1398,7 +1401,7 @@ SV.assignment=g(()=>{
    <div class="card"><h3>Instructions</h3>${a.desc?`<p class="muted" style="margin-top:6px">${esc(a.desc)}</p>`:''}<p style="white-space:pre-wrap;margin-top:8px">${esc(a.instr||'Download the worksheet, complete it, then upload it here.')}</p>${(a.qs||[]).length?`<p class="small muted" style="margin-top:10px">${a.qs.length} question${a.qs.length>1?'s':''} on the worksheet</p>`:''}${(a.files||[]).length?`<h4 style="margin:14px 0 6px">Reference material</h4>${filesList(a.files)}`:''}${a.practice?`<div class="row" style="margin-top:14px"><button class="sec" data-a="asgPractice" data-v="${esc(a.practice)}">${ico('play')} Do the linked practice</button></div>`:''}</div>
    ${can?`<div class="card"><h3>${st==='returned'?'Hand in your corrected work':'Hand in your work'}</h3><p class="muted small" style="margin:6px 0 12px">Upload your completed worksheet as a PDF, or photos of your written pages. Word files (.docx) can’t be uploaded: save them as PDF first (File › Save as › PDF).</p>
     ${A.d.up.files.length?`<div class="files" style="margin-bottom:10px">${A.d.up.files.map((f,i)=>`<div class="fr"><span><b>${esc(f.name)}</b> <small class="muted">${Math.max(1,Math.round((f.size||0)/1024))} KB</small></span><button class="sm ghost" data-a="upRm" data-v="${i}" aria-label="Remove ${esc(f.name)}">${ico('x')}</button></div>`).join('')}</div>`:''}
-    ${A.assets?`<label class="btn drop">${ico('upl')} <span>Choose files <small>PDF, JPG or PNG · up to 32 MB each</small></span><input type="file" class="sr" id="sub-up" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,text/plain"></label>`:'<p class="pill bad">Uploading isn’t available. Ask your teacher to give you permission to interact with this page.</p>'}
+    ${A.assets?`<label class="btn drop">${ico('upl')} <span>Choose files <small>PDF, JPG or PNG · up to 32 MB each</small></span><input type="file" class="sr" id="sub-up" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,text/plain"></label>`:'<p class="pill bad">Uploading isn’t available. '+noPerm+'</p>'}
     <label class="f" style="margin-top:12px">Message for your teacher <small>(optional)</small><textarea id="up-text" data-b="up.text" rows="3" placeholder="Anything they should know?">${esc(A.d.up.text)}</textarea></label>
     <div class="row end" style="margin-top:12px"><button class="pri" data-a="subSend"${A.d.up.files.length?'':' disabled'}>${ico('send')} ${at.length?'Resubmit':'Submit'}</button></div></div>`:`<div class="card c-lav" style="border:0"><h3>${st==='graded'?'Completed':'Handed in'}</h3><p style="color:var(--ink);margin-top:6px">${st==='graded'?'Your teacher has marked this as complete.':st==='review'?'Your teacher is reviewing your work now.':'Your teacher will review it and send corrections here.'}</p></div>`}
    ${rd.length?`<div class="card"><h3>Corrections & feedback</h3>${rd.map((x,i)=>roundHTML(x,i,a,false)).reverse().join('')}</div>`:''}
@@ -1415,7 +1418,7 @@ ACT.upRm=i=>{A.d.up.files.splice(+i,1);render()};
 ACT.subSend=()=>{const a=(P().assignments||[]).find(x=>x.id===A.sel.aid),u=A.d.up;if(!a||!u.files.length){toast('Add your file first');return}
   modal(`<div class="dh"><h2>Submit “${esc(a.title)}”?</h2><button class="icon ghost" data-a="close" aria-label="Close">${ico('x')}</button></div><div class="dbd"><p>You’re handing in ${u.files.length} file${u.files.length>1?'s':''}:</p><ul>${u.files.map(f=>`<li>${esc(f.name)}</li>`).join('')}</ul><p class="muted small">Your teacher is notified. You can’t change this version, but if they return it you can hand in a corrected one.</p></div><div class="df"><button data-a="close">Not yet</button><button class="pri" data-a="subGo">${ico('send')} Submit</button></div>`)};
 ACT.subGo=async()=>{const aid=A.sel.aid,u=A.d.up;try{await saveSubs(d=>{const it=d.items[aid]||{};const at=it.attempts||[];at.push({n:at.length+1,at:Date.now(),files:u.files,text:(u.text||'').trim()});it.attempts=at;it.started=it.started||Date.now();d.items[aid]=it});A.d.up=null;
-  modal(`<div class="dbd" style="text-align:center;padding:34px 24px"><span class="okbig">${ico('ok')}</span><h2 style="margin-top:12px">Submitted</h2><p class="muted" style="margin-top:6px">Your teacher has your work. Corrections will appear on this assignment, and you’ll see a badge on Assignments.</p><button class="pri" style="margin-top:18px" data-a="close">Done</button></div>`);render()}catch(e){closeModal();toast(e?.message==='preview'?'Preview: nothing is saved':'Couldn’t submit. Ask your teacher to give you permission to interact with this page.')}};
+  modal(`<div class="dbd" style="text-align:center;padding:34px 24px"><span class="okbig">${ico('ok')}</span><h2 style="margin-top:12px">Submitted</h2><p class="muted" style="margin-top:6px">Your teacher has your work. Corrections will appear on this assignment, and you’ll see a badge on Assignments.</p><button class="pri" style="margin-top:18px" data-a="close">Done</button></div>`);render()}catch(e){closeModal();toast(e?.message==='preview'?'Preview: nothing is saved':'Couldn’t submit. '+noPerm)}};
 ACT.stuPDF=async(v,btn)=>{const a=(P().assignments||[]).find(x=>x.id===A.sel.aid);if(!a)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent='Making PDF…';const nm=W().profile?.display||P().name||'';try{await savePDF(await makeWorksheet(a,nm),fnSafe(a.title)+'.pdf')}catch(e){toast('Couldn’t make the PDF this time')}btn.disabled=false;btn.innerHTML=old};
 ACT.stuSheet=()=>{const a=(P().assignments||[]).find(x=>x.id===A.sel.aid);if(!a)return;modal(`<div class="dh"><h2>Worksheet</h2><button class="icon ghost" data-a="close" aria-label="Close">${ico('x')}</button></div><div class="dbd" style="background:var(--soft)">${sheetHTML(a,W().profile?.display||P().name)}</div><div class="df"><button data-a="close">Close</button><button class="pri" data-a="stuPDF">${ico('dl')} Download PDF</button></div>`,'wide')};
 
@@ -1429,19 +1432,20 @@ SV.profile=g(()=>{
    <div class="card"><h3>About you</h3><div class="fg">${fld('Display name',inp('prof.display',{ph:p.name,id:'prof-display'}))}${fld('Where you live',inp('prof.place',{ph:'e.g. Manchester'}))}${fld('Your first language',inp('prof.lang',{ph:'e.g. English'}))}${fld('Your learning goals',area('prof.goals',{rows:3,ph:'e.g. Chat with my partner’s family in Spanish'}),'full')}${p.intros!==false?fld('A short introduction <small>(your teacher sees this)</small>',area('prof.intro',{rows:3,ph:'A few lines about you'}),'full'):''}</div><div class="row end" style="margin-top:14px"><button class="pri" data-a="profSave">Save profile</button></div></div>
   </div><div class="grid" style="align-content:start">
    <div class="card"><h3>Set by your teacher</h3><div class="list">${[['Name on file',p.name],['Level',lvName(p.level)],['Courses',(p.courses||[]).map(c=>c.title).join(', ')],['Classes',(p.classes||[]).map(c=>c.name).join(', ')||'None']].map(([k,v])=>`<div class="li"><div class="tx"><span>${k}</span><b>${esc(v||'—')}</b></div></div>`).join('')}</div></div>
-   <div class="card"><h3>Account & password</h3><p class="small" style="margin-top:6px">You sign in with your Claude account, so Cuaderno never stores a password. To change your password or email, use your Claude account settings.</p></div>
+   <div class="card"><h3>Account & password</h3><p class="small" style="margin-top:6px">${onWeb?'You sign in with a link sent to your email, so there is no password to remember. If your email address changes, tell your teacher.':'You sign in with your Claude account, so Cuaderno never stores a password. To change your password or email, use your Claude account settings.'}</p></div>
    <div class="card"><h3>Getting-started tour</h3><p class="muted small" style="margin:6px 0 12px">A quick walk through each part of your portal.</p><button data-a="tourStart">${ico('play')} Restart the tour</button></div>
   </div></div>`;
 });
 ACT.pickAv=v=>{A.d.prof.av=v;render()};
 ACT.profSave=async()=>{if(!canWrite()){toast('Preview: nothing is saved');return}if(!A.L.mywork){toast('Still connecting: try again in a moment');return}
   const d=A.d.prof,clean={display:(d.display||'').trim().slice(0,40),av:AVS[d.av]?d.av:'',place:(d.place||'').trim().slice(0,60),lang:(d.lang||'').trim().slice(0,40),goals:(d.goals||'').trim().slice(0,600),intro:(d.intro||'').trim().slice(0,600)};
-  const w=clone(A.mywork||{});w.profile=clean;try{await put('work/'+A.uid,w);A.mywork=w;A.d.prof=null;toast('Profile saved');render()}catch(e){toast('Couldn’t save. Ask your teacher to give you permission to interact with this page.')}};
+  const w=clone(A.mywork||{});w.profile=clean;try{await put('work/'+A.uid,w);A.mywork=w;A.d.prof=null;toast('Profile saved');render()}catch(e){toast('Couldn’t save. '+noPerm)}};
 
 /* ---------- help ---------- */
 const FAQ=[['How do I find my lessons?','Open <b>My lessons</b> for upcoming and past sessions, with your teacher’s summary, files and homework. The content of each lesson you’ve had is on <b>Your path</b>.'],
  ['How does Your path work?','Your path shows the course in order. A stop opens after you’ve had that lesson with your teacher and they confirm it. Then its words, grammar, practice and games open for you.'],
  ['Why is some material locked?','Content opens only after your teacher teaches it in a lesson you attend. Practising or earning XP doesn’t unlock new lessons, so you never practise something you haven’t learnt.'],
+ ['Where is my workbook?','Open <b>Your path</b> and press <b>Download workbook</b> under your course. It has one chapter for each lesson you’ve reached, following your teacher’s plan step by step, with words, practice, answers and space for notes. Your next session is included so you can follow along in class. Download it again after each session to get the new chapter.'],
  ['How do I download an assignment?','Open <b>Assignments</b>, choose one, then press <b>Download PDF</b>. The worksheet has your name on it and space to write.'],
  ['How do I submit homework?','On the assignment, press <b>Choose files</b> and pick your completed PDF or photos of your pages, then press <b>Submit</b>. Word files need saving as PDF first.'],
  ['Where are my corrections?','When your teacher returns work, a badge appears on Assignments. Open the assignment to see each correction, the explanation and any corrected file. You can download the corrections as a PDF and hand in a corrected version.'],
@@ -1489,6 +1493,233 @@ document.addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourEn
 {const h=SV.home;SV.home=()=>{const out=h(),p=P();if(!p||gate())return out;const ret=(p.assignments||[]).filter(a=>stOf(a)==='returned'),nw=(p.assignments||[]).filter(a=>stOf(a)==='new');
   const band=ret.length||nw.length?`<div class="card ${ret.length?'c-coral':'c-blue'}" style="border:0;margin-bottom:18px"><div class="row sp"><div><b>${ret.length?`${ret.length} assignment${ret.length>1?'s':''} returned with corrections`:`${nw.length} new assignment${nw.length>1?'s':''}`}</b><p class="small" style="color:var(--ink)">${esc((ret[0]||nw[0]).title)}${(ret.length||nw.length)>1?' and more':''}</p></div><button class="pri sm" data-a="go" data-v="assignment" data-s-aid="${esc((ret[0]||nw[0]).id)}">Open</button></div></div>`:'';return band+out}}
 afterRenderHooks.push(()=>{if(A.role==='student')tourCheck();if(TR)tourDraw()});
+
+/* ---------- course workbook (PDF) ----------
+   One printable book per course, one chapter per lesson, in course order. Each chapter follows the teacher's
+   session plan step by step, with the Spanish said at each step, then explanations, words, practice with an
+   answer key, a self-check and space for notes.
+   The teacher's copy has every lesson. A student's copy has only the lessons their teacher has completed with
+   them plus the next session the teacher has set, so it grows after each session and never shows what's beyond. */
+const wbLoad=()=>window.jspdf?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const wbCl=s=>plain(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/\u2192/g,'->').replace(/\u20ac/g,'EUR').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/[^\x0A\x20-\xFF]/g,'');
+const wbKey=s=>strip(plain(s)).replace(/[¿?¡!.,;:"“”«»]/g,'').replace(/\s+/g,' ').trim();
+let wbTR=null;
+function wbTrans(s){
+  if(!wbTR){wbTR=new Map();const add=(es,en)=>{const k=wbKey(es);if(k&&en&&!wbTR.has(k))wbTR.set(k,plain(en))};
+    UNITS.forEach(u=>(u.ex||[]).forEach(([a,b])=>add(a,b)));DECKS.forEach(dk=>(dk.cards||[]).forEach(c=>(c.es||[]).forEach(e=>add(e,c.en))))}
+  return wbTR.get(wbKey(s))||'';
+}
+/* which chapters go in the book: p is the student's portal, or null for the teacher's full copy */
+function wbBook(cid,p){
+  const src=p?(p.courses||[]).find(c=>c.id===cid):courseById(cid);if(!src)return null;
+  const pos={};let n=0;(src.modules||[]).forEach(m=>(m.items||[]).forEach(it=>{if(!pos[it.key])pos[it.key]=++n}));
+  const tps=p?Object.fromEntries(topicsOf(p).map(t=>[t.key,t])):{},ch=[];
+  (src.modules||[]).forEach(m=>(m.items||[]).forEach(it=>{
+    const st=!p?'all':p.unlocked?.[it.key]?'done':it.state==='current'?'next':'';if(!st)return;
+    const f=info(it.key,p);if(!f||!f.title)return;
+    ch.push({key:it.key,n:pos[it.key],mod:m.title,st,f,t:tps[it.key]});
+  }));
+  return{title:src.title,level:src.level||'',objectives:src.objectives||[],total:n,ch};
+}
+/* the session plan's steps, as the student follows them */
+function wbSteps(f,words){
+  const st=f.u?(f.u.ses||genStages(f.u)).map(s=>({n:s.n,m:s.m,say:[...(s.say||[])]})):
+    [['Conversational warm-up',5,[]],['Previous lesson revision',10,[]],['New grammar concept',15,(f.ex||[]).map(e=>e[0])],['Vocabulary development',10,[]],['Guided exercises',15,[]],['Recap',5,[]]].map(([n,m,say])=>({n,m,say}));
+  st.forEach(s=>{if(!s.say.length&&/vocab|words/i.test(s.n))s.say=words.slice(0,12).map(w=>w.es)});
+  return st;
+}
+function wbStepNote(n){
+  const t=n.toLowerCase();
+  if(/warm/.test(t))return'An easy chat to get you talking, using Spanish you already know.';
+  if(/revision|review/.test(t))return'A quick look back at last session, then the goal for today.';
+  if(/grammar|new language|concept/.test(t))return'New language: listen, repeat, and work out the pattern with your teacher.';
+  if(/vocab|words/.test(t))return'New words: listen, repeat, then use each one to talk about your own life.';
+  if(/guided|role|game|practice|conversation/.test(t))return'Practice: use the new language in a real conversation. Mistakes are fine here.';
+  if(/recap|wrap/.test(t))return'Fix a few mistakes together, sum up what you can now do, and get your homework.';
+  if(/read/.test(t))return'Read aloud with your teacher.';
+  return'';
+}
+const wbCore=w=>w.replace(/^[¿¡"“'(«]+|[.,!?;:"”')»…]+$/g,'');
+function wbGap(es){
+  const ws=String(es).split(/\s+/);let bi=-1,bl=0;
+  ws.forEach((w,i)=>{const c=wbCore(w);if(c.length>bl&&!/[—–\-\/]/.test(c)){bl=c.length;bi=i}});
+  if(bi<0||bl<3)return null;const c=wbCore(ws[bi]);ws[bi]=ws[bi].replace(c,'____________');return{q:ws.join(' '),a:c};
+}
+
+async function makeWorkbook(cid,p){
+  const B=wbBook(cid,p);if(!B||!B.ch.length)return null;
+  const{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),PW=595.28,PH=841.89,M=54,CW=PW-2*M,BOT=PH-64;
+  const INK=[31,26,46],MUT=[107,100,128],ACC=[104,71,214],DARK=[42,31,77],LINE=[214,208,228],SOFT=[245,242,251],GOLD=[255,210,90];
+  const cl=wbCl,foot={};let y=M,lab='';
+  const page=()=>{d.addPage();y=M;foot[d.getNumberOfPages()]=lab};
+  const need=h=>{if(y+h>BOT)page()};
+  const font=(st,s,c)=>{d.setFont('helvetica',st);d.setFontSize(s);d.setTextColor(...c)};
+  /* wrapped text that keeps <b> and <i> from the course content */
+  const rich=(html,o={})=>{
+    const s=o.s||11,lh=s*1.42,x0=o.x??M,w=o.w??CW,col=o.c||INK,toks=[];let b=false,it=!!o.i;
+    String(html??'').split(/(<\/?(?:b|i|strong|em)>)/i).forEach(part=>{const m=part.match(/^<(\/?)(b|i|strong|em)>$/i);
+      if(m){const on=!m[1],t=m[2].toLowerCase();if(t==='b'||t==='strong')b=on;else it=on||!!o.i;return}
+      cl(part).split(/(\s+)/).forEach(wd=>{if(wd)toks.push({wd,b:b||!!o.b,it})})});
+    const sty=t=>t.b&&t.it?'bolditalic':t.b?'bold':t.it?'italic':'normal';let line=[],lw=0;
+    const flush=()=>{while(line.length&&line[line.length-1].sp)line.pop();need(lh);let x=x0;line.forEach(t=>{font(sty(t),s,col);d.text(t.wd,x,y+s);x+=d.getTextWidth(t.wd)});y+=lh;line=[];lw=0};
+    toks.forEach(t=>{font(sty(t),s,col);if(/^\s+$/.test(t.wd)){if(/\n/.test(t.wd)&&line.length){flush();return}if(line.length){line.push({...t,wd:' ',sp:1});lw+=d.getTextWidth(' ')}return}
+      let tw=d.getTextWidth(t.wd);if(lw+tw>w&&line.length)flush();
+      while(tw>w){let k=t.wd.length;while(k>1&&d.getTextWidth(t.wd.slice(0,k))>w)k--;line.push({...t,wd:t.wd.slice(0,k)});flush();t={...t,wd:t.wd.slice(k)};font(sty(t),s,col);tw=d.getTextWidth(t.wd)}
+      line.push(t);lw+=tw});
+    if(line.length)flush();y+=o.after??4;
+  };
+  const H2=t=>{y+=16;need(70);font('bold',15,ACC);d.text(cl(t),M,y+15);y+=20;d.setDrawColor(...LINE);d.setLineWidth(.8);d.line(M,y,PW-M,y);y+=10};
+  const H3=t=>{y+=6;need(44);font('bold',12,INK);d.text(cl(t),M,y+12);y+=19};
+  const bullet=(html,o={})=>{need(18);d.setFillColor(...ACC);d.circle(M+4,y+7.5,1.8,'F');rich(html,{x:M+16,w:CW-16,after:5,...o})};
+  const rules=(n,x=M)=>{d.setDrawColor(...LINE);d.setLineWidth(.6);for(let i=0;i<n;i++){need(26);d.line(x,y+22,PW-M,y+22);y+=26}};
+  const box=(x,yy)=>{d.setDrawColor(...MUT);d.setLineWidth(.8);d.rect(x,yy,10,10)};
+  const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const words=c=>{const out=[],seen=new Set();(c.t?c.t.words:(c.f.vocab||[])).forEach(w=>{const k=strip(w.es||'');if(k&&!seen.has(k)){seen.add(k);out.push(w)}});return out};
+  const stu=!!p,who=p?(W()?.profile?.display||p.name||''):'',teacher=(p?p.teacher:A.settings?.teacherName)||'';
+  const BR=CX.BRIEFS||{},answers=[],allWords=new Map(),tenses=[];
+
+  /* ---- cover ---- */
+  d.setFillColor(...DARK);d.rect(0,0,PW,PH*.56,'F');
+  font('bold',11,GOLD);d.text('CUADERNO',M,M+20);
+  font('bold',46,[255,255,255]);d.text('Workbook',M,250);
+  font('normal',20,[255,255,255]);d.splitTextToSize(cl(B.title),CW).slice(0,3).forEach((l,i)=>d.text(l,M,292+i*26));
+  if(B.level){font('bold',11,GOLD);d.text(cl('LEVEL  '+B.level),M,PH*.56-40)}
+  y=PH*.56+46;
+  const field=(k,v)=>{font('bold',10,MUT);d.text(k.toUpperCase(),M,y);font('normal',15,INK);if(v)d.text(cl(v),M,y+22);else{d.setDrawColor(...LINE);d.line(M,y+24,M+300,y+24)}y+=54};
+  field('Name',who);if(teacher)field('Teacher',teacher);
+  font('normal',10.5,MUT);
+  d.splitTextToSize(cl(stu?`This copy has the ${B.ch.length} lesson${B.ch.length===1?'':'s'} you have reached so far, out of ${B.total} in the course. Download it again after each session to add the new chapters. Edition of ${fmtD(Date.now())}.`:`Complete course: ${B.ch.length} lessons, with answers at the back. Edition of ${fmtD(Date.now())}.`),CW).forEach(l=>{d.text(l,M,y);y+=15});
+
+  /* ---- how to use it ---- */
+  lab='How to use this workbook';page();
+  H2('How to use this workbook');
+  [ '<b>One chapter for each lesson</b>, in the same order as your course.',
+    '<b>In class, keep the chapter open.</b> "In class, step by step" follows the plan your teacher teaches from, so you can see each step and the Spanish you will hear and say.',
+    '<b>After the lesson</b>, read "How it works" and "Watch out" again, learn the words, then do the practice. The answers are at the back of the book.',
+    '<b>Use "Check yourself"</b> to see whether you are ready to move on. If something is not there yet, practise that topic in the app or ask your teacher.',
+    '<b>Write in it.</b> Every chapter ends with space for your own notes.',
+    stu?'<b>Your workbook grows with you.</b> After each session your teacher confirms, download it again to get the new chapter.':'<b>Students get the same chapters</b>, but only for the lessons you have completed with them, plus the next session you have set for them.'
+  ].forEach(x=>bullet(x,{s:11.5}));
+  if(B.objectives.length){H2('What this course will help you do');B.objectives.forEach(o=>bullet(o,{s:11.5}))}
+
+  /* ---- contents: pages kept now, filled in at the end ---- */
+  const rows=B.ch.length+new Set(B.ch.map(c=>c.mod)).size+3,per=Math.floor((BOT-M-50)/19),tocFirst=d.getNumberOfPages()+1,tocN=Math.max(1,Math.ceil(rows/per));
+  lab='Contents';for(let i=0;i<tocN;i++)page();
+  const starts=[];
+
+  /* ---- chapters ---- */
+  B.ch.forEach(c=>{
+    const f=c.f,u=f.u,br=u?BR[u.id]:null,ws=words(c).filter(w=>!allWords.has(strip(w.es)));
+    lab=`Unit ${c.n}: ${plain(f.title)}`;page();starts.push(['ch',c,d.getNumberOfPages()]);
+    ws.forEach(w=>{const k=strip(w.es);if(!allWords.has(k))allWords.set(k,{es:w.es,en:w.en,n:c.n})});
+    (u?.drill?.t||[]).forEach(t=>{if(!tenses.includes(t))tenses.push(t)});
+    d.setFillColor(...DARK);d.rect(0,0,PW,136,'F');
+    font('bold',9.5,GOLD);d.text(cl(`UNIT ${c.n}  ·  ${lvName(f.level)||''}  ·  ${c.mod}`).toUpperCase().slice(0,90),M,46);
+    font('bold',22,[255,255,255]);d.splitTextToSize(cl(f.title),CW).slice(0,2).forEach((l,i)=>d.text(l,M,80+i*27));
+    y=160;
+    if(c.st==='next'){const h=44;d.setFillColor(...SOFT);d.roundedRect(M,y,CW,h,6,6,'F');font('bold',10.5,ACC);d.text('YOUR NEXT SESSION',M+14,y+18);font('normal',10.5,INK);d.text(cl('Read it before class and keep it open while you learn. It opens in the app after the session.'),M+14,y+33);y+=h+10}
+
+    if(f.can){H2('By the end of this lesson you can');rich(f.can,{s:12.5})}
+    if(br?.why)rich('<b>Why it matters.</b> '+br.why,{s:10.5,c:MUT});
+
+    if(f.ex?.length){H2('Key phrases');f.ex.forEach(([es,en])=>{need(36);rich(es,{b:1,s:12,after:0});if(en)rich(en,{s:10,c:MUT,after:8})})}
+
+    H2('In class, step by step');
+    rich('Follow along. These are the steps your teacher takes, in order, with the Spanish you will hear and say.',{s:10.5,c:MUT,after:8});
+    wbSteps(f,ws).forEach((s,i)=>{
+      need(50);d.setFillColor(...ACC);d.circle(M+9,y+9,9,'F');font('bold',10,[255,255,255]);d.text(String(i+1),M+9,y+12.5,{align:'center'});
+      font('bold',12,INK);const nm=cl(s.n),nw=d.getTextWidth(nm);d.text(nm,M+26,y+13);font('normal',10,MUT);d.text(`${s.m} min`,M+34+nw,y+13);
+      y+=22;const nt=wbStepNote(s.n);if(nt)rich(nt,{x:M+26,w:CW-26,s:10,c:MUT,i:1,after:3});
+      s.say.forEach(l=>{const en=wbTrans(l);need(18);rich(`<b>${l}</b>${en?'   '+en.replace(/</g,''):''}`,{x:M+26,w:CW-26,s:10.5,after:2})});
+      y+=8;
+    });
+
+    const notes=(f.notes||[]).filter(Boolean),gram=lines(f.grammar||'');
+    if(notes.length||gram.length){H2('How it works');notes.forEach(n=>bullet(u?n:esc(n)));gram.forEach(n=>bullet(esc(n)))}
+    if(f.pit?.length){H2('Watch out');f.pit.forEach(x=>bullet(x))}
+    if(br?.qs?.length){H2('Questions people often ask');br.qs.forEach(([q,a])=>{need(40);rich(q,{b:1,s:11,after:1});rich(a,{s:10.5,c:MUT,after:8})})}
+
+    if(ws.length){H2('Words for this lesson');const cw=CW*.46;
+      ws.forEach(w=>{need(22);font('bold',11,INK);const a=d.splitTextToSize(cl(w.es),cw-10);font('normal',10.5,MUT);const b=d.splitTextToSize(cl(w.en),CW-cw);const n=Math.max(a.length,b.length);need(n*14+6);
+        font('bold',11,INK);a.forEach((l,i)=>d.text(l,M,y+12+i*14));font('normal',10.5,MUT);b.forEach((l,i)=>d.text(l,M+cw,y+12+i*14));y+=n*14+4;d.setDrawColor(...LINE);d.setLineWidth(.4);d.line(M,y,PW-M,y);y+=4})}
+
+    const les=stu?(p.lessons||[]).filter(l=>l.key===c.key&&l.status==='done'&&(l.summary||l.hw)):[];
+    if(les.length){H2('Your teacher’s notes');les.forEach(l=>{if(l.date)rich(fmtLong(l.date),{s:10,c:MUT,after:2});if(l.summary)rich(esc(l.summary),{s:11});if(l.hw)rich('<b>Homework:</b> '+esc(l.hw),{s:11,after:8})})}
+
+    /* practice, with answers collected for the key */
+    const ex=[];
+    const gaps=(f.ex||[]).map(([es,en])=>({g:wbGap(es),en})).filter(x=>x.g);
+    if(gaps.length)ex.push({t:'Fill the gap',hint:'Write the missing word. The English is there to help.',items:gaps.map(x=>({q:x.g.q,sub:x.en,a:x.g.a}))});
+    const wq=ws.filter(w=>w.en).slice(0,12);
+    if(wq.length>=3)ex.push({t:'Say it in Spanish',hint:'Write the Spanish word.',items:wq.map(w=>({q:w.en,a:w.es,line:1}))});
+    const fix=(f.pit||[]).map(x=>plain(x).match(/^\s*[“"]([^”"]+)[”"]\s*(?:->|→)\s*(.+)$/)).filter(Boolean);
+    if(fix.length)ex.push({t:'Spot the mistake',hint:'Each sentence has a common mistake. Write it correctly.',items:fix.map(m=>({q:m[1],a:m[2],line:1}))});
+    const qs=[...new Set([...(f.ex||[]).map(e=>e[0]),...wbSteps(f,ws).flatMap(s=>s.say)].map(s=>String(s).split(/\s+[—–]\s+/)[0].trim()).filter(s=>/\?\s*$/.test(s)&&s.length>6))].slice(0,5);
+    ex.push({t:'Your turn',hint:qs.length?'Answer these questions about yourself, in full sentences. Then write a few sentences of your own.':'Write a few sentences of your own using what you learnt in this lesson.',items:qs.map(q=>({q,line:1})),write:f.can?`Show that you can ${plain(f.can).replace(/\.\s*$/,'').replace(/^./,ch=>ch.toLowerCase())}`:''});
+    H2('Practice');
+    ex.forEach((e,ei)=>{H3(`Exercise ${ei+1}. ${e.t}`);rich(e.hint,{s:10,c:MUT,i:1,after:6});
+      e.items.forEach((it,ii)=>{need(it.line?40:34);font('bold',10.5,ACC);d.text(`${ii+1}`,M,y+11);rich(it.q,{x:M+18,w:CW-18,s:11,after:it.sub?0:2});if(it.sub)rich(it.sub,{x:M+18,w:CW-18,s:9.5,c:MUT,after:2});if(it.line)rules(1,M+18);y+=4});
+      if(e.write){rich(e.write+'.',{s:10.5,after:2});rules(6)}
+      const a=e.items.filter(it=>it.a);if(a.length)answers.push({c,ex:ei+1,t:e.t,a:a.map((it,ii)=>[e.items.indexOf(it)+1,it.a])})});
+
+    if(u?.hw){H2('Homework');rich(u.hw,{s:11.5})}
+
+    H2('Check yourself');rich('Tick each one when you can do it without looking.',{s:10,c:MUT,i:1,after:6});
+    const ticks=[...(f.can?[`I can ${plain(f.can).replace(/^./,ch=>ch.toLowerCase())}`]:[]),...(f.ex||[]).slice(0,6).map(e=>`I can say and understand: <b>${e[0]}</b>`),...(ws.length?[`I know the ${ws.length} words for this lesson.`]:[])];
+    ticks.forEach(t=>{need(20);box(M,y+2);rich(t,{x:M+20,w:CW-20,s:11,after:6})});
+
+    if(y+26*6>BOT)page();H2('My notes');d.setDrawColor(...LINE);d.setLineWidth(.6);while(y+26<=BOT){d.line(M,y+22,PW-M,y+22);y+=26}
+  });
+
+  /* ---- words A to Z ---- */
+  if(allWords.size){lab='Words A to Z';page();starts.push(['Words A to Z',null,d.getNumberOfPages()]);H2('Words A to Z');
+    rich('Every word in this workbook. The number is the unit where it first appears.',{s:10,c:MUT,after:8});
+    const cw=CW*.44;[...allWords.values()].sort((a,b)=>wbKey(a.es.replace(/^(el|la|los|las|un|una) /i,'')).localeCompare(wbKey(b.es.replace(/^(el|la|los|las|un|una) /i,'')),'es')).forEach(w=>{
+      font('bold',10.5,INK);const a=d.splitTextToSize(cl(w.es),cw-10);font('normal',10,MUT);const b=d.splitTextToSize(cl(w.en),CW-cw-40);const n=Math.max(a.length,b.length);need(n*13+4);
+      font('bold',10.5,INK);a.forEach((l,i)=>d.text(l,M,y+11+i*13));font('normal',10,MUT);b.forEach((l,i)=>d.text(l,M+cw,y+11+i*13));d.text(String(w.n),PW-M,y+11,{align:'right'});y+=n*13+4})}
+
+  /* ---- verb tables for the tenses this book teaches ---- */
+  const vb=['hablar','comer','vivir','ser','estar','tener','ir','hacer'].map(i=>VERBS.find(v=>v.inf===i)).filter(Boolean);
+  if(tenses.length&&vb.length){lab='Verb tables';page();starts.push(['Verb tables',null,d.getNumberOfPages()]);H2('Verb tables');
+    rich('The tenses taught in this workbook, for three regular verbs (-ar, -er, -ir) and five common irregular ones.',{s:10,c:MUT,after:8});
+    const lw=96,cols=4,cw=(CW-lw)/cols;
+    tenses.forEach(t=>{const tn=(TENSES.find(x=>x.id===t)?.n||t)+(t==='subj'?'':' tense');need(170);H3(tn);
+      for(let s=0;s<vb.length;s+=cols){const set=vb.slice(s,s+cols).map(v=>({v,f:conj(v,t)})).filter(x=>x.f?.length===6);if(!set.length)continue;need(7*15+14);
+        font('bold',10,ACC);set.forEach((x,i)=>d.text(cl(x.v.inf),M+lw+i*cw,y+10));y+=16;
+        PERS.forEach((pr,pi)=>{font('normal',9,MUT);d.text(cl(pr),M,y+10);font('normal',10,INK);set.forEach((x,i)=>d.text(cl(x.f[pi]||''),M+lw+i*cw,y+10));y+=15});y+=12}});
+  }
+
+  /* ---- answer key ---- */
+  if(answers.length){lab='Answers';page();starts.push(['Answers',null,d.getNumberOfPages()]);H2('Answers');
+    let last=null;answers.forEach(a=>{if(a.c!==last){last=a.c;H3(`Unit ${a.c.n}: ${plain(a.c.f.title)}`)}
+      rich(`<b>Exercise ${a.ex}. ${a.t}</b>`,{s:10.5,c:ACC,after:2});rich(a.a.map(([n,x])=>`<b>${n}</b> ${esc(plain(x))}`).join('     '),{s:10.5,after:8})})}
+
+  /* ---- contents ---- */
+  {let pg=tocFirst,yy=M;d.setPage(pg);const nl=()=>{if(yy+19>BOT){pg++;d.setPage(pg);yy=M}};
+    font('bold',15,ACC);d.text('Contents',M,yy+15);yy+=30;let mod=null;
+    starts.forEach(([k,c,n])=>{if(k==='ch'&&c.mod!==mod){mod=c.mod;nl();yy+=4;font('bold',9.5,MUT);d.text(cl(mod).toUpperCase().slice(0,80),M,yy+12);yy+=19}
+      nl();const t=k==='ch'?cl(`${c.n}.  ${c.f.title}`):cl(k);font(k==='ch'?'normal':'bold',11,INK);const tt=d.splitTextToSize(t,CW-60)[0],tw=d.getTextWidth(tt);d.text(tt,M,yy+12);
+      if(k==='ch'&&c.st==='next'){font('bold',8.5,ACC);d.text('NEXT SESSION',M+tw+10,yy+12)}
+      font('normal',11,MUT);d.text(String(n),PW-M,yy+12,{align:'right'});yy+=19})}
+
+  /* ---- running footer ---- */
+  const N=d.getNumberOfPages();for(let i=2;i<=N;i++){d.setPage(i);d.setDrawColor(...LINE);d.setLineWidth(.5);d.line(M,PH-44,PW-M,PH-44);font('normal',8.5,MUT);d.text(cl(`${B.title}  ·  ${foot[i]||''}`).slice(0,95),M,PH-30);d.text(String(i),PW-M,PH-30,{align:'right'})}
+  return d.output('blob');
+}
+ACT.workbook=async(cid,btn)=>{
+  if(!A.dl){toast('Downloads aren’t available in this view');return}
+  const p=A.role==='teacher'&&!A.preview?null:P(),B=wbBook(cid,p);
+  if(!B){toast('Course not found');return}
+  if(!B.ch.length){toast(p?'Your workbook starts after your first session with your teacher.':'This course has no lessons yet.');return}
+  const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Making workbook…'}
+  const quit=e=>/declin|cancel|abort|denied|refus/i.test(String(e?.code||'')+String(e?.message||''));
+  try{
+    await wbLoad();const b=await makeWorkbook(cid,p);if(!b)throw new Error('empty');
+    const fn=(B.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'course')+'-workbook.pdf';
+    try{await A.dl.save({filename:fn,data:b})}catch(e){if(quit(e))throw e;await A.dl.save({filename:fn,data:new Uint8Array(await b.arrayBuffer())})}
+  }catch(e){if(!quit(e))toast('Couldn’t make the workbook this time')}
+  if(btn){btn.disabled=false;btn.innerHTML=old}
+};
 
 /* ======================= PRACTICE ENGINE =======================
    Every question is built from material the student has unlocked (or, for a teacher try-out, the chosen lesson).
